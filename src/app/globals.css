@@ -662,3 +662,20 @@ button {
 @media (prefers-reduced-motion: reduce) {
   [data-anim="fade"], [data-anim="pop"] { animation: none; }
 }
+
+/* Google Translate: hide the injected top banner, tooltip and hover highlight */
+body { top: 0 !important; }
+body > .skiptranslate,
+.goog-te-banner-frame,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+.goog-text-highlight,
+font[style*="background-color"] {
+  background: none !important;
+  box-shadow: none !important;
+}

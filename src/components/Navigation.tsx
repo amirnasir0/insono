@@ -5,6 +5,7 @@ import { Home, MapPin, Phone, Search, ChevronDown } from "lucide-react";
 import MobileMenu from "./nav/MobileMenu";
 import { topLinks, sections } from "./nav/menuData";
 import SearchBox from "./nav/SearchBox";
+import LanguageSwitcher from "./nav/LanguageSwitcher";
 
 type NavigationProps = {
   minimal?: boolean;
@@ -125,13 +126,14 @@ export default function Navigation({ minimal = false }: NavigationProps) {
 
         {/* =================== DESKTOP RIGHT =================== */}
         <div className="hidden md:flex items-center gap-4 ml-6">
+          <LanguageSwitcher />
           <SearchBox />
           <a
             href="tel:+916204260510"
             className="flex items-center gap-2 bg-[#f59e0b] text-black font-medium px-4 py-2 rounded-md hover:bg-yellow-500 transition relative"
           >
             <span className="absolute inline-flex h-8 w-8 rounded-full bg-white/40 animate-ping -left-2" />
-            <Phone size={16} className="relative z-10" /> 6204260510
+            <Phone size={16} className="relative z-10" /> <span translate="no" className="notranslate">6204260510</span>
           </a>
         </div>
 
@@ -149,6 +151,8 @@ export default function Navigation({ minimal = false }: NavigationProps) {
               <Phone size={20} className="text-[#023784] relative z-10" />
             </div>
           </a>
+
+          <LanguageSwitcher compact />
 
           {/* Hamburger Menu (Client) */}
           <MobileMenu topLinks={topLinks} sections={sections} />
