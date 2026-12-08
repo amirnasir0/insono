@@ -16,14 +16,6 @@ interface FormRecord {
   webhookUrl: string | null;
 }
 
-declare global {
-  interface Window {
-    LeadForm?: {
-      preview: (el: HTMLElement, design: { id: string; name: string; config: FormConfig }) => { update: (d: { id: string; name: string; config: FormConfig }) => void };
-    };
-  }
-}
-
 const TABS = ["Steps", "Button", "Theme", "Thank you", "Tracking", "Delivery", "Embed code"] as const;
 type Tab = (typeof TABS)[number];
 
