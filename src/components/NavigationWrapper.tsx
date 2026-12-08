@@ -10,6 +10,10 @@ const Navigation = dynamic(() => import("./Navigation"));
 const LandingNav = dynamic(() => import("./LandingNav"));
 const Footer = dynamic(() => import("./Footer"));
 
+// Pages reached from paid ads (lead-form result pages) show the paid-campaign call number.
+const PAID_CALL_PAGES = ["/request-received", "/thankyou"];
+const PAID_PHONE = { tel: "+918047285555", display: "080 4728 5555" };
+
 export default function NavigationWrapper({
   children,
 }: {
@@ -24,6 +28,8 @@ export default function NavigationWrapper({
   // Hide global nav & footer for all /admin/* pages
   const isAdminPage =
     pathname === "/admin" || pathname.startsWith("/admin/");
+
+  const phone = PAID_CALL_PAGES.includes(pathname) ? PAID_PHONE : undefined;
 
   if (isAdminPage) {
     return <>{children}</>;
@@ -41,14 +47,14 @@ export default function NavigationWrapper({
           <LandingNav />
         )
       ) : (
-        <Navigation />
+        <Navigation phone={phone} />
       )}
 
       <main className={!isLandingPage ? "pt-9 md:pt-12" : ""}>
         {children}
       </main>
 
-      {!isLandingPage && <Footer />}
+      {!isLandingPage && <Footer phone={phone} />}
     </>
   );
 }

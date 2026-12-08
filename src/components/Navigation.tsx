@@ -9,9 +9,13 @@ import LanguageSwitcher from "./nav/LanguageSwitcher";
 
 type NavigationProps = {
   minimal?: boolean;
+  /** Call number override (paid-traffic pages), e.g. { tel: "+918047285555", display: "080 4728 5555" }. */
+  phone?: { tel: string; display: string };
 };
 
-export default function Navigation({ minimal = false }: NavigationProps) {
+const DEFAULT_PHONE = { tel: "+916204260510", display: "6204260510" };
+
+export default function Navigation({ minimal = false, phone = DEFAULT_PHONE }: NavigationProps) {
   if (minimal) {
     return (
       <header className="fixed top-0 left-0 z-50 w-full bg-white/90 backdrop-blur shadow-sm">
@@ -27,7 +31,7 @@ export default function Navigation({ minimal = false }: NavigationProps) {
           </Link>
 
           <a
-            href="tel:+916204260510"
+            href={`tel:${phone.tel}`}
             className="bg-[#023784] text-white px-4 py-2 rounded-md font-semibold"
           >
             Call Now
@@ -129,11 +133,11 @@ export default function Navigation({ minimal = false }: NavigationProps) {
           <LanguageSwitcher />
           <SearchBox />
           <a
-            href="tel:+916204260510"
+            href={`tel:${phone.tel}`}
             className="flex items-center gap-2 bg-[#f59e0b] text-black font-medium px-4 py-2 rounded-md hover:bg-yellow-500 transition relative"
           >
             <span className="absolute inline-flex h-8 w-8 rounded-full bg-white/40 animate-ping -left-2" />
-            <Phone size={16} className="relative z-10" /> <span translate="no" className="notranslate">6204260510</span>
+            <Phone size={16} className="relative z-10" /> <span translate="no" className="notranslate">{phone.display}</span>
           </a>
         </div>
 
@@ -145,7 +149,7 @@ export default function Navigation({ minimal = false }: NavigationProps) {
           <Link href="/our-clinic" aria-label="Clinics">
             <MapPin size={20} className="text-[#023784]" />
           </Link>
-          <a href="tel:+916204260510" aria-label="Call">
+          <a href={`tel:${phone.tel}`} aria-label="Call">
             <div className="relative flex items-center justify-center">
               <span className="absolute inline-flex h-8 w-8 rounded-full bg-[#023784]/30 animate-ping" />
               <Phone size={20} className="text-[#023784] relative z-10" />

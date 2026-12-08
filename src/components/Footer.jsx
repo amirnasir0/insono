@@ -7,7 +7,10 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 
-export default function Footer() {
+const DEFAULT_PHONE = { tel: "+916204260510", display: "+91 6204260510" };
+
+// phone: call-number override for paid-traffic pages.
+export default function Footer({ phone = DEFAULT_PHONE }) {
   return (
     <footer className="bg-gray-900 text-gray-300 pt-12 pb-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -31,8 +34,8 @@ export default function Footer() {
                 email us
               </a>{" "}
               or call{" "}
-              <a href="tel:+916204260510" className="underline text-white">
-                +91 6204260510
+              <a href={`tel:${phone.tel}`} className="underline text-white">
+                {phone.display}
               </a>{" "}
               or at{" "}
               <a href="tel:+917742573686" className="underline text-white">

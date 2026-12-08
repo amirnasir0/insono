@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Phone, CheckCircle2, ChevronRight } from "lucide-react";
 
 const WA_NUMBER = "916204260510";
-const CALL_NUMBER = "+916204260510";
+const CALL_NUMBER = "+918047285555";
 const WA_MESSAGE = "Hi, I just submitted a request on Insono. I'd like to know more about hearing aid prices and options.";
 
 export default function ThankYouPage() {
@@ -89,7 +89,7 @@ export default function ThankYouPage() {
           className="w-full h-14 bg-[#184A99] text-white rounded-2xl flex items-center justify-center gap-3 font-bold text-[15px] shadow-md shadow-blue-100 active:scale-[0.98] transition-all"
         >
           <Phone className="w-5 h-5" />
-          Call +91 62042 60510
+          Call 080 4728 5555
         </motion.a>
 
         <p className="text-center text-[11px] text-slate-400 font-medium pt-1">
