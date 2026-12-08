@@ -76,7 +76,7 @@ export default function PopupModal({
                         "Signia, Phonak, Widex, ReSound & more",
                         "All model prices with EMI breakdown",
                         "Side-by-side feature comparison chart",
-                        "Exclusive clinic trial & discounts",
+                        "Exclusive clinic discounts",
                       ]
                   ).map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[12px] text-slate-700 font-medium">

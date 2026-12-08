@@ -123,8 +123,8 @@ const STEPS = [
   },
   {
     step: "05",
-    title: "Trial Before You Buy",
-    desc: "Always insist on a 3–7 day trial. Wear the device in your real environment — home, office, market — before committing. Insono offers free trials at all clinics.",
+    title: "Check Warranty & Service",
+    desc: "Ask about the manufacturer warranty, servicing and who will fine-tune the device after purchase. Insono hearing aids come with genuine manufacturer warranty and service support at our clinics.",
   },
   {
     step: "06",
@@ -172,10 +172,6 @@ const FAQS = [
   {
     q: "Do I need one or two hearing aids?",
     a: "If you have hearing loss in both ears (which is most common), two hearing aids are almost always recommended. Binaural fitting improves speech understanding in noise by up to 30%.",
-  },
-  {
-    q: "Can I try a hearing aid before purchasing?",
-    a: "Yes. Insono Hearing offers a free 3-day trial at all clinics. You take the device home and use it in your real environment before any commitment.",
   },
   {
     q: "What is the difference between a cheap and an expensive hearing aid?",
@@ -423,7 +419,7 @@ export default function HearingAidGuide() {
         <div className="max-w-3xl mx-auto text-center text-white">
           <h2 className="text-3xl md:text-4xl font-black mb-4">Ready to Find Your Perfect Hearing Aid?</h2>
           <p className="text-blue-200 mb-10 leading-relaxed">
-            Our certified audiologists will test your hearing, explain your options, and let you trial the best device — at no cost and no obligation.
+            Our certified audiologists will test your hearing, explain your options, and help you choose the best device — at no cost and no obligation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/appointment" className="bg-white text-[#184A99] px-10 py-4 rounded-xl font-black text-sm hover:bg-blue-50 transition">

@@ -7,9 +7,9 @@ import { PopupTrigger } from "./PopupTrigger";
 import PopupModal from "./PopupModal";
 
 export const metadata: Metadata = {
-  title: "Siemens (Signia) Hearing Aids Price in India 2026 — Book a Free Trial",
+  title: "Siemens (Signia) Hearing Aids Price in India 2026 — Book a Free Hearing Test",
   description:
-    "Discover the latest German-engineered Siemens (Signia) hearing aids. Rechargeable, AI-powered, and virtually invisible models. Get up to ₹31,500 off + 0% EMI options. Free trials in 450+ cities.",
+    "Discover the latest German-engineered Siemens (Signia) hearing aids. Rechargeable, AI-powered, and virtually invisible models. Get up to ₹31,500 off + 0% EMI options. Free hearing tests in 450+ cities.",
 };
 
 const TOP5 = [
@@ -115,7 +115,7 @@ const REVIEWS = [
     avatarColor: "bg-emerald-600",
     time: "2 months ago",
     location: "Kolkata",
-    text: "Excellent service. Got a free hearing test and took a home trial of the invisible Signia Silk. Very transparent pricing and authentic devices. Highly recommended!",
+    text: "Excellent service. Got a free hearing test and chose the invisible Signia Silk. Very transparent pricing and authentic devices. Highly recommended!",
   },
   {
     name: "Honey Kumar",
@@ -131,13 +131,12 @@ const REVIEWS = [
     avatarColor: "bg-rose-600",
     time: "2 weeks ago",
     location: "Bangalore",
-    text: "The Signia Styletto looks like high-end wireless earbuds and fits perfectly. The 7-day trial gave us complete confidence before buying. Insono makes it so easy.",
+    text: "The Signia Styletto looks like high-end wireless earbuds and fits perfectly. Insono makes it so easy.",
   },
 ];
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test", others: false },
-  { feature: "7-Day Free Trial", others: false },
   { feature: "Genuine Products", others: "Sometimes" },
   { feature: "EMI / 0% Finance", others: false },
   { feature: "Home Delivery (COD)", others: false },
@@ -275,7 +274,7 @@ export default function SiemensLandingPage() {
               </li>
               <li className="flex items-center gap-3 bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3">
                 <div className="w-9 h-9 rounded-xl bg-[#184A99]/10 flex items-center justify-center flex-shrink-0 text-lg">🩺</div>
-                <span className="text-[13px] font-semibold text-slate-700 leading-snug">Free trials &amp; audiologist tests across 100+ cities in India</span>
+                <span className="text-[13px] font-semibold text-slate-700 leading-snug">Free audiologist hearing tests across 100+ cities in India</span>
               </li>
             </ul>
           </div>
@@ -478,7 +477,7 @@ export default function SiemensLandingPage() {
 
                 <p className="t5-up d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
                   Experience world-leading German-engineered hearing aids. AI-driven clarity, direct streaming, and invisible options. Book your{" "}
-                  <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at Insono clinics near you.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> at Insono clinics near you.
                 </p>
 
                 <div className="t5-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -522,9 +521,9 @@ export default function SiemensLandingPage() {
               <div className="t5-up d4 w-full lg:w-[360px] xl:w-[380px] flex-shrink-0 pt-0">
                 <div id="lead-form" className="bg-white rounded-[2.5rem] shadow-2xl p-10 text-slate-900 relative overflow-hidden border border-slate-50">
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
-                    Free Trial
+                    Free Hearing Test
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Get Price List &amp; Book Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Get Price List &amp; Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Download the complete Siemens (Signia) 2026 price list instantly on WhatsApp.</p>
                   <LeadForm />
                   <p className="text-center text-[10px] text-slate-400 mt-6 uppercase tracking-widest font-bold">

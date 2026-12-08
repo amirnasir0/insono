@@ -5,7 +5,6 @@ const ComparisonTable = () => {
   const offers = [
     "Free Hearing Check-Ups",
     "Guidance By Experienced Audiologists",
-    "Free Hearing Aid Device Trials",
     "Free Fine-Tunings",
     "Extended Warranty",
     "Availability Of Top Hearing Aid Brands",

@@ -9,7 +9,7 @@ import PopupModal from "./PopupModal";
 export const metadata: Metadata = {
   title: "Hearing Aids for Tinnitus & Ringing in the Ear Relief | Insono Hearing",
   description:
-    "End the constant ringing with advanced Tinnitus Masking Hearing Aids. Top brands like Signia, Phonak & Widex. Compare models and get the latest price list. Book a Free Trial today.",
+    "End the constant ringing with advanced Tinnitus Masking Hearing Aids. Top brands like Signia, Phonak & Widex. Compare models and get the latest price list. Book a Free Hearing Test today.",
 };
 
 const TINNITUS_MODELS = [
@@ -105,7 +105,7 @@ const REVIEWS = [
     avatarColor: "bg-purple-600",
     location: "Gurgaon",
     time: "1 month ago",
-    text: "I was sceptical but the Widex Zen tones actually work. Within 3 weeks the ringing became much more manageable. The free trial was a game changer — no pressure to buy.",
+    text: "I was sceptical but the Widex Zen tones actually work. Within 3 weeks the ringing became much more manageable. No pressure to buy.",
   },
   {
     name: "Dr. Pradeep Mehta",
@@ -127,7 +127,6 @@ const REVIEWS = [
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test",    others: false },
-  { feature: "7-Day Free Trial",      others: false },
   { feature: "Genuine Products",      others: "Sometimes" },
   { feature: "EMI / 0% Finance",      others: false },
   { feature: "Home Delivery (COD)",   others: false },
@@ -464,7 +463,7 @@ export default function TinnitusLandingPage() {
                 <p className="ti-up d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
                   End the constant ringing with clinically proven{" "}
                   <span className="text-[#184A99] font-bold">Tinnitus Masking Hearing Aids</span> — Signia Notch Therapy, Widex Zen Tones &amp; Phonak Tinnitus Balance. Book a{" "}
-                  <span className="text-[#184A99] font-bold">Free Trial</span> today.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> today.
                 </p>
 
                 <div className="ti-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -524,7 +523,7 @@ export default function TinnitusLandingPage() {
               <div className="ti-up d4 w-full lg:w-[380px] flex-shrink-0 pt-8">
                 <div id="lead-form" className="bg-white rounded-[2.5rem] shadow-2xl p-10 text-slate-900 relative overflow-hidden border border-slate-50">
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
-                    Free Trial
+                    Free Hearing Test
                   </div>
                   <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Get Tinnitus Relief Guide &amp; Prices</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 tinnitus model price list instantly on WhatsApp.</p>

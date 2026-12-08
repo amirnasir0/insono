@@ -61,7 +61,7 @@ function pickProducts(rows: { title: string; slug: string; category: string; mrp
 const STEPS = [
   { title: "Request received", desc: "We have your details.", done: true },
   { title: "Audiologist calls you", desc: "Within 30 minutes, 10 AM – 7 PM." },
-  { title: "Free hearing test & 3-day home trial", desc: "At a clinic near you or at home." },
+  { title: "Free hearing test", desc: "At a clinic near you or at home." },
 ];
 
 const TRUST = [

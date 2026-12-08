@@ -8,16 +8,16 @@ import PopupModal from "./PopupModal";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "लखनऊ में सबसे बेहतरीन कान की मशीन | मुफ्त जांच और होम ट्रायल",
+  title: "लखनऊ में सबसे बेहतरीन कान की मशीन | मुफ्त जांच और होम विज़िट",
   description:
-    "लखनऊ में ओरिजिनल कान की मशीन (Hearing Aids) की तलाश है? अदृश्य, रिचार्जेबल और ब्लूटूथ हियरिंग एड्स ₹15,000 से शुरू। 0% EMI सुविधा। आज ही मुफ्त कान की जांच और ट्रायल बुक करें।",
+    "लखनऊ में ओरिजिनल कान की मशीन (Hearing Aids) की तलाश है? अदृश्य, रिचार्जेबल और ब्लूटूथ हियरिंग एड्स ₹15,000 से शुरू। 0% EMI सुविधा। आज ही मुफ्त कान की जांच बुक करें।",
   alternates: {
     canonical: "https://insonohearing.com/landing/lucknow-hindi",
   },
   openGraph: {
-    title: "कान की मशीन लखनऊ | 100% मुफ्त हियरिंग टेस्ट और ट्रायल",
+    title: "कान की मशीन लखनऊ | 100% मुफ्त हियरिंग टेस्ट",
     description:
-      "विश्व प्रसिद्ध ब्रांड्स (Signia, Phonak, Widex) की कान की मशीनें सीधे लखनऊ क्लिनिक पर। घर बैठे फ्री हियरिंग टेस्ट और ट्रायल भी उपलब्ध।",
+      "विश्व प्रसिद्ध ब्रांड्स (Signia, Phonak, Widex) की कान की मशीनें सीधे लखनऊ क्लिनिक पर। घर बैठे फ्री हियरिंग टेस्ट भी उपलब्ध।",
     url: "https://insonohearing.com/landing/lucknow-hindi",
     type: "website",
   },
@@ -33,7 +33,6 @@ const BRAND_LOGOS = [
 
 const COMPARISON_ROWS = [
   { feature: "मुफ्त कान की जांच (Free Test)", insono: true, others: false },
-  { feature: "7 दिनों का मुफ्त ट्रायल (7-Day Trial)", insono: true, others: false },
   { feature: "घर बैठे जांच (Free Home Visit)", insono: true, others: false },
   { feature: "0% ब्याज पर आसान किस्त (EMI)", insono: true, others: false },
   { feature: "100% ओरिजिनल वारंटी (Original Warranty)", insono: true, others: "कभी-कभी" },
@@ -90,7 +89,7 @@ const REVIEWS = [
     initials: "RS",
     avatarColor: "bg-[#184A99]",
     time: "1 हफ्ता पहले",
-    text: "मेरी उम्र 72 साल है और मैं क्लिनिक नहीं जा सकता था। इन्सोनो के डॉक्टर ने घर आकर मेरे कान की जांच की और मशीन का ट्रायल कराया। होम सर्विस बहुत लाजवाब है। बहुत-बहुत धन्यवाद।",
+    text: "मेरी उम्र 72 साल है और मैं क्लिनिक नहीं जा सकता था। इन्सोनो के डॉक्टर ने घर आकर मेरे कान की जांच की। होम सर्विस बहुत लाजवाब है। बहुत-बहुत धन्यवाद।",
   },
   {
     name: "सुनीता बाजपेयी",
@@ -424,7 +423,7 @@ export default function LucknowHindiLandingPage() {
                   </div>
                   <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">अपॉइंटमेंट बुक करें और प्राइस लिस्ट पाएं</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">
-                    प्राइस लिस्ट और मुफ्त ट्रायल ऑफर व्हाट्सएप पर तुरंत पाने के लिए नीचे फॉर्म भरें।
+                    प्राइस लिस्ट और ऑफर व्हाट्सएप पर तुरंत पाने के लिए नीचे फॉर्म भरें।
                   </p>
                   <LeadForm />
                 </div>

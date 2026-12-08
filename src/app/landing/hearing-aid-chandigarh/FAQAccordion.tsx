@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: "Which is the best hearing aid brand in India?",
-    a: "Signia, Phonak, and Widex are the top-tier brands. The 'best' brand depends on your hearing loss and lifestyle. We offer free trials of all top brands at our Chandigarh clinic to help you decide.",
+    a: "Signia, Phonak, and Widex are the top-tier brands. The 'best' brand depends on your hearing loss and lifestyle. Our audiologists at the Chandigarh clinic will help you decide.",
   },
   {
     q: "Do you offer free hearing tests in Chandigarh?",
@@ -20,8 +20,8 @@ const FAQS = [
     a: "Yes, most modern hearing aids from Phonak and Signia come with Bluetooth for direct streaming of calls and music from your smartphone.",
   },
   {
-    q: "Do you provide home trials in Chandigarh?",
-    a: "Yes, we offer home hearing tests and trials across Chandigarh, Mohali, and Panchkula for those who cannot visit our clinic.",
+    q: "Do you offer home hearing tests in Chandigarh?",
+    a: "Yes, we offer home hearing tests across Chandigarh, Mohali, and Panchkula for those who cannot visit our clinic.",
   },
   {
     q: "What warranty do you provide?",

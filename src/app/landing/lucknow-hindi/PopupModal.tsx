@@ -49,7 +49,7 @@ export default function PopupModal() {
                     </span>
                   </div>
                   <h2 className="text-[18px] font-black text-[#0D2240] leading-tight">
-                    मुफ्त कान की जांच और<br />ट्रायल बुक करें
+                    मुफ्त कान की जांच<br />बुक करें
                   </h2>
                 </div>
               </div>
@@ -62,7 +62,6 @@ export default function PopupModal() {
                   {[
                     "सभी टॉप ब्रांड्स पर ₹31,500 तक की छूट",
                     "RCI सर्टिफाइड ऑडियोलॉजिस्ट द्वारा मुफ्त जांच",
-                    "7 दिनों का फ्री होम ट्रायल (घर पर पहनकर देखें)",
                     "0% आसान मासिक किस्त (EMI) की सुविधा",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[12px] text-slate-700 font-medium">

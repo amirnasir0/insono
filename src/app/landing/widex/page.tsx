@@ -52,7 +52,7 @@ export default function Page() {
     },
     { q: "Widex warranty?", a: "Up to 4 years warranty." },
     { q: "Best Widex model?", a: "Widex Moment is most popular." },
-    { q: "How to book demo?", a: "Call now to book free trial." },
+    { q: "How to book demo?", a: "Call now to book a free hearing test." },
   ];
 
   return (

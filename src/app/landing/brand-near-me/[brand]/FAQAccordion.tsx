@@ -26,7 +26,6 @@ const BRAND_FAQS: Record<BrandKey, { q: string; a: string }[]> = {
     { q: "What is the price of Phonak hearing aids in India?", a: "Phonak hearing aid prices in India start from ₹15,000. Exact pricing depends on the model and technology level. Fill the form above to unlock the complete Phonak 2026 price list." },
     { q: "Does Insono offer EMI on Phonak hearing aids?", a: "Yes, 0% EMI options starting from ₹2,500/month are available on selected Phonak hearing aid models." },
     { q: "Why is Phonak considered the best for connectivity?", a: "Phonak hearing aids feature universal Bluetooth technology that connects directly to any smartphone (Android & iPhone), smart TVs, and laptops for crystal clear calls and audio streaming." },
-    { q: "Does Insono provide home trials for Phonak?", a: "Yes, we offer free clinical trials and home trials so you can experience Phonak sound quality in your daily environment before purchasing." },
     { q: "Is there an exchange offer for my old hearing aids?", a: "Yes! We offer attractive trade-in and exchange discounts when upgrading your old hearing aid to a new 2026 Phonak model." },
   ],
   widex: [
@@ -34,7 +33,7 @@ const BRAND_FAQS: Record<BrandKey, { q: string; a: string }[]> = {
     { q: "Does Insono offer EMI on Widex hearing aids?", a: "Yes, 0% EMI options starting from ₹2,500/month are available on selected Widex hearing aid models." },
     { q: "What makes Widex PureSound technology unique?", a: "Widex PureSound eliminates the artificial, delayed sound common in other hearing aids, providing the most natural sound experience." },
     { q: "Are Widex hearing aids rechargeable?", a: "Yes, Widex MOMENT series features ultra-compact rechargeable options with all-day battery life." },
-    { q: "Does Insono offer free hearing test for Widex?", a: "Yes, we offer a 100% FREE hearing test & trial by certified Widex audiologists at our nearest clinic." },
+    { q: "Does Insono offer free hearing test for Widex?", a: "Yes, we offer a 100% FREE hearing test by certified Widex audiologists at our nearest clinic." },
   ],
 };
 

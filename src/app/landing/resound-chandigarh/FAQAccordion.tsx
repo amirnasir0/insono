@@ -12,10 +12,6 @@ const FAQS = [
     a: "ReSound Nexia is the world's first hearing aid to support Auracast Bluetooth, which will soon be standard in public places like airports and theaters for direct audio streaming.",
   },
   {
-    q: "Do you offer free ReSound trials in Chandigarh?",
-    a: "Yes, we provide 100% free clinical trials for the latest ReSound Nexia and OMNIA models at our Chandigarh clinic. Book your demo today.",
-  },
-  {
     q: "Does ReSound connect to iPhone and Android?",
     a: "Absolutely. ReSound is a pioneer in 'Made for iPhone' technology and also supports direct streaming for most modern Android smartphones.",
   },
@@ -25,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Do you offer home services in Chandigarh?",
-    a: "Yes, for senior citizens, we provide home hearing tests and ReSound trials across Chandigarh, Mohali, and Panchkula.",
+    a: "Yes, for senior citizens, we provide home hearing tests across Chandigarh, Mohali, and Panchkula.",
   },
 ];
 

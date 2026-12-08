@@ -11,7 +11,7 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "Phonak Hearing Aids in India — Lumity, Audeo Sphere & More | Insono Hearing",
   description:
-    "Explore Phonak hearing aids — Audeo Lumity, Audeo Sphere, Paradise, Slim & Naida. Rechargeable, Bluetooth & Roger-compatible. Prices from ₹30,000. Authorized Phonak partner. Free trial at Insono Hearing.",
+    "Explore Phonak hearing aids — Audeo Lumity, Audeo Sphere, Paradise, Slim & Naida. Rechargeable, Bluetooth & Roger-compatible. Prices from ₹30,000. Authorized Phonak partner. Free hearing test at Insono Hearing.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/phonak",
   },

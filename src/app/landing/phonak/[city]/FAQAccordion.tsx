@@ -11,10 +11,6 @@ export default function FAQAccordion({ city }: { city: string }) {
       a: `Phonak prices start from ₹18,500 and vary by technology level (Sphere, Lumity, etc.). We offer 0% EMI options for all models. Fill the form to get the latest Phonak price list instantly on WhatsApp.`,
     },
     {
-      q: `Do you offer free Phonak trials in ${city}?`,
-      a: `Yes, we offer a 100% free clinical trial of the latest Phonak models at our ${city} clinic so you can experience the sound quality before you buy.`,
-    },
-    {
       q: `Is Phonak Audeo Sphere available in ${city}?`,
       a: `Yes! Insono is an authorized partner for the latest Phonak Sphere AI technology in ${city}. You can book a live demo at our clinic today.`,
     },
@@ -27,8 +23,8 @@ export default function FAQAccordion({ city }: { city: string }) {
       a: `Phonak offers up to 4 years of international manufacturer warranty along with lifetime after-sales support at our ${city} center.`,
     },
     {
-      q: `Do you provide home visits for Phonak trials in ${city}?`,
-      a: `Yes, for senior citizens and those unable to travel, we provide home hearing tests and Phonak trials across ${city} and nearby areas.`,
+      q: `Do you provide home visits in ${city}?`,
+      a: `Yes, for senior citizens and those unable to travel, we provide home hearing tests across ${city} and nearby areas.`,
     },
   ];
 

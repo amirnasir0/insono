@@ -54,7 +54,7 @@ const brands = [
 const quickLinks = [
   { label: "All Hearing Aids", href: "/product" },
   { label: "Hearing Aid Prices", href: "/hearing-aid-price" },
-  { label: "Book Free Trial", href: "/appointment" },
+  { label: "Book Free Hearing Test", href: "/appointment" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "About Us", href: "/about-us" },
   { label: "FAQs", href: "/faq" },

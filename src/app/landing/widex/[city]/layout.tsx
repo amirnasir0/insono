@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return {
     title: `Widex Hearing Aids in ${city} | Natural Sound Tech | Insono Hearing`,
-    description: `Experience the world's most natural-sounding Widex hearing aids in ${city}. Authorized Widex partner. Free trial, expert fitting & EMI starts at ₹999.`,
+    description: `Experience the world's most natural-sounding Widex hearing aids in ${city}. Authorized Widex partner. Free hearing test, expert fitting & EMI starts at ₹999.`,
     keywords: [
       `widex hearing aids ${city.toLowerCase()}`,
       `hearing test ${city.toLowerCase()}`,

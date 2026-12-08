@@ -11,7 +11,7 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "Bluetooth Hearing Aids in India — Stream Phone, TV & More | Insono Hearing",
   description:
-    "Bluetooth hearing aids let you stream audio directly from your phone, TV, and smart devices. Compare Signia Pure, Phonak Audeo & Widex Moment Bluetooth models. Prices from ₹35,000. Free trial at Insono Hearing.",
+    "Bluetooth hearing aids let you stream audio directly from your phone, TV, and smart devices. Compare Signia Pure, Phonak Audeo & Widex Moment Bluetooth models. Prices from ₹35,000. Free hearing test at Insono Hearing.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/bluetooth",
   },
@@ -63,7 +63,7 @@ const bluetoothHearingAidFaqs = [
   },
   {
     q: "Where can I buy Bluetooth hearing aids in India?",
-    a: "You can buy Bluetooth hearing aids from authorized hearing aid centers and audiologists in major cities like Delhi, Mumbai, Bangalore, and Chennai. Insono Hearing also offers home trials, expert fitting, and price match guarantees across India.",
+    a: "You can buy Bluetooth hearing aids from authorized hearing aid centers and audiologists in major cities like Delhi, Mumbai, Bangalore, and Chennai. Insono Hearing also offers free hearing tests, expert fitting, and price match guarantees across India.",
   },
 ];
 

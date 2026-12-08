@@ -8,10 +8,6 @@ const FAQS = [
     a: "Phonak prices start from ₹18,500 and vary by technology level (Sphere, Lumity, etc.). We offer 0% EMI options for all models. Fill the form to get the latest Phonak price list instantly on WhatsApp.",
   },
   {
-    q: "Do you offer free Phonak trials in Chandigarh?",
-    a: "Yes, we offer a 100% free clinical trial of the latest Phonak models at our Chandigarh clinic so you can experience the sound quality before you buy.",
-  },
-  {
     q: "Is Phonak Audeo Sphere available in Chandigarh?",
     a: "Yes! Insono is an authorized partner for the latest Phonak Sphere AI technology in Chandigarh. You can book a live demo at our clinic today.",
   },
@@ -24,8 +20,8 @@ const FAQS = [
     a: "Phonak offers up to 4 years of international manufacturer warranty along with lifetime after-sales support at our Chandigarh center.",
   },
   {
-    q: "Do you provide home visits for Phonak trials in Chandigarh?",
-    a: "Yes, for senior citizens and those unable to travel, we provide home hearing tests and Phonak trials across Chandigarh, Mohali, and Panchkula.",
+    q: "Do you provide home visits in Chandigarh?",
+    a: "Yes, for senior citizens and those unable to travel, we provide home hearing tests across Chandigarh, Mohali, and Panchkula.",
   },
 ];
 

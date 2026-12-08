@@ -96,22 +96,17 @@ const TOP5 = [
 const COMPARISON = [
   { feature: "Multi-Brand Availability", we: true, others: false, detail: "We offer Signia, Phonak, Widex, etc. Competitors often push single brands." },
   { feature: "Best Price Guarantee", we: true, others: false, detail: "Save up to 40% with our transparent, direct-to-consumer pricing." },
-  { feature: "Free Home Trial", we: true, others: "Sometimes", detail: "Try the device in your real-life environment before buying." },
   { feature: "Pan-India Clinic Network", we: true, others: true, detail: "Widespread coverage for lifetime support." },
 ];
 
 const FAQS = [
   {
     q: "Why choose us over traditional hearing aid clinics?",
-    a: "Unlike traditional clinics that often push specific brands with high markups, we offer multi-brand choices (Signia, Phonak, Widex, etc.) at up to 40% lower prices, backed by a Free Trial and a network of certified experts.",
+    a: "Unlike traditional clinics that often push specific brands with high markups, we offer multi-brand choices (Signia, Phonak, Widex, etc.) at up to 40% lower prices, backed by a free hearing test and a network of certified experts.",
   },
   {
     q: "How do you offer better prices?",
     a: "We work directly with manufacturers and leverage our pan-India scale to pass the savings directly to you. We offer a Lowest Price Guarantee and 0% EMI options.",
-  },
-  {
-    q: "Can I try the hearing aids before purchasing?",
-    a: "Yes! We offer a Free Trial at our clinics or your home. This ensures you are 100% satisfied with the sound quality before making a decision.",
   },
   {
     q: "Are the devices authentic and warrantied?",
@@ -162,7 +157,7 @@ export default function CompetitorPageClient() {
                 Don't Overpay For <span className="text-blue-600">Hearing Aids</span>
               </h1>
               <p className="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Compare multi-brand hearing aids from Signia, Phonak, and Widex. Get unbiased expert advice, free trials, and the best prices in India.
+                Compare multi-brand hearing aids from Signia, Phonak, and Widex. Get unbiased expert advice, free hearing tests, and the best prices in India.
               </p>
 
               <button
@@ -177,7 +172,7 @@ export default function CompetitorPageClient() {
                   <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
                   </div>
-                  <span className="text-sm font-bold text-slate-700">Free Trial</span>
+                  <span className="text-sm font-bold text-slate-700">Free Hearing Test</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">

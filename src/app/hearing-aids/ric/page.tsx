@@ -11,14 +11,14 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "RIC Hearing Aids in India — Prices, Models & Features | Insono Hearing",
   description:
-    "RIC (Receiver-in-Canal) hearing aids are discreet, powerful & ideal for mild to severe hearing loss. Compare Signia Pure, Phonak Audeo & Widex Moment RIC models. Prices from ₹25,000. Free 3-day trial at Insono Hearing.",
+    "RIC (Receiver-in-Canal) hearing aids are discreet, powerful & ideal for mild to severe hearing loss. Compare Signia Pure, Phonak Audeo & Widex Moment RIC models. Prices from ₹25,000. Free hearing test at Insono Hearing.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/ric",
   },
   openGraph: {
     title: "RIC Hearing Aids India — Prices & Models | Insono Hearing",
     description:
-      "Compare RIC hearing aids from Signia, Phonak & Widex — small, discreet, speaker-in-canal design. Prices from ₹25,000. Free trial available.",
+      "Compare RIC hearing aids from Signia, Phonak & Widex — small, discreet, speaker-in-canal design. Prices from ₹25,000. Free hearing test available.",
     url: "https://www.insonohearing.com/hearing-aids/ric",
     type: "website",
   },
@@ -63,7 +63,7 @@ const ricHearingAidFaqs = [
   },
   {
     q: "Where can I buy RIC hearing aids in India?",
-    a: "RIC hearing aids are available at authorized hearing clinics and audiologists across India. Insono Hearing offers free consultations, home trials, and personalized fittings with leading RIC models from global brands.",
+    a: "RIC hearing aids are available at authorized hearing clinics and audiologists across India. Insono Hearing offers free consultations and personalized fittings with leading RIC models from global brands.",
   },
 ];
 

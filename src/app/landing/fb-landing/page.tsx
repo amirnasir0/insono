@@ -34,7 +34,7 @@ export default function HearingAidLanding() {
             onClick={goToForm}
             className="bg-[#1f5ca8] text-white px-10 py-3 rounded-full text-lg font-semibold shadow-md hover:bg-[#174c8c] active:scale-95 transition"
           >
-            Sign up for a free trial →
+            Book a free hearing test →
           </button>
         </div>
       </section>
@@ -98,7 +98,7 @@ export default function HearingAidLanding() {
         </h2>
 
         <p className="mt-4 text-center text-gray-700 text-lg">
-          Available for trial at <strong>1000+ clinics</strong> in{" "}
+          Available at <strong>1000+ clinics</strong> in{" "}
           <strong>450+ cities</strong> across India.
           <br />
           Also available with <strong>home visit service</strong>.
@@ -168,7 +168,7 @@ export default function HearingAidLanding() {
           onClick={goToForm}
           className="mt-8 bg-[#1f5ca8] text-white px-10 py-3 rounded-full text-lg font-semibold shadow-md hover:bg-[#174c8c] active:scale-95 transition"
         >
-          Book the free hearing aid trial →
+          Book your free hearing test →
         </button>
       </section>
 

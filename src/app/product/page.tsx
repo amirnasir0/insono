@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.insonohearing.com/product" },
   openGraph: {
     title: "All Hearing Aid Models | Insono Hearing",
-    description: "Explore hearing aids from top brands — Signia, Phonak, Widex, Oticon. Genuine products, expert fitting, free trial.",
+    description: "Explore hearing aids from top brands — Signia, Phonak, Widex, Oticon. Genuine products, expert fitting, free hearing test.",
     url: "https://www.insonohearing.com/product",
   },
 };

@@ -63,7 +63,7 @@ const cicHearingAidFaqs = [
   },
   {
     q: "Where can I buy CIC hearing aids in India?",
-    a: "You can buy CIC hearing aids from authorized hearing clinics and audiologists across India. Insono Hearing offers custom CIC fittings, free trials, and brand comparisons with doorstep support in cities like Delhi, Noida, and Gurgaon.",
+    a: "You can buy CIC hearing aids from authorized hearing clinics and audiologists across India. Insono Hearing offers custom CIC fittings, free hearing tests and brand comparisons with doorstep support in cities like Delhi, Noida, and Gurgaon.",
   },
 ];
 

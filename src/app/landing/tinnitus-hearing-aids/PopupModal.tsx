@@ -61,7 +61,7 @@ export default function PopupModal() {
                     "Signia Notch Therapy, Widex Zen & Phonak Tinnitus Balance",
                     "All model prices with EMI breakdown",
                     "Tinnitus masking feature comparison",
-                    "Exclusive clinic discount & free trial offer",
+                    "Exclusive clinic discount offer",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[12px] text-slate-700 font-medium">
                       <span className="text-emerald-500 font-black text-sm leading-none mt-0.5">✓</span>

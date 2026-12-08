@@ -12,10 +12,6 @@ const FAQS = [
     a: "Yes! Every offer includes a 100% free hearing test conducted by a certified audiologist at your nearest Insono clinic. No purchase required.",
   },
   {
-    q: "Can I get a 7-day free trial under this offer?",
-    a: "Yes. All our offers include a 7-day free home trial of the hearing aid of your choice. If you're not satisfied, return it — no questions asked.",
-  },
-  {
     q: "Is EMI available on the offer price?",
     a: "Absolutely. We offer 0% EMI starting at ₹999/month on all models, even during promotional offers. Our team will help you choose the best plan.",
   },

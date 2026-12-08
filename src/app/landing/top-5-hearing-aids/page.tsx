@@ -7,9 +7,9 @@ import { PopupTrigger } from "./PopupTrigger";
 import PopupModal from "./PopupModal";
 
 export const metadata: Metadata = {
-  title: "Top 5 Hearing Aids in India 2026 — Book a Free Trial | Insono Hearing",
+  title: "Top 5 Hearing Aids in India 2026 — Book a Free Hearing Test | Insono Hearing",
   description:
-    "Experience the world's most advanced hearing aids. AI-powered, invisible, and rechargeable. Book your free trial today at 450+ cities. Limited slots available.",
+    "Experience the world's most advanced hearing aids. AI-powered, invisible, and rechargeable. Book your free hearing test today at 450+ cities. Limited slots available.",
 };
 
 const TOP5 = [
@@ -131,13 +131,12 @@ const REVIEWS = [
     avatarColor: "bg-rose-600",
     time: "2 weeks ago",
     location: "Bangalore",
-    text: "Got the Signia Styletto — looks amazing and sounds even better. The 7-day free trial gave me full confidence before buying. Zero hidden charges.",
+    text: "Got the Signia Styletto — looks amazing and sounds even better. Zero hidden charges.",
   },
 ];
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test",    others: false },
-  { feature: "7-Day Free Trial",      others: false },
   { feature: "Genuine Products",      others: "Sometimes" },
   { feature: "EMI / 0% Finance",      others: false },
   { feature: "Home Delivery (COD)",   others: false },
@@ -482,7 +481,7 @@ export default function Top5LandingPage() {
 
                 <p className="t5-up d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
                   Compare Signia, Phonak, Widex &amp; more — AI-powered, rechargeable, and virtually invisible. Get a{" "}
-                  <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at India&apos;s most trusted hearing aid center.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> at India&apos;s most trusted hearing aid center.
                 </p>
 
                 <div className="t5-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -526,9 +525,9 @@ export default function Top5LandingPage() {
               <div className="t5-up d4 w-full lg:w-[380px] flex-shrink-0 pt-8">
                 <div id="lead-form" className="bg-white rounded-[2.5rem] shadow-2xl p-10 text-slate-900 relative overflow-hidden border border-slate-50">
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
-                    Free Trial
+                    Free Hearing Test
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Prices &amp; Claim Free Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Prices &amp; Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 price list for all 5 models instantly on WhatsApp.</p>
                   <LeadForm />
                   <p className="text-center text-[10px] text-slate-400 mt-6 uppercase tracking-widest font-bold">

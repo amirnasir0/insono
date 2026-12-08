@@ -87,7 +87,7 @@ export default function LeadForm({
             ? "व्हाट्सएप पर प्राइस लिस्ट पाएं"
             : compact
             ? "प्राइस लिस्ट और ऑफर पाएं"
-            : "प्राइस लिस्ट और मुफ्त ट्रायल पाएं"}
+            : "प्राइस लिस्ट और मुफ्त जांच पाएं"}
           <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </span>
       </button>

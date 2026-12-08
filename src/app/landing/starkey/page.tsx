@@ -50,7 +50,7 @@ export default function Page() {
     { q: "Free hearing test?", a: "Yes, free consultation." },
     { q: "Warranty on Starkey?", a: "Up to 4 years." },
     { q: "Special feature?", a: "Health tracking & fall detection." },
-    { q: "How to book demo?", a: "Call now to book trial." },
+    { q: "How to book demo?", a: "Call now to book a free hearing test." },
   ];
 
   return (

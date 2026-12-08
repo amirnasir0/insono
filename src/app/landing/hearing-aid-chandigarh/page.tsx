@@ -86,7 +86,7 @@ const FAQS = [
   },
   {
     q: "Which is the best hearing aid brand in India?",
-    a: "Signia, Phonak, and Widex are the top-tier brands. The 'best' brand depends on your hearing loss and lifestyle. We offer free trials of all top brands at our Chandigarh clinic to help you decide.",
+    a: "Signia, Phonak, and Widex are the top-tier brands. The 'best' brand depends on your hearing loss and lifestyle. Our audiologists at the Chandigarh clinic will help you decide.",
   },
   {
     q: "Do you offer free hearing tests in Chandigarh?",
@@ -97,8 +97,8 @@ const FAQS = [
     a: "Yes, most modern hearing aids from Phonak and Signia come with Bluetooth for direct streaming of calls and music from your smartphone.",
   },
   {
-    q: "Do you provide home trials in Chandigarh?",
-    a: "Yes, we offer home hearing tests and trials across Chandigarh, Mohali, and Panchkula for those who cannot visit our clinic.",
+    q: "Do you offer home hearing tests in Chandigarh?",
+    a: "Yes, we offer home hearing tests across Chandigarh, Mohali, and Panchkula for those who cannot visit our clinic.",
   },
   {
     q: "What warranty do you provide?",
@@ -310,7 +310,6 @@ export default function ChandigarhLandingPage() {
             </div>
             {[
               { feature: "Free Hearing Test",    insono: true, others: false },
-              { feature: "7-Day Free Trial",      insono: true, others: false },
               { feature: "Genuine Products",      insono: true, others: "Sometimes" },
               { feature: "EMI / 0% Finance",      insono: true, others: false },
               { feature: "Home Delivery (COD)",   insono: true, others: false },
@@ -442,7 +441,7 @@ export default function ChandigarhLandingPage() {
                 </h1>
 
                 <p className="hc-fade-up-d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
-                  Discover the <span className="text-[#184A99] font-bold underline decoration-4 decoration-[#184A99]/10 underline-offset-8">2026 Elite Collection</span>. Experience digital clarity with a <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at Chandigarh&apos;s most trusted center.
+                  Discover the <span className="text-[#184A99] font-bold underline decoration-4 decoration-[#184A99]/10 underline-offset-8">2026 Elite Collection</span>. Experience digital clarity with a <span className="text-[#184A99] font-bold">Free Hearing Test</span> at Chandigarh&apos;s most trusted center.
                 </p>
 
                 <div className="hc-fade-up-d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -504,7 +503,7 @@ export default function ChandigarhLandingPage() {
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
                     Free Consultation
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Prices & Claim Free Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Prices & Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 Brands Price List instantly on WhatsApp.</p>
                   <LeadForm />
                 </div>
@@ -584,7 +583,6 @@ export default function ChandigarhLandingPage() {
               </div>
               {[
                 { feature: "Free Hearing Test",    insono: true, others: false },
-                { feature: "7-Day Free Trial",      insono: true, others: false },
                 { feature: "Genuine Products",      insono: true, others: "Sometimes" },
                 { feature: "EMI / 0% Finance",      insono: true, others: false },
                 { feature: "Home Delivery (COD)",   insono: true, others: false },

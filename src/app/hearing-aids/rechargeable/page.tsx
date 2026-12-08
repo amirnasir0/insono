@@ -11,7 +11,7 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "Rechargeable Hearing Aids in India — No Batteries, Charge Overnight | Insono Hearing",
   description:
-    "Rechargeable hearing aids charge overnight and last a full day — no fumbling with tiny batteries. Compare Signia Charge&Go, Phonak Lumity & Widex Moment rechargeable models. Prices from ₹30,000. Free trial available.",
+    "Rechargeable hearing aids charge overnight and last a full day — no fumbling with tiny batteries. Compare Signia Charge&Go, Phonak Lumity & Widex Moment rechargeable models. Prices from ₹30,000. Free hearing test available.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/rechargeable",
   },
@@ -63,7 +63,7 @@ const rechargeableHearingAidFaqs = [
   },
   {
     q: "Where can I buy rechargeable hearing aids in India?",
-    a: "You can buy rechargeable hearing aids from authorized clinics and audiologists across India. Insono Hearing offers free home trials, professional fitting, and price-match guarantees on leading rechargeable models.",
+    a: "You can buy rechargeable hearing aids from authorized clinics and audiologists across India. Insono Hearing offers free hearing tests, professional fitting, and price-match guarantees on leading rechargeable models.",
   },
 ];
 

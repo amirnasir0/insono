@@ -11,10 +11,6 @@ export default function FAQAccordion({ city }: { city: string }) {
       a: `Oticon prices start from ₹22,000 onwards and vary by technology level (Intent, Real, More, Zircon). We offer 0% EMI options for all models. Fill the form to get the latest Oticon price list instantly on WhatsApp.`,
     },
     {
-      q: `Do you offer free Oticon trials in ${city}?`,
-      a: `Yes, we offer a 100% free clinical trial of the latest Oticon models at our ${city} clinic so you can experience BrainHearing sound quality before you buy.`,
-    },
-    {
       q: `Is Oticon Intent available in ${city}?`,
       a: `Yes! Insono is an authorized partner for the latest Oticon Intent 4D sensor technology in ${city}. You can book a live demo at our clinic today.`,
     },
@@ -27,8 +23,8 @@ export default function FAQAccordion({ city }: { city: string }) {
       a: `Oticon offers up to 4 years of international manufacturer warranty along with lifetime after-sales support at our ${city} center.`,
     },
     {
-      q: `Do you provide home visits for Oticon trials in ${city}?`,
-      a: `Yes, for senior citizens and those unable to travel, we provide home hearing tests and Oticon trials across ${city} and nearby areas.`,
+      q: `Do you provide home visits in ${city}?`,
+      a: `Yes, for senior citizens and those unable to travel, we provide home hearing tests across ${city} and nearby areas.`,
     },
   ];
 

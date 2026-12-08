@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Do you offer home visits in Chandigarh?",
-    a: "Yes, home hearing tests and trials are available across Chandigarh, especially for senior citizens who prefer in-home consultation.",
+    a: "Yes, home hearing tests are available across Chandigarh, especially for senior citizens who prefer in-home consultation.",
   },
   {
     q: "Is there warranty and after-sales support?",

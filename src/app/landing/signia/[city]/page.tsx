@@ -100,7 +100,6 @@ const REVIEWS_BASE = [
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test",    others: false },
-  { feature: "7-Day Free Trial",      others: false },
   { feature: "Genuine Products",      others: "Sometimes" },
   { feature: "EMI / 0% Finance",      others: false },
   { feature: "Home Delivery (COD)",   others: false },
@@ -131,7 +130,7 @@ export default async function SigniaCityPage({
     {
       ...REVIEWS_BASE[2],
       location: city,
-      text: "Free hearing test was done professionally. Got a 7-day trial before I bought. Cash on delivery made it easy. Very happy with my Signia Styletto — looks great too!",
+      text: "Free hearing test was done professionally. Cash on delivery made it easy. Very happy with my Signia Styletto — looks great too!",
     },
     {
       ...REVIEWS_BASE[3],
@@ -427,7 +426,7 @@ export default async function SigniaCityPage({
                     2026 Elite Collection
                   </span>
                   . Experience digital clarity with a{" "}
-                  <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at {city}&apos;s most trusted center.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> at {city}&apos;s most trusted center.
                 </p>
 
                 <div className="si-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -473,7 +472,7 @@ export default async function SigniaCityPage({
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
                     Free Consultation
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Signia Prices &amp; Claim Free Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Signia Prices &amp; Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 Signia Price List instantly on WhatsApp.</p>
                   <LeadForm city={citySlug} />
                 </div>

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Hearing Aid Offers & Deals 2026 | Insono Hearing",
-  description: "Limited time offers on premium hearing aids — Signia, Phonak, Widex, Oticon. Free hearing test, 7-day trial & 0% EMI. Claim your offer today.",
+  description: "Limited time offers on premium hearing aids — Signia, Phonak, Widex, Oticon. Free hearing test, expert fitting & 0% EMI. Claim your offer today.",
 };
 
 const FEATURED_MODELS = [
@@ -68,7 +68,6 @@ const BRAND_LOGOS = [
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test",    others: false },
-  { feature: "7-Day Free Trial",      others: false },
   { feature: "Genuine Products",      others: "Sometimes" },
   { feature: "EMI / 0% Finance",      others: false },
   { feature: "Home Delivery (COD)",   others: false },
@@ -79,7 +78,7 @@ const COMPARISON_ROWS = [
 
 const REVIEWS = [
   { name: "Vikram Sharma",   initials: "VS", avatarColor: "bg-[#184A99]",  location: "Delhi",      time: "1 month ago",  text: "Got the seasonal offer on Signia Pure — saved over ₹25,000. The audiologist was excellent and fitted me on the same day. Highly recommend Insono!" },
-  { name: "Anita Rao",       initials: "AR", avatarColor: "bg-emerald-600", location: "Mumbai",    time: "2 months ago", text: "Got the seasonal discount for my mom. They gave a 7-day trial before we committed. The Widex MOMENT sounds incredibly natural. Thank you Insono!" },
+  { name: "Anita Rao",       initials: "AR", avatarColor: "bg-emerald-600", location: "Mumbai",    time: "2 months ago", text: "Got the seasonal discount for my mom. The Widex MOMENT sounds incredibly natural. Thank you Insono!" },
   { name: "Kuldeep Dhillon", initials: "KD", avatarColor: "bg-purple-600",  location: "Chandigarh", time: "3 weeks ago",  text: "The seasonal offer included free home delivery and 0% EMI. I got the Phonak Lumity at a price I couldn't find anywhere else. After-sales support is great." },
   { name: "Meena Verma",     initials: "MV", avatarColor: "bg-rose-600",    location: "Noida",     time: "2 weeks ago",  text: "Didn't know what to expect but the free hearing test was thorough and the offer price was genuinely lower than other stores. Very happy with my purchase." },
 ];
@@ -175,7 +174,7 @@ export default async function OffersLandingPage() {
 
             {/* Trust pills */}
             <div className="of-up d1 flex flex-wrap justify-center gap-2 mb-4">
-              {["✓ Free Hearing Test", "✓ 7-Day Trial", "✓ 0% EMI"].map((t) => (
+              {["✓ Free Hearing Test", "✓ 0% EMI"].map((t) => (
                 <span key={t} className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full px-3 py-1">{t}</span>
               ))}
             </div>
@@ -376,7 +375,7 @@ export default async function OffersLandingPage() {
 
                 {/* Trust pills */}
                 <div className="of-up d2 flex flex-wrap gap-3 mb-8">
-                  {["✓ Free Hearing Test", "✓ 7-Day Free Trial", "✓ 0% EMI Available", "✓ Certified Audiologist"].map((t) => (
+                  {["✓ Free Hearing Test", "✓ 0% EMI Available", "✓ Certified Audiologist"].map((t) => (
                     <span key={t} className="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full px-4 py-1.5">{t}</span>
                   ))}
                 </div>

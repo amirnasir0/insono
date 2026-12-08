@@ -63,7 +63,7 @@ const bteHearingAidFaqs = [
   },
   {
     q: "Where can I buy BTE hearing aids in India?",
-    a: "You can buy BTE hearing aids from authorized hearing aid clinics and audiologists across India. Insono Hearing offers free consultations, trials, and professional fittings for the latest BTE models from global brands.",
+    a: "You can buy BTE hearing aids from authorized hearing aid clinics and audiologists across India. Insono Hearing offers free consultations and professional fittings for the latest BTE models from global brands.",
   },
 ];
 

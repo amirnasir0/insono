@@ -10,16 +10,16 @@ import LeadForm from "./LeadForm";
 import FAQAccordion from "./FAQAccordion";
 
 export const metadata: Metadata = {
-  title: "Find Nearest Insono Hearing Aid Clinic | Certified Audiologists & Free Trial",
+  title: "Find Nearest Insono Hearing Aid Clinic | Certified Audiologists & Free Hearing Test",
   description:
-    "Find your nearest Insono certified hearing aid diagnostic and fitting clinic. Expert audiologists, free diagnostic testing, and trials. Book a free slot today.",
+    "Find your nearest Insono certified hearing aid diagnostic and fitting clinic. Expert audiologists and free diagnostic testing. Book a free slot today.",
   alternates: {
     canonical: "https://insonohearing.com/landing/clinic",
   },
   openGraph: {
     title: "Find Nearest Insono Clinic | Expert Hearing Care India",
     description:
-      "India's trusted hearing aid clinic network. Free diagnostic hearing test & multi-brand trials. Consult with certified audiologists near you.",
+      "India's trusted hearing aid clinic network. Free diagnostic hearing test by certified audiologists. Consult with certified audiologists near you.",
     url: "https://insonohearing.com/landing/clinic",
     type: "website",
   },
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     question: "Is the hearing test and audiogram free?",
-    answer: "Yes. When you book through this page, your diagnostic hearing test, audiologist consultation, and live device trial are 100% free with zero obligation.",
+    answer: "Yes. When you book through this page, your diagnostic hearing test and audiologist consultation are 100% free with zero obligation.",
   },
   {
     question: "Do I need to schedule an appointment in advance?",
@@ -218,7 +218,7 @@ export default function ClinicListingPage() {
                     <Award className="w-3.5 h-3.5 text-blue-600" />
                   </div>
                   <span className="text-sm md:text-base font-semibold text-slate-700">
-                    Free diagnostic hearing test & multi-brand trials
+                    Free diagnostic hearing test by certified audiologists
                   </span>
                 </li>
               </ul>
@@ -349,8 +349,8 @@ export default function ClinicListingPage() {
               },
               {
                 icon: <Zap className="w-6 h-6 md:w-8 md:h-8" />,
-                title: "Multi-Brand Trials & Demos",
-                desc: "Try the latest rechargeable and invisible models across multiple brands in-clinic before buying.",
+                title: "Multi-Brand Choice",
+                desc: "Compare the latest rechargeable and invisible models across multiple brands with a certified audiologist.",
               },
               {
                 icon: <MapPin className="w-6 h-6 md:w-8 md:h-8" />,

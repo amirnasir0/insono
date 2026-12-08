@@ -321,7 +321,7 @@ export default function HearingAidPricesPage({ products }: { products: Product[]
         {[
           { icon: "🏠", title: "Home Visit Available",  desc: "We come to you — free doorstep consultation in select cities." },
           { icon: "💰", title: "Price Match Guarantee", desc: "Found a lower price elsewhere? We'll match it, no questions asked." },
-          { icon: "🎧", title: "Free Trial Period",      desc: "Try before you buy with our risk-free 7-day hearing aid trial." },
+          { icon: "🎧", title: "Free Hearing Test", desc: "Certified audiologists test your hearing and recommend the right model, free." },
         ].map((item) => (
           <div key={item.title} className="flex gap-4 items-start p-5 bg-white rounded-2xl border border-gray-100 shadow-sm">
             <span className="text-2xl">{item.icon}</span>

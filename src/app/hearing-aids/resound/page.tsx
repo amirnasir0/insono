@@ -88,7 +88,7 @@ export default function ResoundPage() {
           <p className="text-gray-700 mb-5 text-sm sm:text-base">
             Discover the remarkable innovation of <strong>ReSound hearing aids</strong> — the pioneers of 
             Organic Hearing, premium natural sound quality, and seamless connectivity. 
-            Check specifications, download pricing, and request your free trial.
+            Check specifications, download pricing, and book a free hearing test.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
             <Link

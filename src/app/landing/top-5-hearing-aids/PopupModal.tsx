@@ -61,7 +61,7 @@ export default function PopupModal() {
                     "All 5 models with 2026 prices & EMI breakdown",
                     "Signia, Phonak & Widex brand comparison",
                     "Invisible, rechargeable & AI model guide",
-                    "Free trial booking — no obligation",
+                    "Free hearing test — no obligation",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[12px] text-slate-700 font-medium">
                       <span className="text-emerald-500 font-black text-sm leading-none mt-0.5">✓</span>

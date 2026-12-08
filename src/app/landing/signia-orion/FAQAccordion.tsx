@@ -20,10 +20,6 @@ const FAQS = [
     a: "The Signia Orion series is priced highly competitively for a premium German hearing aid. Prices vary depending on the specific model (rechargeable, invisible custom, or ultra-power BTE). Insono offers a best-price guarantee along with 0% interest EMI options starting at ₹18,000.",
   },
   {
-    q: "Can I try the Signia Orion for free before buying?",
-    a: "Yes. We offer a Free 3-Day Trial of the Signia Orion. You can test the device's comfort and sound clarity in your actual daily settings—whether at home, during family dinners, or at work—with no obligation.",
-  },
-  {
     q: "How many sound processing channels does the Signia Orion have?",
     a: "The flagship models like the Signia Orion C&G 200 come with 48 channels of digital sound processing. This enables our certified audiologists to program the device with high precision, tailored to your exact hearing threshold.",
   },

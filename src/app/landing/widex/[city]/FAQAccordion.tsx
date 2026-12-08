@@ -16,7 +16,7 @@ export default function FAQAccordion({ city }: { city: string }) {
     },
     {
       q: `Is Widex MOMENT Sheer available in ${city}?`,
-      a: `Yes, Insono is an authorized premium partner for Widex in ${city}. We have the entire MOMENT Sheer collection available for a free clinical trial.`,
+      a: `Yes, Insono is an authorized premium partner for Widex in ${city}. We have the entire MOMENT Sheer collection available.`,
     },
     {
       q: "Does Widex have rechargeable models?",
@@ -27,8 +27,8 @@ export default function FAQAccordion({ city }: { city: string }) {
       a: `Widex offers up to 4 years of international warranty. Insono provides additional after-sales support and free servicing at our ${city} center.`,
     },
     {
-      q: `Do you offer home trials for Widex in ${city}?`,
-      a: `Yes, we provide home hearing tests and trials of Widex hearing aids across ${city} for your convenience.`,
+      q: `Do you offer home hearing tests in ${city}?`,
+      a: `Yes, we provide home hearing tests across ${city} for your convenience.`,
     },
   ];
 

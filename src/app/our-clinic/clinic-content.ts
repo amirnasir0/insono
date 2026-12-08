@@ -46,7 +46,7 @@ export const clinicContent: Record<string, RichClinicContent> = {
   "andheri-mumbai": {
     metaTitle: "Hearing Aid Clinic in Andheri West, Mumbai | Insono",
     metaDescription:
-      "Visit Insono's hearing aid clinic in Andheri West, Lokhandwala Complex for hearing assessment, hearing aid fitting, servicing, trials and personalised hearing care.",
+      "Visit Insono's hearing aid clinic in Andheri West, Lokhandwala Complex for hearing assessment, hearing aid fitting, servicing and personalised hearing care.",
     h1: "Hearing Aid Clinic in Andheri West, Mumbai",
     intro:
       "Insono Hearing Solutions' Andheri West clinic is located inside Palmspring Apartment, Lokhandwala Complex, Mumbai. Opened in 2026, the clinic provides hearing assessments, hearing aid consultations, fitting, programming, servicing and follow-up support for patients in Andheri West and nearby areas including Versova, 7 Bungalows and Oshiwara.",
@@ -86,7 +86,6 @@ export const clinicContent: Record<string, RichClinicContent> = {
       "Hearing assessment and evaluation",
       "Hearing aid consultation",
       "Hearing aid fitting and programming",
-      "Hearing aid trial",
       "Hearing aid servicing and troubleshooting",
       "Follow-up adjustments and aftercare",
       "Hearing aid accessories and support",
@@ -114,9 +113,9 @@ export const clinicContent: Record<string, RichClinicContent> = {
         text: "The results are discussed with you to help understand your hearing needs and available hearing care options.",
       },
       {
-        title: "Hearing Aid Trial",
+        title: "Hearing Aid Selection",
         icon: "headphones",
-        text: "If a hearing aid is recommended, you can experience how different hearing solutions perform and discuss the options suitable for your needs.",
+        text: "If a hearing aid is recommended, the audiologist explains the options that suit your hearing, lifestyle and budget.",
       },
       {
         title: "Fitting & Aftercare",
@@ -126,7 +125,7 @@ export const clinicContent: Record<string, RichClinicContent> = {
     ],
     audiologist: {
       name: "Mr. Shobhit Pandey",
-      bio: "Mr. Shobhit Pandey is the audiologist serving patients at Insono Hearing Solutions' Andheri West clinic. He assists patients with hearing assessments, hearing aid consultations, trials, fitting, programming and follow-up support.",
+      bio: "Mr. Shobhit Pandey is the audiologist serving patients at Insono Hearing Solutions' Andheri West clinic. He assists patients with hearing assessments, hearing aid consultations, fitting, programming and follow-up support.",
     },
     // Review text is verbatim from Google — do not edit spelling or wording.
     reviews: [
@@ -189,7 +188,7 @@ export const clinicContent: Record<string, RichClinicContent> = {
       },
     ],
     cta: {
-      text: "Looking for a hearing aid clinic in Andheri West, Mumbai? Visit Insono Hearing Solutions at Lokhandwala Complex for hearing assessment, hearing aid consultation, trials, fitting, servicing and follow-up support.",
+      text: "Looking for a hearing aid clinic in Andheri West, Mumbai? Visit Insono Hearing Solutions at Lokhandwala Complex for hearing assessment, hearing aid consultation, fitting, servicing and follow-up support.",
       phone: "+916204260510",
       phoneDisplay: "+91 6204260510",
     },

@@ -110,7 +110,7 @@ const brands = [
 const quickLinks = [
   { label: "All Hearing Aids", href: "/product", icon: Headphones },
   { label: "Hearing Aid Prices", href: "/hearing-aid-price", icon: Tag },
-  { label: "Book Free Trial", href: "/appointment", icon: Calendar },
+  { label: "Book Free Hearing Test", href: "/appointment", icon: Calendar },
   { label: "Our Clinics", href: "/our-clinic", icon: MapPin },
   { label: "Contact Us", href: "/contact-us", icon: Phone },
   { label: "FAQs", href: "/faq", icon: HelpCircle },

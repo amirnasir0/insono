@@ -55,7 +55,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     seoTitle: "Hearing Aid Near You | Best Price, Free Test & Authorized Clinic – Insono",
     seoDescription: "Find the best hearing aid near you. Free diagnostic hearing test, all top brands — Signia, Phonak, Widex & more. Prices from ₹9,999. Book free appointment today.",
     heroH1: "Hearing Aid Price List 2026",
-    heroSubtitle: "Compare top brands — Signia, Phonak, Widex, ReSound & more. Free Clinical Trial at your nearest Insono authorized center.",
+    heroSubtitle: "Compare top brands — Signia, Phonak, Widex, ReSound & more. Free Hearing Test at your nearest Insono authorized center.",
     urgencyBar: "A call can save you up to ₹31,500 on hearing aids",
     heroBullets: [
       { icon: <BadgePercent className="w-4 h-4 text-green-600" />, iconBg: "bg-green-100", text: `Save up to <span class="text-green-600 font-bold">₹31,500</span> on top brands` },
@@ -81,7 +81,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     reviewTexts: [
       "Excellent service at Insono. The audiologist was very patient in explaining which model suited my hearing loss. Got fitted the same day. Highly recommend!",
       "I was confused between multiple brands but the team at Insono helped me choose the right hearing aid. Sound quality is amazing and the price was transparent — no hidden charges.",
-      "Free hearing test was done professionally. Got a 7-day trial before I bought. Very happy with my hearing aid!",
+      "Free hearing test was done professionally. Very happy with my hearing aid!",
       "My mother got her hearing aid from Insono. The home delivery was on time and the after-sales support has been wonderful. Will recommend to everyone.",
     ],
     waText: "Hi, I want to know about hearing aids near me",
@@ -89,11 +89,11 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
   },
   signia: {
     name: "Signia",
-    seoTitle: "Signia Hearing Aid Price India 2026 | Free Trial & EMI – Insono",
+    seoTitle: "Signia Hearing Aid Price India 2026 | Free Hearing Test & EMI – Insono",
     seoDescription: "Explore Signia hearing aids in India. Invisible & rechargeable models from ₹15,000. Certified Signia Partner, free hearing test & 0% EMI available.",
     heroH1: "Signia Hearing Aid Price List 2026",
-    heroSubtitle: "Discover the 2026 Elite Signia Collection. Experience German digital sound clarity with a Free Clinical Trial at your nearest Insono center.",
-    urgencyBar: "Limited Trial Slots Available — Authorized Signia Partner",
+    heroSubtitle: "Discover the 2026 Elite Signia Collection. Experience German digital sound clarity with a Free Hearing Test at your nearest Insono center.",
+    urgencyBar: "Limited Free Hearing Test Slots Available — Authorized Signia Partner",
     heroBullets: [
       { icon: <BadgePercent className="w-4 h-4 text-green-600" />, iconBg: "bg-green-100", text: `Save up to <span class="text-green-600 font-bold">₹31,500</span>` },
       { icon: <EyeOff className="w-4 h-4 text-blue-600" />, iconBg: "bg-blue-100", text: "Invisible but Powerful Design" },
@@ -117,7 +117,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     reviewTexts: [
       "Excellent service at Insono. The audiologist was very patient in explaining which Signia model suited my hearing loss. Got fitted the same day. Highly recommend!",
       "I was confused between multiple brands but the team at Insono helped me choose Signia Pure Charge&Go. Sound quality is amazing and the price was transparent — no hidden charges.",
-      "Free hearing test done professionally. Got a 7-day trial before I bought. Very happy with my Signia Styletto — looks great too!",
+      "Free hearing test done professionally. Very happy with my Signia Styletto — looks great too!",
       "My mother got her Signia hearing aid from Insono. The home delivery was on time and after-sales support has been wonderful. Will recommend to everyone.",
     ],
     waText: "Hi, I want to chat with an audiologist about Signia hearing aids near me",
@@ -128,8 +128,8 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     seoTitle: "Phonak Hearing Aid Near You | Authorized Clinic – Free Test & Best Price",
     seoDescription: "Find the nearest authorized Phonak hearing aid clinic. Free hearing test, certified audiologists & best price. Phonak prices from ₹15,000. Book free appointment today.",
     heroH1: "Phonak Hearing Aids Price List 2026",
-    heroSubtitle: "Discover the 2026 Phonak Collection. Experience Swiss precision with a Free Clinical Trial at your nearest authorized Phonak center.",
-    urgencyBar: "Limited Free Trial Slots Available — Authorized Phonak Partner",
+    heroSubtitle: "Discover the 2026 Phonak Collection. Experience Swiss precision with a Free Hearing Test at your nearest authorized Phonak center.",
+    urgencyBar: "Limited Free Hearing Test Slots Available — Authorized Phonak Partner",
     heroBullets: [
       { icon: <BadgePercent className="w-4 h-4 text-green-600" />, iconBg: "bg-green-100", text: `Save up to <span class="text-green-600 font-bold">₹31,500</span> on Phonak aids` },
       { icon: <EyeOff className="w-4 h-4 text-blue-600" />, iconBg: "bg-blue-100", text: "Universal Bluetooth — Any Phone" },
@@ -139,7 +139,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     heroImages: [
       { src: "/hearwave/phonak-hero-final.png", alt: "Phonak Hearing Aid" },
     ],
-    formHeading: "Download Phonak Prices & Claim Free Trial",
+    formHeading: "Download Phonak Prices & Book Free Hearing Test",
     formSubtitle: "Get the full 2026 Phonak Price List instantly — free callback within minutes.",
     productSectionHeading: "Phonak 2026 Model Comparison",
     tableProducts: [
@@ -151,7 +151,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     reviewTexts: [
       "Got my Phonak Audeo fitted at Insono. The AutoSense AI is incredible — adjusts automatically in every environment. Highly recommend!",
       "Was confused between brands but Insono team recommended Phonak Lumity after my audiogram. Sound quality is amazing and pricing was transparent — no hidden charges.",
-      "Free hearing test done professionally. Got 7-day trial before buying. Very happy with my Phonak — Bluetooth connectivity works perfectly!",
+      "Free hearing test done professionally. Very happy with my Phonak — Bluetooth connectivity works perfectly!",
       "My father got his Phonak hearing aid from Insono. Home delivery was on time and after-sales support has been wonderful. Will recommend to everyone.",
     ],
     waText: "Hi, I want to chat with an audiologist about Phonak hearing aids near me",
@@ -162,8 +162,8 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     seoTitle: "Widex Hearing Aid Near You | Authorized Clinic – Free Test & Best Price",
     seoDescription: "Find the nearest authorized Widex hearing aid clinic. Free hearing test, certified audiologists & best price. Widex prices from ₹15,000. Book free appointment today.",
     heroH1: "Widex Hearing Aids Price List 2026",
-    heroSubtitle: "Experience the world's most natural hearing technology with a Free Clinical Trial at your nearest authorized Widex center.",
-    urgencyBar: "Limited Free Trial Slots Available — Authorized Widex Partner",
+    heroSubtitle: "Experience the world's most natural hearing technology with a Free Hearing Test at your nearest authorized Widex center.",
+    urgencyBar: "Limited Free Hearing Test Slots Available — Authorized Widex Partner",
     heroBullets: [
       { icon: <BadgePercent className="w-4 h-4 text-green-600" />, iconBg: "bg-green-100", text: `Save up to <span class="text-green-600 font-bold">₹31,500</span> on Widex aids` },
       { icon: <EyeOff className="w-4 h-4 text-blue-600" />, iconBg: "bg-blue-100", text: "Natural sound with Widex PureSound technology" },
@@ -173,7 +173,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     heroImages: [
       { src: "/hearwave/widex-hero.png", alt: "Widex Hearing Aid" },
     ],
-    formHeading: "Download Widex Prices & Claim Free Trial",
+    formHeading: "Download Widex Prices & Book Free Hearing Test",
     formSubtitle: "Get the full 2026 Widex Price List instantly — free callback within minutes.",
     productSectionHeading: "Widex 2026 Model Comparison",
     tableProducts: [
@@ -185,7 +185,7 @@ const BRANDS: Record<BrandKey, BrandConfig> = {
     reviewTexts: [
       "Got my Widex Moment fitted at Insono. The PureSound technology is incredible — the most natural sound I've ever heard. Highly recommend!",
       "Was confused between brands but Insono team recommended Widex EVOKE after my audiogram. The AI personalization is amazing and pricing was transparent.",
-      "Free hearing test done professionally. Got 7-day trial before buying. Very happy with my Widex MOMENT — sounds completely natural!",
+      "Free hearing test done professionally. Very happy with my Widex MOMENT — sounds completely natural!",
       "My mother got her Widex hearing aid from Insono. The home delivery was on time and lifetime tuning support has been wonderful. Will recommend to everyone.",
     ],
     waText: "Hi, I want to chat with an audiologist about Widex hearing aids near me",
@@ -372,7 +372,7 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
             <div className="hidden lg:block order-3 w-full bnm-up bnm-d2" id="lead-section">
               <div className="max-w-md mx-auto lg:ml-auto lg:mr-0">
                 <div className="bg-orange-500 text-white text-xs font-bold text-center py-2.5 rounded-t-3xl shadow-sm">
-                  ⚡ Limited Free Trial Slots This Week — Unlock Price &amp; Book Yours Now
+                  ⚡ Limited Free Hearing Test Slots This Week — Unlock Price &amp; Book Yours Now
                 </div>
                 <div className="bg-white rounded-b-3xl shadow-xl p-6 md:p-7 border border-slate-100">
                 <h3 className="text-xl md:text-2xl font-bold text-center mb-4 text-slate-800 tracking-tight">{config.formHeading}</h3>
@@ -421,7 +421,7 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
         <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
           <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 text-slate-900">{config.productSectionHeading}</h2>
-            <p className="text-slate-500 text-base md:text-lg">Multi-brand comparison at one place. Try before you buy — no pressure.</p>
+            <p className="text-slate-500 text-base md:text-lg">Multi-brand comparison at one place. Expert advice, no pressure to buy.</p>
           </div>
 
           {/* Desktop table */}
@@ -520,7 +520,7 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
             <p className="text-slate-800 font-bold text-sm md:text-xl leading-relaxed">
               📌 Prices start from <span className="text-[#184A99] font-black">₹15,000</span> —{" "}
               <PopupTrigger className="text-[#184A99] underline font-bold cursor-pointer inline">see {currentMonth.toLowerCase()} prices</PopupTrigger>
-              {" "}+ get your free trial slot.
+              {" "}+ get your free hearing test slot.
             </p>
           </div>
         </div>
@@ -577,7 +577,6 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
             {[
               { feature: "Free Hearing Check-Ups",     insono: true,  others: true },
               { feature: "Experienced Audiologists",   insono: true,  others: false },
-              { feature: "Free Device Trials",         insono: true,  others: false },
               { feature: "Free Fine-Tunings",          insono: true,  others: false },
               { feature: "Extended Warranty",          insono: true,  others: false },
               { feature: "Top Brand Availability",     insono: true,  others: false },
@@ -617,7 +616,7 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
               <div className="grid gap-4 md:gap-6">
                 {[
                   { title: brandSlug === "generic" ? "Multi-Brand Authorized Center" : `Authorized ${config.name} Partner`, desc: brandSlug === "generic" ? "Signia, Phonak, Widex, Oticon — all genuine with official warranty." : `100% genuine ${config.name} hearing aids with official warranty.` },
-                  { title: "Free Trial & Hearing Test", desc: "Experience the sound before you commit. No obligation." },
+                  { title: "Free Hearing Test", desc: "Know your hearing before you decide. No obligation." },
                   { title: "0% EMI & Senior Discounts", desc: "Flexible payment options starting from ₹2,500/month." },
                   { title: "Lifetime Free Tuning", desc: "Ongoing adjustments & software updates at zero cost." },
                 ].map((item, i) => (

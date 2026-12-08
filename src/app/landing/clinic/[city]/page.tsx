@@ -249,7 +249,7 @@ export default async function ClinicCityLandingPage({
                     <Award className="w-3.5 h-3.5 text-blue-600" />
                   </div>
                   <span className="text-sm md:text-base font-semibold text-slate-700">
-                    Free diagnostic hearing test & multi-brand trials
+                    Free diagnostic hearing test by certified audiologists
                   </span>
                 </li>
               </ul>
@@ -427,8 +427,8 @@ export default async function ClinicCityLandingPage({
               },
               {
                 icon: <Zap className="w-6 h-6 md:w-8 md:h-8" />,
-                title: "Multi-Brand Trials & Demos",
-                desc: "Try the latest rechargeable and invisible models across multiple brands in-clinic before buying.",
+                title: "Multi-Brand Choice",
+                desc: "Compare the latest rechargeable and invisible models across multiple brands with a certified audiologist.",
               },
               {
                 icon: <MapPin className="w-6 h-6 md:w-8 md:h-8" />,

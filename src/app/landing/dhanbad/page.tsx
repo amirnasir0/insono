@@ -55,7 +55,7 @@ const dhanbadFaqs = [
   },
   {
     q: "Do you offer home visits in Dhanbad?",
-    a: "Yes, we provide home hearing tests and hearing aid trials across Dhanbad for senior citizens and patients who prefer in-home consultation.",
+    a: "Yes, we provide home hearing tests across Dhanbad for senior citizens and patients who prefer in-home consultation.",
   },
   {
     q: "Is there a warranty and after-sales support?",

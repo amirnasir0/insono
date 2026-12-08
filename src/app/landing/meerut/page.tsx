@@ -57,7 +57,7 @@ const meerutFaqs = [
   },
   {
     q: "Do you offer home visit service in Meerut?",
-    a: "Yes, home hearing test and hearing aid trials are available anywhere in Meerut.",
+    a: "Yes, home hearing tests are available anywhere in Meerut.",
   },
   {
     q: "Is warranty provided?",

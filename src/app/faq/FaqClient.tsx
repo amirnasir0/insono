@@ -12,10 +12,6 @@ const faqs = [
     a: "Our audiologists conduct thorough hearing evaluations to determine if a hearing aid is suitable for your specific hearing profile and lifestyle.",
   },
   {
-    q: "Can I try a hearing aid before purchasing?",
-    a: "Yes! We offer trial periods for many of our models, so you can experience the benefits in real-life situations before making a purchase.",
-  },
-  {
     q: "How often should I get my hearing checked?",
     a: "We recommend getting your hearing checked at least once a year or sooner if you notice changes in your hearing abilities.",
   },

@@ -51,7 +51,7 @@ const lucknowFaqs = [
   },
   {
     q: "Do you offer home visits in Lucknow?",
-    a: "Yes, we provide home hearing tests and hearing aid trials across Lucknow for senior citizens and patients who prefer in-home consultation.",
+    a: "Yes, we provide home hearing tests across Lucknow for senior citizens and patients who prefer in-home consultation.",
   },
   {
     q: "Is there a warranty and after-sales support?",

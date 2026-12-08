@@ -7,9 +7,9 @@ import { PopupTrigger } from "./PopupTrigger";
 import PopupModal from "./PopupModal";
 
 export const metadata: Metadata = {
-  title: "Signia Orion Series Hearing Aids Price in India 2026 — Book a Free Trial",
+  title: "Signia Orion Series Hearing Aids Price in India 2026 — Book a Free Hearing Test",
   description:
-    "Discover the rugged reliability of the German-engineered Signia Orion series. Rechargeable, Bluetooth, RIC, and custom formats. Save up to ₹31,500 + 0% interest EMI options. Try it free today.",
+    "Discover the rugged reliability of the German-engineered Signia Orion series. Rechargeable, Bluetooth, RIC, and custom formats. Save up to ₹31,500 + 0% interest EMI options. Book a free hearing test today.",
 };
 
 const TOP5 = [
@@ -98,7 +98,7 @@ const REVIEWS = [
     avatarColor: "bg-emerald-600",
     time: "2 months ago",
     location: "Kolkata",
-    text: "Took a trial of the Orion 2 RIC and fell in love with it. Sound quality is incredibly natural. Insono made the transaction quick, gave us high discount, and set up 0% EMI.",
+    text: "Got the Orion 2 RIC and fell in love with it. Sound quality is incredibly natural. Insono made the transaction quick, gave us high discount, and set up 0% EMI.",
   },
   {
     name: "Honey Kumar",
@@ -120,7 +120,6 @@ const REVIEWS = [
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test", others: false },
-  { feature: "7-Day Free Trial", others: false },
   { feature: "Genuine Products", others: "Sometimes" },
   { feature: "EMI / 0% Finance", others: false },
   { feature: "Home Delivery (COD)", others: false },
@@ -258,7 +257,7 @@ export default function OrionLandingPage() {
               </li>
               <li className="flex items-center gap-3 bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3">
                 <div className="w-9 h-9 rounded-xl bg-[#184A99]/10 flex items-center justify-center flex-shrink-0 text-lg">🩺</div>
-                <span className="text-[13px] font-semibold text-slate-700 leading-snug">Free 3-Day clinical trial + expert audiologist tuning</span>
+                <span className="text-[13px] font-semibold text-slate-700 leading-snug">Free hearing test + expert audiologist tuning</span>
               </li>
             </ul>
           </div>
@@ -461,7 +460,7 @@ export default function OrionLandingPage() {
 
                 <p className="t5-up d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
                   Compare rechargeable, Bluetooth-enabled, RIC, custom CIC, and heavy-duty BTE models in the legendary Signia Orion series. Schedule your{" "}
-                  <span className="text-[#184A99] font-bold">Free Clinical Trial</span> today.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> today.
                 </p>
 
                 <div className="t5-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -505,9 +504,9 @@ export default function OrionLandingPage() {
               <div className="t5-up d4 w-full lg:w-[360px] xl:w-[380px] flex-shrink-0 pt-0">
                 <div id="lead-form" className="bg-white rounded-[2.5rem] shadow-2xl p-10 text-slate-900 relative overflow-hidden border border-slate-50">
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
-                    Free Trial
+                    Free Hearing Test
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Get Price List &amp; Book Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Get Price List &amp; Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Download the complete Signia Orion 2026 price guide instantly on WhatsApp.</p>
                   <LeadForm />
                   <p className="text-center text-[10px] text-slate-400 mt-6 uppercase tracking-widest font-bold">

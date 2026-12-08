@@ -77,10 +77,6 @@ export default function Page() {
       a: "Yes, built-in tinnitus therapy programs.",
     },
     {
-      q: "Free trial for Phonak Infinio?",
-      a: "Yes, free audiologist demo at Insono clinics.",
-    },
-    {
       q: "What warranty on Phonak Infinio?",
       a: "Up to 4 years extended warranty.",
     },

@@ -16,10 +16,6 @@ const FAQS = [
     a: "Some of the highest-rated models are the Signia Silk Charge&Go IX (world's first invisible rechargeable), Signia Styletto IX (ultra-slim fashion model), and Signia Pure Charge&Go IX (excellent for noisy environments).",
   },
   {
-    q: "Can I try Siemens hearing aids for free before buying?",
-    a: "Yes! Insono offers a 100% Free 3-Day Trial. You can test the latest Siemens (Signia) models at our authorized clinics or in the comfort of your own home in select cities with zero purchase obligation.",
-  },
-  {
     q: "Do Siemens hearing aids support Bluetooth and app control?",
     a: "Yes, all premium and mid-range Signia (Siemens) models come with Bluetooth connectivity for streaming phone calls, music, and TV sound directly. You can also customize volume and programs via the Signia app.",
   },

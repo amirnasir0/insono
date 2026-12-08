@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
       <section className="mb-8">
         <h2 className="text-xl font-semibold mb-3">2. Why we use it</h2>
         <ul className="list-disc pl-6 space-y-2">
-          <li>To contact you by call, SMS or WhatsApp about your enquiry, book your hearing test or trial, and provide our services.</li>
+          <li>To contact you by call, SMS or WhatsApp about your enquiry, book your hearing test, and provide our services.</li>
           <li>To understand which adverts and pages bring enquiries, so we can improve our website and advertising.</li>
           <li>To measure advertising results with Google and Meta, including by sharing a secure, one-way coded (hashed) version of your phone number or email so they can match it to an ad click.</li>
           <li>To prevent spam and misuse, and to meet legal obligations.</li>

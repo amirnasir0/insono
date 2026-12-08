@@ -25,10 +25,6 @@ const defaultFaqs: FAQItem[] = [
     a: "Our audiologists run a complete hearing evaluation and recommend the best device based on your hearing needs, lifestyle, and budget.",
   },
   {
-    q: "Do new hearing aids come with a trial period?",
-    a: "Yes, we offer a trial period so you can test the device in real-life situations. Adjustments or model changes are possible if needed.",
-  },
-  {
     q: "What follow-up care is included?",
     a: "We provide regular fine-tuning sessions, maintenance, and checkups to ensure your device works perfectly over time.",
   },

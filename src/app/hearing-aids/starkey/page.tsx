@@ -11,7 +11,7 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "Starkey Hearing Aids – Prices, Models & Features in India | Insono Hearing Solutions",
   description:
-    "Discover Starkey hearing aids featuring advanced health tracking, AI noise reduction, fall alerts, and crystal-clear sound. Book a free consultation, download price list, or trial a model.",
+    "Discover Starkey hearing aids featuring advanced health tracking, AI noise reduction, fall alerts, and crystal-clear sound. Book a free consultation or download the price list.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/starkey",
   },
@@ -88,7 +88,7 @@ export default function StarkeyPage() {
           <p className="text-gray-700 mb-5 text-sm sm:text-base">
             Experience the next generation of <strong>Starkey hearing aids</strong> — the global leaders in 
             smart hearing tech with health monitoring, fall detection, and next-level sound processing. 
-            Download the latest price catalog and schedule a free trial at our clinics.
+            Download the latest price catalog and book a free hearing test at our clinics.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
             <Link

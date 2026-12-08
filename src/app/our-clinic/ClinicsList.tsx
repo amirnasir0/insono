@@ -53,7 +53,6 @@ const stats = [
 /* ---------- Trust strip ---------- */
 const trustFeatures = [
   { emoji: "🎧", label: "Free Hearing Test" },
-  { emoji: "🏠", label: "3-Day Home Trial" },
   { emoji: "💳", label: "0% EMI Available" },
   { emoji: "🛡️", label: "Up to 4-Year Warranty" },
   { emoji: "✅", label: "100% Genuine Devices" },
@@ -66,7 +65,6 @@ const comparisonRows: { text: string; insono: boolean; others: boolean }[] = [
   { text: "Free hearing test, anytime", insono: true, others: false },
   { text: "Free preliminary hearing report", insono: true, others: false },
   { text: "Home visits by audiologists", insono: true, others: false },
-  { text: "3-day home trial before purchase", insono: true, others: false },
   { text: "Live expert consultation anytime", insono: true, others: false },
   { text: "Multiple brand choices (5+ brands)", insono: true, others: false },
   { text: "Service & warranty reminders", insono: true, others: false },

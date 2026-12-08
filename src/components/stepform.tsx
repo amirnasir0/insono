@@ -135,7 +135,7 @@
 //             text={
 //               step === 5
 //                 ? "Please enter some information to book an in-store trial"
-//                 : "Check if they qualify for an in-store hearing aid trial"
+//                 : "Book a free hearing test"
 //             }
 //           />
 
@@ -480,7 +480,7 @@ export default function MultiStepForm() {
             text={
               step === 5
                 ? "Thank you! Your appointment is confirmed"
-                : "Check if they qualify for an in-store hearing aid trial"
+                : "Book a free hearing test"
             }
           />
 

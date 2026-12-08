@@ -51,7 +51,6 @@ export default function PopupModal({ offerName, badge }: { offerName: string; ba
                   {[
                     "Special offer pricing on all major brands",
                     "Free hearing test at nearest clinic",
-                    "7-day free trial — no commitment",
                     "0% EMI available on all models",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[12px] text-slate-700 font-medium">

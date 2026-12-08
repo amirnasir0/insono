@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Latest Hearing Aid Price in India 2026 | Signia, Phonak, Widex, Oticon",
     description:
-      "Discover the updated 2026 price list for Signia, Phonak, Widex, and Oticon hearing aids. Compare basic, advanced & premium models. Free trials & consultation available.",
+      "Discover the updated 2026 price list for Signia, Phonak, Widex, and Oticon hearing aids. Compare basic, advanced & premium models. Free hearing test & consultation available.",
     url: "https://www.insonohearing.com/hearing-aid-price",
     siteName: "Insono Hearing Solutions",
     images: [{ url: "https://www.insonohearing.com/logo.webp", width: 1200, height: 630 }],

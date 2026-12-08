@@ -16,8 +16,8 @@ export async function generateMetadata({
   const city = formatCity(citySlug);
 
   return {
-    title: `Oticon Hearing Aids in ${city} | Free Test & Trial | Insono Hearing`,
-    description: `Experience the latest Oticon Intent, Real and More hearing aids in ${city}. Authorized Oticon partner. Free clinical trial & expert consultation. EMI starts at ₹999.`,
+    title: `Oticon Hearing Aids in ${city} | Free Hearing Test | Insono Hearing`,
+    description: `Experience the latest Oticon Intent, Real and More hearing aids in ${city}. Authorized Oticon partner. Free hearing test & expert consultation. EMI starts at ₹999.`,
     keywords: [
       `oticon hearing aids ${city.toLowerCase()}`,
       `hearing test ${city.toLowerCase()}`,

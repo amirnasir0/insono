@@ -11,7 +11,7 @@ import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 export const metadata: Metadata = {
   title: "IIC Invisible Hearing Aids in India — Prices & Models | Insono Hearing",
   description:
-    "IIC (Invisible-in-Canal) hearing aids sit completely inside the ear canal — no one can see them. Compare Signia Silk, Phonak Virto & Widex IIC models. Custom-fit, prices from ₹60,000. Free trial at Insono Hearing.",
+    "IIC (Invisible-in-Canal) hearing aids sit completely inside the ear canal — no one can see them. Compare Signia Silk, Phonak Virto & Widex IIC models. Custom-fit, prices from ₹60,000. Free hearing test at Insono Hearing.",
   alternates: {
     canonical: "https://www.insonohearing.com/hearing-aids/iic",
   },
@@ -63,7 +63,7 @@ const iicHearingAidFaqs = [
   },
   {
     q: "Where can I buy IIC hearing aids in India?",
-    a: "You can buy IIC hearing aids from authorized clinics and audiologists across India. Insono Hearing offers free consultations, home trials, and personalized fittings for all major IIC brands with service support across Delhi, Noida, and Gurgaon.",
+    a: "You can buy IIC hearing aids from authorized clinics and audiologists across India. Insono Hearing offers free consultations and personalized fittings for all major IIC brands with service support across Delhi, Noida, and Gurgaon.",
   },
 ];
 

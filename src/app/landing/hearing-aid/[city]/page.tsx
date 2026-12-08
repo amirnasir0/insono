@@ -25,7 +25,6 @@ const BRAND_LOGOS = [
 
 const COMPARISON_ROWS = [
   { feature: "Free Hearing Test", others: false },
-  { feature: "7-Day Free Trial", others: false },
   { feature: "Genuine Products", others: "Sometimes" },
   { feature: "EMI / 0% Finance", others: false },
   { feature: "Home Delivery (COD)", others: false },
@@ -144,7 +143,7 @@ export default async function HearingAidCityPage({
     {
       ...REVIEWS_BASE[2],
       location: city,
-      text: "Free hearing test was done professionally. Got a 7-day trial before I bought. Cash on delivery made it easy. Very happy with my hearing aid — looks great too!",
+      text: "Free hearing test was done professionally. Cash on delivery made it easy. Very happy with my hearing aid — looks great too!",
     },
     {
       ...REVIEWS_BASE[3],
@@ -474,7 +473,7 @@ export default async function HearingAidCityPage({
 
                 <p className="ha-up d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
                   Compare top brands — Signia, Phonak, Widex, ReSound &amp; more. Get a{" "}
-                  <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at {city}&apos;s most trusted hearing aid center.
+                  <span className="text-[#184A99] font-bold">Free Hearing Test</span> at {city}&apos;s most trusted hearing aid center.
                 </p>
 
                 <div className="ha-up d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -520,7 +519,7 @@ export default async function HearingAidCityPage({
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
                     Free Consultation
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Hearing Aid Prices &amp; Claim Free Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Hearing Aid Prices &amp; Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 Price List for all major brands instantly on WhatsApp.</p>
                   <LeadForm city={citySlug} />
                 </div>

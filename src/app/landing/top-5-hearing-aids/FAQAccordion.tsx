@@ -12,16 +12,8 @@ const FAQS = [
     a: "Prices vary based on the technology level. Entry-level digital hearing aids start around ₹18,500, while premium AI-powered models can go higher. We offer a best-price guarantee and 0% EMI options to make them affordable.",
   },
   {
-    q: "Can I try these hearing aids for free before purchasing?",
-    a: "Yes! We offer a Free 3-Day Trial at our clinics or even at your home in select cities. This allows you to experience the sound quality and comfort in your real-life environment before making a decision.",
-  },
-  {
     q: "Are these hearing aids really invisible?",
     a: "Absolutely. Models like the Signia Silk and Starkey Evolv AI are designed to sit deep inside the ear canal (IIC), making them virtually invisible to others while providing crystal-clear sound.",
-  },
-  {
-    q: "Do you offer home trials and audiologist consultations?",
-    a: "Yes, Insono has a network of 1,500+ certified audiologists across 450+ cities in India. We provide comprehensive hearing tests, expert consultations, and trials at our clinics or through home visits.",
   },
   {
     q: "Is there a warranty provided on the devices?",

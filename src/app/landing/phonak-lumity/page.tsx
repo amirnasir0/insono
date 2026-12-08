@@ -77,10 +77,6 @@ export default function Page() {
       a: "Latest AI that adapts to 200+ listening situations.",
     },
     {
-      q: "Free trial available for Phonak Lumity?",
-      a: "Yes, free demo at Insono clinics near you.",
-    },
-    {
       q: "What warranty comes with Phonak Lumity?",
       a: "2 to 4 years manufacturer warranty.",
     },

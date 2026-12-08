@@ -14,7 +14,7 @@ import { useUtmParams } from "@/app/landing/_hooks/useUtmParams";
 const QUICK_PERKS = [
   "🎁 Up to ₹31,500 OFF",
   "🩺 Free Hearing Test",
-  "👂 Multi-Brand Trial",
+  "👂 All Top Brands",
   "🛡️ Lifetime Service",
 ];
 
@@ -173,7 +173,7 @@ function FestivePopup({ onClose }: { onClose: () => void }) {
 
             {/* Micro urgency line */}
             <div className="flex items-center justify-between text-[10px] font-semibold text-amber-800 bg-amber-50/80 px-2.5 py-1 rounded-md border border-amber-200/60">
-              <span>⚡ Only 6 trial slots left this week!</span>
+              <span>⚡ Only 6 free test slots left this week!</span>
               <span className="text-red-700 font-bold">Limited Offer</span>
             </div>
 

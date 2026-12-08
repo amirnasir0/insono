@@ -16,8 +16,8 @@ export async function generateMetadata({
   const city = formatCity(citySlug);
 
   return {
-    title: `Phonak Hearing Aids in ${city} | Free Test & Trial | Insono Hearing`,
-    description: `Experience the latest Phonak Audeo Sphere AI and Lumity hearing aids in ${city}. Authorized Phonak partner. Free clinical trial & expert consultation. EMI starts at ₹999.`,
+    title: `Phonak Hearing Aids in ${city} | Free Hearing Test | Insono Hearing`,
+    description: `Experience the latest Phonak Audeo Sphere AI and Lumity hearing aids in ${city}. Authorized Phonak partner. Free hearing test & expert consultation. EMI starts at ₹999.`,
     keywords: [
       `phonak hearing aids ${city.toLowerCase()}`,
       `hearing test ${city.toLowerCase()}`,

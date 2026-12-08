@@ -61,10 +61,6 @@ const invisibleHearingAidFaqs = [
     q: "Do invisible hearing aids come with a warranty?",
     a: "Yes, most brands offer a 2-year international warranty on invisible hearing aids, with the option to extend coverage in India. The warranty covers manufacturing defects and service support.",
   },
-  {
-    q: "How can I try invisible hearing aids before buying?",
-    a: "You can book a free trial or in-clinic demo with Insono Hearing. Our audiologists will test your hearing, fit an invisible device, and let you experience the difference before you decide to buy.",
-  },
 ];
 
 

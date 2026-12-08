@@ -85,7 +85,7 @@ export default function LeadForm({
         }`}
       >
         <span className="relative z-10 flex items-center gap-2">
-          {isMobile ? "Get Price List on WhatsApp" : (compact ? "Get Brand Price List" : "Download Prices & Claim Free Trial")}
+          {isMobile ? "Get Price List on WhatsApp" : (compact ? "Get Brand Price List" : "Download Prices & Book Free Hearing Test")}
           <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </span>
       </button>

@@ -123,8 +123,8 @@ export default function ThankYouPage() {
               {
                 step: "3",
                 color: "bg-amber-500",
-                title: "7-day home trial",
-                desc: "Try your chosen hearing aid at home for 7 days. Buy only if you're 100% satisfied.",
+                title: "Expert fitting",
+                desc: "Your audiologist fits and fine-tunes the hearing aid you choose for your hearing.",
               },
             ].map((s) => (
               <div key={s.step} className="flex gap-4 items-start">

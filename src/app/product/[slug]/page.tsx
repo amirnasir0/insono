@@ -37,14 +37,14 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.insonohearing.
 
 // Unique meta descriptions for products whose descriptions start with the same text
 const SEO_DESCRIPTIONS: Record<string, string> = {
-  "terra-ric-r": "Phonak Terra RIC-R receiver-in-canal hearing aid with universal connectivity. Free 3-day trial & expert fitting at Insono Hearing.",
+  "terra-ric-r": "Phonak Terra RIC-R receiver-in-canal hearing aid with universal connectivity. Free hearing test & expert fitting at Insono Hearing.",
   "terra-ric-312": "Phonak TERRA+ RIC-312 receiver-in-canal hearing aid with universal connectivity. Genuine product with manufacturer warranty & expert fitting at Insono.",
-  "terra-ric": "Phonak Kit Terra RIC-R receiver-in-canal hearing aid with universal connectivity. Check price, features & book a free 3-day trial at Insono Hearing.",
-  "terra-bte": "Phonak Terra+ BTE behind-the-ear hearing aid with universal connectivity. 100% genuine, expert fitting & free 3-day trial available at Insono Hearing.",
-  "signia-orion-psp-75": "Signia Orion P/SP 75 rechargeable BTE hearing aid for moderate to severe-to-profound hearing loss. Free 3-day trial & expert fitting at Insono Hearing.",
-  "signia-orion-cg-psp-50": "Signia Orion C&G P/SP 50 rechargeable behind-the-ear hearing aid. 100% genuine with manufacturer warranty, expert fitting & free 3-day trial at Insono.",
-  "go-pro-power-d-bte": "Oticon Go Pro Power D behind-the-ear hearing aid. 100% genuine with manufacturer warranty, expert fitting & free 3-day trial at Insono Hearing.",
-  "go-pro-d-vc-bte-go-pro-d-bte": "Oticon Go Pro D VC / Go Pro D BTE hearing aid. Check price, features & book a free 3-day trial with expert fitting at Insono Hearing.",
+  "terra-ric": "Phonak Kit Terra RIC-R receiver-in-canal hearing aid with universal connectivity. Check price, features & book a free hearing test at Insono Hearing.",
+  "terra-bte": "Phonak Terra+ BTE behind-the-ear hearing aid with universal connectivity. 100% genuine, expert fitting & free hearing test available at Insono Hearing.",
+  "signia-orion-psp-75": "Signia Orion P/SP 75 rechargeable BTE hearing aid for moderate to severe-to-profound hearing loss. Free hearing test & expert fitting at Insono Hearing.",
+  "signia-orion-cg-psp-50": "Signia Orion C&G P/SP 50 rechargeable behind-the-ear hearing aid. 100% genuine with manufacturer warranty, expert fitting & free hearing test at Insono.",
+  "go-pro-power-d-bte": "Oticon Go Pro Power D behind-the-ear hearing aid. 100% genuine with manufacturer warranty, expert fitting & free hearing test at Insono Hearing.",
+  "go-pro-d-vc-bte-go-pro-d-bte": "Oticon Go Pro D VC / Go Pro D BTE hearing aid. Check price, features & book a free hearing test with expert fitting at Insono Hearing.",
 };
 
 // Unique titles for products listed twice with the same name
@@ -136,13 +136,13 @@ function generateFAQs(product: Product): { question: string; answer: string }[] 
   if (product.mrp) {
     faqs.push({
       question: `What is the price of the ${product.title}?`,
-      answer: `The ${product.title} is priced at ₹${product.mrp.toLocaleString()}. Insono Hearing offers flexible EMI options and financing. Contact us for the latest offers and to schedule a free trial.`,
+      answer: `The ${product.title} is priced at ₹${product.mrp.toLocaleString()}. Insono Hearing offers flexible EMI options and financing. Contact us for the latest offers and to book a free hearing test.`,
     });
   }
 
   faqs.push({
-    question: `Where can I get a free trial of the ${product.title} in India?`,
-    answer: `Insono Hearing offers free trials for the ${product.title} at our clinics. Book an appointment online or call us to experience the device before making a decision.`,
+    question: `Where can I buy the ${product.title} in India?`,
+    answer: `You can buy the ${product.title} at Insono Hearing clinics across India. Book a free hearing test online or call us, and our audiologist will check whether it suits your hearing.`,
   });
 
   return faqs;
@@ -169,7 +169,7 @@ export async function generateMetadata({
   const description =
     SEO_DESCRIPTIONS[product.slug] ||
     (product.description?.replace(/<[^>]+>/g, "").trim().slice(0, 155)) ||
-    `${product.title} — ${techStr ? `${techStr} hearing aid` : `${brandName} hearing aid`}${priceStr}. Free 3-day trial & expert fitting available at Insono Hearing. 100% genuine with manufacturer warranty.`;
+    `${product.title} — ${techStr ? `${techStr} hearing aid` : `${brandName} hearing aid`}${priceStr}. Free hearing test & expert fitting available at Insono Hearing. 100% genuine with manufacturer warranty.`;
 
   const image = product.images[0] || `${BASE_URL}/logo.webp`;
   const canonicalUrl = `https://www.insonohearing.com/product/${product.slug}`;
@@ -384,12 +384,12 @@ export default async function ProductPage({
               href={`/appointment?utm_source=product&utm_medium=single_product&utm_campaign=${encodeURIComponent(product.title)}`}
               className="flex-1 border-2 border-[#023784] text-[#023784] px-6 py-3.5 rounded-xl font-bold hover:bg-[#023784] hover:text-white transition text-center text-base"
             >
-              Book Free Trial
+              Book Free Hearing Test
             </Link>
           </div>
 
           <div className="flex items-center gap-4 text-xs text-gray-500 mb-6">
-            <span>✅ Free 3-day home trial</span>
+            <span>✅ Free hearing test</span>
             <span>·</span>
             <span>🚚 Cash on delivery</span>
             <span>·</span>

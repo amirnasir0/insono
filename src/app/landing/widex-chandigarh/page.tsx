@@ -90,7 +90,7 @@ const FAQS = [
   },
   {
     q: "Is Widex MOMENT Sheer available in Chandigarh?",
-    a: "Yes, Insono is an authorized premium partner for Widex in Chandigarh. We have the entire MOMENT Sheer collection available for a free clinical trial.",
+    a: "Yes, Insono is an authorized premium partner for Widex in Chandigarh. We have the entire MOMENT Sheer collection available.",
   },
   {
     q: "Does Widex have rechargeable models?",
@@ -101,8 +101,8 @@ const FAQS = [
     a: "Widex offers up to 4 years of international warranty. Insono provides additional after-sales support and free servicing at our Chandigarh center.",
   },
   {
-    q: "Do you offer home trials for Widex in Chandigarh?",
-    a: "Yes, we provide home hearing tests and trials of Widex hearing aids across Chandigarh, Mohali, and Panchkula for your convenience.",
+    q: "Do you offer home hearing tests in Chandigarh?",
+    a: "Yes, we provide home hearing tests across Chandigarh, Mohali, and Panchkula for your convenience.",
   },
 ];
 
@@ -129,7 +129,7 @@ const REVIEWS = [
     avatarColor: "bg-purple-600",
     location: "Mohali",
     time: "3 months ago",
-    text: "I was looking for something invisible. Widex IIC was the perfect fit. Extremely happy with the professional service and the free trial period.",
+    text: "I was looking for something invisible. Widex IIC was the perfect fit. Extremely happy with the professional service.",
   },
   {
     name: "Rajiv Singla",
@@ -310,7 +310,6 @@ export default function ChandigarhLandingPage() {
             </div>
             {[
               { feature: "Free Hearing Test",    insono: true, others: false },
-              { feature: "7-Day Free Trial",      insono: true, others: false },
               { feature: "Genuine Products",      insono: true, others: "Sometimes" },
               { feature: "EMI / 0% Finance",      insono: true, others: false },
               { feature: "Home Delivery (COD)",   insono: true, others: false },
@@ -442,7 +441,7 @@ export default function ChandigarhLandingPage() {
                 </h1>
 
                 <p className="wx-fade-up-d2 text-slate-500 text-xl mb-12 max-w-xl leading-relaxed font-medium">
-                  Discover the <span className="text-[#184A99] font-bold underline decoration-4 decoration-[#184A99]/10 underline-offset-8">2026 Elite Collection</span>. Experience digital clarity with a <span className="text-[#184A99] font-bold">Free Clinical Trial</span> at Chandigarh&apos;s most trusted center.
+                  Discover the <span className="text-[#184A99] font-bold underline decoration-4 decoration-[#184A99]/10 underline-offset-8">2026 Elite Collection</span>. Experience digital clarity with a <span className="text-[#184A99] font-bold">Free Hearing Test</span> at Chandigarh&apos;s most trusted center.
                 </p>
 
                 <div className="wx-fade-up-d3 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100 mb-12">
@@ -504,7 +503,7 @@ export default function ChandigarhLandingPage() {
                   <div className="absolute top-0 right-0 bg-[#E83D6D] text-white text-[10px] font-bold px-5 py-2 rounded-bl-2xl uppercase tracking-widest">
                     Free Consultation
                   </div>
-                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Widex Prices & Claim Free Trial</h2>
+                  <h2 className="text-2xl font-bold mb-3 pt-4 text-[#0D2240]">Download Widex Prices & Book Free Hearing Test</h2>
                   <p className="text-slate-500 text-xs mb-8 leading-relaxed">Get the full 2026 Widex Price List instantly on WhatsApp.</p>
                   <LeadForm />
                 </div>
@@ -584,7 +583,6 @@ export default function ChandigarhLandingPage() {
               </div>
               {[
                 { feature: "Free Hearing Test",    insono: true, others: false },
-                { feature: "7-Day Free Trial",      insono: true, others: false },
                 { feature: "Genuine Products",      insono: true, others: "Sometimes" },
                 { feature: "EMI / 0% Finance",      insono: true, others: false },
                 { feature: "Home Delivery (COD)",   insono: true, others: false },

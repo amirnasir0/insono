@@ -86,7 +86,7 @@ export default function LeadForm({
             ? "Get Price List on WhatsApp"
             : compact
             ? "Get Brand Price List"
-            : "Download Prices & Claim Free Trial"}
+            : "Download Prices & Book Free Hearing Test"}
           <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </span>
       </button>

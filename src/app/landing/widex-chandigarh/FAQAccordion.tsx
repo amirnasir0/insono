@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: "Is Widex MOMENT Sheer available in Chandigarh?",
-    a: "Yes, Insono is an authorized premium partner for Widex in Chandigarh. We have the entire MOMENT Sheer collection available for a free clinical trial.",
+    a: "Yes, Insono is an authorized premium partner for Widex in Chandigarh. We have the entire MOMENT Sheer collection available.",
   },
   {
     q: "Does Widex have rechargeable models?",
@@ -24,8 +24,8 @@ const FAQS = [
     a: "Widex offers up to 4 years of international warranty. Insono provides additional after-sales support and free servicing at our Chandigarh center.",
   },
   {
-    q: "Do you offer home trials for Widex in Chandigarh?",
-    a: "Yes, we provide home hearing tests and trials of Widex hearing aids across Chandigarh, Mohali, and Panchkula for your convenience.",
+    q: "Do you offer home hearing tests in Chandigarh?",
+    a: "Yes, we provide home hearing tests across Chandigarh, Mohali, and Panchkula for your convenience.",
   },
 ];
 

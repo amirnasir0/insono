@@ -73,10 +73,6 @@ export default function Page() {
       a: "Auto-adjusts sound in 200+ environments intelligently.",
     },
     {
-      q: "Is free trial available for Phonak Paradise?",
-      a: "Yes, free hearing test + trial at our clinics.",
-    },
-    {
       q: "Does Phonak Paradise work with myPhonak App?",
       a: "Yes, full volume & program control via app.",
     },

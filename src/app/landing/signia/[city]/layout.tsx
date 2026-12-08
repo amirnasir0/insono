@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return {
     title: `Signia Hearing Aids in ${city} | Latest Models & Best Prices`,
-    description: `Experience the latest Signia IX Platform and Silk hearing aids in ${city}. Get free trials, expert fitting, and best prices on all Signia models at Insono.`,
+    description: `Experience the latest Signia IX Platform and Silk hearing aids in ${city}. Get a free hearing test, expert fitting, and best prices on all Signia models at Insono.`,
     keywords: [
       `signia hearing aids ${city.toLowerCase()}`,
       `hearing test ${city.toLowerCase()}`,
