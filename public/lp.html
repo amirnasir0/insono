@@ -30,6 +30,19 @@
     .badge-dynamic { background: #fce8ff; color: #7b1fa2; }
     .badge-generic { background: #fff3cd; color: #856404; }
     .badge-other   { background: #f0e6ff; color: #6f42c1; }
+    .badge-lf      { background: #dcfce7; color: #166534; }
+
+    .conv { margin-top: 28px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 24px 26px; font-size: 13.5px; line-height: 1.6; color: #333; }
+    .conv h2 { font-size: 17px; color: #184A99; margin-bottom: 4px; }
+    .conv h3 { font-size: 14px; color: #0D2240; margin: 18px 0 6px; }
+    .conv p.lead { color: #666; margin-bottom: 8px; }
+    .conv ol, .conv ul { padding-left: 20px; }
+    .conv li { margin: 3px 0; }
+    .conv code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .conv table { box-shadow: none; border: 1px solid #eef0f5; margin-top: 6px; }
+    .conv thead tr { background: #f4f6fb; color: #333; }
+    .conv td:first-child { width: auto; text-align: left; font-weight: 600; }
+    .conv .warn { background: #fff7ed; border-left: 3px solid #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
 
     table {
       width: 100%;
@@ -75,7 +88,7 @@
 <body>
 
   <h1>Insono Hearing — Landing Pages</h1>
-  <p class="subtitle">All active landing pages with their URLs and purpose. Last updated: July 2026.</p>
+  <p class="subtitle">All active landing pages with their URLs and purpose. Last updated: December 2026. Pages marked <span class="badge badge-lf">New lead form</span> save leads in Admin → Forms and send conversions straight to Google Ads (see <a href="#conversions">How conversions are tracked</a>).</p>
 
   <table>
     <thead>
@@ -87,6 +100,40 @@
       </tr>
     </thead>
     <tbody>
+
+      <!-- NEW LEAD FORM -->
+      <tr class="section-divider"><td colspan="4">New Lead Form Pages (Dec 2026)</td></tr>
+
+      <tr>
+        <td>38</td>
+        <td class="url-cell">
+          <a href="/landing/digital-hearing-machine" target="_blank">/landing/digital-hearing-machine</a>
+          <div style="font-size:10px;color:#888;margin-top:3px;">Headline by ad: <a href="/landing/digital-hearing-machine?type=invisible" target="_blank">?type=invisible</a> · <a href="/landing/digital-hearing-machine?type=rechargeable" target="_blank">?type=rechargeable</a> · <a href="/landing/digital-hearing-machine?type=powerful" target="_blank">?type=powerful</a> · <a href="/landing/digital-hearing-machine?type=german" target="_blank">?type=german</a></div>
+        </td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Google Display.</strong> Signia &amp; Phonak digital hearing aids, shown equally. The hero headline follows the ad&apos;s <code>?type=</code> (none or unknown = &ldquo;Digital Hearing Aids from Signia &amp; Phonak&rdquo;). Every CTA opens the <strong>qualifying form</strong> <code>digital-qualify</code>: who it&apos;s for → hearing level → what matters most → when to buy → name + mobile. &ldquo;Just researching&rdquo; leads count as ₹50, all others ₹200. Not indexed in Google Search (ad-only page).</td>
+      </tr>
+
+      <tr>
+        <td>39</td>
+        <td class="url-cell"><a href="/landing/signia-kolkata" target="_blank">/landing/signia-kolkata</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Google Search, Kolkata.</strong> Signia hearing aids personalised for Kolkata: Garia clinic card (P-515 Raja S.C. Mallick Rd, opp. Sreeleathers), directions &amp; call, areas served (Jadavpur, Tollygunge, Behala…), Kolkata FAQs + clinic schema. Every CTA and the hero use the <code>default</code> form (name + mobile).</td>
+      </tr>
+
+      <tr>
+        <td>40</td>
+        <td class="url-cell"><a href="/landing/form-test" target="_blank">/landing/form-test</a></td>
+        <td><span class="badge badge-other">Internal</span></td>
+        <td class="purpose-cell">Test page for the new lead form (pop-up and inline). Not for ads. Note: a real submit here creates a real lead and a real conversion.</td>
+      </tr>
+
+      <tr>
+        <td>41</td>
+        <td class="url-cell"><a href="/request-received?name=Test" target="_blank">/request-received</a></td>
+        <td><span class="badge badge-other">Thank-you</span></td>
+        <td class="purpose-cell">Where the new lead forms send people after a successful submit: thank-you, next steps and models with &ldquo;Get best offer on this model&rdquo; WhatsApp buttons. Not indexed. Does <strong>not</strong> fire a conversion itself (the form already did).</td>
+      </tr>
 
       <!-- DYNAMIC -->
       <tr class="section-divider"><td colspan="4">Dynamic / Template Pages</td></tr>
@@ -139,6 +186,16 @@
         </td>
         <td><span class="badge badge-dynamic">Dynamic</span></td>
         <td class="purpose-cell">Oticon-specific dynamic landing page — city name auto-fills hero, FAQs, reviews, WhatsApp link & UTMs. 5 Oticon models (Intent, Real, More, Own, Zircon) + price download modal. Google Ads.</td>
+      </tr>
+
+      <tr class="dynamic-row">
+        <td>42</td>
+        <td class="url-cell">
+          <a href="/landing/clinic/delhi" target="_blank">/landing/clinic/<strong>[city]</strong></a>
+          <div style="font-size:10px;color:#888;margin-top:3px;">e.g. /delhi · /mumbai · /lucknow</div>
+        </td>
+        <td><span class="badge badge-dynamic">Dynamic</span></td>
+        <td class="purpose-cell">City clinic landing page: &ldquo;find your nearest Insono clinic&rdquo; with the city filled in, localised pricing modal and mobile bottom bar. Google Ads.</td>
       </tr>
 
       <!-- BRAND + CITY -->
@@ -287,6 +344,20 @@
       <tr class="section-divider"><td colspan="4">Generic &amp; Campaign Pages</td></tr>
 
       <tr>
+        <td>43</td>
+        <td class="url-cell"><a href="/landing/clinic" target="_blank">/landing/clinic</a></td>
+        <td><span class="badge badge-generic">Generic</span></td>
+        <td class="purpose-cell">Generic &ldquo;find nearest hearing aid clinic&rdquo; page: certified audiologists, free hearing test, clinic network. Google Ads.</td>
+      </tr>
+
+      <tr>
+        <td>44</td>
+        <td class="url-cell"><a href="/landing/lucknow-hindi" target="_blank">/landing/lucknow-hindi</a></td>
+        <td><span class="badge badge-city">City</span></td>
+        <td class="purpose-cell">Lucknow page in <strong>Hindi</strong> (कान की मशीन): free hearing test, home visits, price list on WhatsApp. For Hindi-language Google Ads in Lucknow.</td>
+      </tr>
+
+      <tr>
         <td>25</td>
         <td class="url-cell"><a href="/landing/offers" target="_blank">/landing/offers</a></td>
         <td><span class="badge badge-generic">Generic</span></td>
@@ -393,6 +464,39 @@
 
     </tbody>
   </table>
+
+  <div class="conv" id="conversions">
+    <h2>How conversions are tracked</h2>
+    <p class="lead">Two systems are live. Pages with the <span class="badge badge-lf">New lead form</span> use the new one; all other pages still use Zoho forms + the GTM thank-you tag.</p>
+
+    <h3>1. New lead form pages (/landing/digital-hearing-machine, /landing/signia-kolkata)</h3>
+    <ol>
+      <li>The visitor submits the form. The lead is saved first in our database (Admin → Forms → Leads) with all answers, the button clicked (CTA), page URL, UTMs, click IDs, IP, city and device. Lead emails go out from there.</li>
+      <li><strong>Only if the save succeeds</strong>, the form sends the conversion straight to Google Ads from the browser with Google&apos;s own tag (gtag.js). No GTM tag is needed for it.</li>
+      <li>After Google confirms the hit (at most 2 seconds), the visitor goes to <code>/request-received</code>.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Sent to Google Ads</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Conversion action</td><td><code>AW-11508686950</code> / label <code>_U99CNWE1poaEObA4u8q</code> (the same action as the Zoho thank-you tag)</td></tr>
+        <tr><td>Value</td><td>₹200 per lead. On the qualifying form, &ldquo;Just researching&rdquo; = ₹50, so bidding favours buyers. Per-answer values can be changed in Admin → Forms → (form) → Steps.</td></tr>
+        <tr><td>Transaction ID</td><td>The lead ID, so Google never counts the same lead twice</td></tr>
+        <tr><td>Enhanced conversions</td><td>Mobile (+91), email (if asked), first and last name and country IN, <strong>hashed (SHA-256) in the browser</strong>. Raw details never leave our site.</td></tr>
+        <tr><td>Click IDs</td><td>gclid / gbraid / wbraid are read automatically by Google&apos;s tag from the ad click (gbraid keeps iPhone/Safari clicks counted).</td></tr>
+        <tr><td>Not sent to Google Ads</td><td>UTMs and IP as fields (Google gets the IP from the request itself; UTMs stay with the lead in Admin).</td></tr>
+      </tbody>
+    </table>
+    <h3>Also fired on the same submit</h3>
+    <ul>
+      <li>GTM dataLayer event <code>lead_submitted</code> (lead_id, form, CTA, value, hashed user_data), for GA4 or other GTM tags. Do <strong>not</strong> add a Google Ads conversion tag on it in GTM, or leads count twice.</li>
+      <li>Meta pixel <code>Lead</code> (with the lead ID as eventID), if the pixel is on the page.</li>
+    </ul>
+
+    <h3>2. Older pages (Zoho forms)</h3>
+    <p>The Zoho form redirects to <code>/thankyou</code>. In GTM (<code>GTM-T3FWLWC8</code>) the Google Ads conversion tag (same label) fires on any page URL containing &ldquo;thankyou&rdquo;. No lead ID or value check, so a refresh of the thank-you page can count again.</p>
+
+    <div class="warn">Never point a new lead form&apos;s redirect at <code>/thankyou</code>: the GTM tag would fire a second conversion. Admin blocks it; use <code>/request-received</code>.</div>
+  </div>
 
   <p class="footer">insonohearing.com · Internal use only · <a href="/">Back to site</a></p>
 
