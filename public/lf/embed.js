@@ -238,6 +238,53 @@
     return errors;
   }
 
+  // ── Enhanced conversions: user data in Google's format ─────────────────────
+  // Normalised per Google's rules, then SHA-256 hashed in the browser so no raw
+  // personal data sits in the dataLayer (address country/postal code stay plain).
+  function normEmail(v) {
+    var e = String(v || "").replace(/\s+/g, "").toLowerCase();
+    if (!validEmail(e)) return "";
+    var at = e.lastIndexOf("@"), local = e.slice(0, at), domain = e.slice(at + 1);
+    if (domain === "gmail.com" || domain === "googlemail.com") local = local.split("+")[0].replace(/\./g, "");
+    return local + "@" + domain;
+  }
+  function normName(v) { return String(v || "").toLowerCase().replace(/[0-9.,!?@#$%^&*()_+=\[\]{}|\\\/:;"<>~`]/g, "").replace(/\s+/g, " ").replace(/^\s|\s$/g, ""); }
+  function nameParts(full) {
+    var parts = normName(full).split(" ").filter(Boolean);
+    if (parts.length > 1 && /^(mr|mrs|ms|miss|dr|shri|sri|smt|kumari|prof)$/.test(parts[0])) parts.shift(); // titles aren't names
+    return { first: parts[0] || "", last: parts.length > 1 ? parts.slice(1).join(" ") : "" };
+  }
+  function rawUserData(answers) {
+    var u = {}, n = nameParts(answers.name), phone = normalizePhone(answers.phone), email = normEmail(answers.email);
+    if (email) u.email = email;
+    if (phone) u.phone_number = phone;
+    if (n.first) {
+      u.address = { first_name: n.first, country: "IN" };
+      if (n.last) u.address.last_name = n.last;
+    }
+    return u;
+  }
+  function sha256(str) {
+    return win.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+      var b = new Uint8Array(buf), hex = "";
+      for (var i = 0; i < b.length; i++) hex += (b[i] < 16 ? "0" : "") + b[i].toString(16);
+      return hex;
+    });
+  }
+  function enhancedUserData(answers) {
+    if (!(win.crypto && win.crypto.subtle && win.TextEncoder)) return Promise.resolve(rawUserData(answers));
+    var raw = rawUserData(answers), u = {}, jobs = [];
+    var add = function (obj, key, v) { if (v) jobs.push(sha256(v).then(function (h) { obj[key] = h; })); };
+    add(u, "sha256_email_address", raw.email);
+    add(u, "sha256_phone_number", raw.phone_number);
+    if (raw.address) {
+      u.address = { country: "IN" };
+      add(u.address, "sha256_first_name", raw.address.first_name);
+      add(u.address, "sha256_last_name", raw.address.last_name);
+    }
+    return Promise.all(jobs).then(function () { return u; });
+  }
+
   // ── Conversion (GTM dataLayer + Meta pixel) ────────────────────────────────
   function firedIds() { return readJSON(lsGet("lf_fired")) || []; }
   function fireConversion(leadId, design, answers, cta, done) {
@@ -249,29 +296,31 @@
     fired.push(leadId);
     lsSet("lf_fired", JSON.stringify(fired.slice(-50)));
 
-    var phone = normalizePhone(answers.phone);
-    var userData = {};
-    if (phone) userData.phone_number = phone;
-    if (answers.email && validEmail(answers.email)) userData.email = String(answers.email).trim().toLowerCase();
-
-    if (cfg.gtmEvent !== false) {
+    var value = Number(cfg.conversionValue) || 0;
+    var currency = cfg.currency || "INR";
+    var push = function (userData) {
+      if (cfg.gtmEvent === false) return;
       win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({ user_data: null }); // clear any earlier lead's data from GTM's model
       win.dataLayer.push({
         event: "lead_submitted",
         lead_id: leadId,
+        transaction_id: leadId, // Google de-duplicates conversions by this
         form_id: design.id,
         form_name: design.name,
         cta: cta || "",
-        value: cfg.conversionValue || 0,
-        currency: cfg.currency || "INR",
-        user_data: userData,
+        value: value,
+        currency: currency,
+        user_data: userData, // enhanced conversions: gtag/GTM "user-provided data" format
         eventCallback: finish,
         eventTimeout: 1000
       });
-    }
+    };
+    // Hashing takes a few ms; if it fails for any reason, still count the conversion.
+    enhancedUserData(answers).then(push, function () { push(rawUserData(answers)); });
     if (cfg.metaLead !== false && typeof win.fbq === "function") {
       try {
-        win.fbq("track", "Lead", { content_name: design.name, value: cfg.conversionValue || 0, currency: cfg.currency || "INR" }, { eventID: leadId });
+        win.fbq("track", "Lead", { content_name: design.name, value: value, currency: currency }, { eventID: leadId });
       } catch (e) {}
     }
     setTimeout(finish, 1000); // never wait longer than 1 s

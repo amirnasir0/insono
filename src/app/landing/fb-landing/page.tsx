@@ -121,7 +121,7 @@ export default function HearingAidLanding() {
               width={85}
               height={85}
             />
-            <p className="mt-2 font-medium">4.3 Google Rating</p>
+            <p className="mt-2 font-medium">4.9 Google Rating</p>
           </div>
 
           {/* TrustPilot */}

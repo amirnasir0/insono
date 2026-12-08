@@ -238,10 +238,20 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                   <Field label="Currency"><input className={input} value={c.tracking.currency || "INR"} onChange={(e) => setConfig((x) => { x.tracking.currency = e.target.value.toUpperCase().slice(0, 3); })} /></Field>
                 </div>
                 <Toggle label="Send a Meta pixel Lead event (if the pixel is on the page)" checked={c.tracking.metaLead} onChange={(v) => setConfig((x) => { x.tracking.metaLead = v; })} />
-                <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 leading-relaxed">
-                  The event carries <code>lead_id</code> (use it as the transaction ID so Google de-duplicates), <code>value</code>, <code>currency</code>,{" "}
-                  <code>form_id</code>, <code>cta</code> and <code>user_data</code> (phone in +91 format and email) for enhanced conversions.
-                  In GTM, add a Google Ads Conversion Tracking tag triggered by the custom event <code>lead_submitted</code>.
+                <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 leading-relaxed space-y-1.5">
+                  <p>
+                    Fires only after the lead is saved on our server, once per lead. The event carries <code>transaction_id</code> (the lead ID, so Google
+                    never counts a lead twice), <code>value</code>, <code>currency</code>, <code>form_id</code>, <code>cta</code> and <code>user_data</code>.
+                  </p>
+                  <p>
+                    <code>user_data</code> is ready for <strong>enhanced conversions</strong>: SHA-256 hashed mobile (+91 format), email (if asked) and
+                    first/last name, plus country. No raw personal data is put in the dataLayer.
+                  </p>
+                  <p>
+                    In GTM: Google Ads Conversion Tracking tag, trigger = custom event <code>lead_submitted</code>, Transaction ID ={" "}
+                    <code>transaction_id</code>, and &quot;Include user-provided data&quot; = a User-Provided Data variable (type <em>Code</em>) that reads the{" "}
+                    <code>user_data</code> Data Layer Variable.
+                  </p>
                 </div>
               </div>
             )}
