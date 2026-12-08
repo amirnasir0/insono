@@ -284,13 +284,16 @@
     return "" +
       ":host{all:initial}" +
       "*{box-sizing:border-box}" +
-      ".ov{position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;animation:fade .15s ease-out}" +
-      ".card{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;background:" + (theme.background || "#fff") + ";color:" + (theme.text || "#0f172a") + ";border-radius:" + r + "px;padding:28px 24px 22px;box-shadow:0 24px 64px -16px rgba(0,0,0,.35);animation:pop .2s cubic-bezier(.16,1,.3,1)}" +
-      ".inline .card{max-width:none;max-height:none;box-shadow:none;border:1px solid #e2e8f0;animation:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
-      "@media (max-width:640px){.ov{padding:0;background:" + (theme.background || "#fff") + ";align-items:stretch}.ov .card{max-width:none;max-height:none;height:100%;border-radius:0;box-shadow:none;padding:60px 20px 24px}}" +
-      "@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}" +
-      "@media (prefers-reduced-motion:reduce){.ov,.card{animation:none}}" +
-      ".x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%}.x:hover{background:#f1f5f9}" +
+      // Pop-up = a complete full-page screen on every device; content in a centred column.
+      ".ov{position:fixed;inset:0;z-index:2147483647;background:" + (theme.background || "#fff") + ";display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;animation:fade .18s ease-out}" +
+      ".card{position:relative;width:100%;background:" + (theme.background || "#fff") + ";color:" + (theme.text || "#0f172a") + ";border-radius:" + r + "px;padding:28px 24px 22px}" +
+      ".ov .card{max-width:480px;margin:auto;border-radius:0;padding:72px 24px 48px;animation:rise .25s cubic-bezier(.16,1,.3,1)}" +
+      ".inline .card{border:1px solid #e2e8f0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "@media (max-width:640px){.ov .card{margin:0 auto;padding:64px 20px 32px}}" +
+      "@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}" +
+      "@media (prefers-reduced-motion:reduce){.ov,.ov .card{animation:none}}" +
+      ".x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:30px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%}.x:hover{background:#f1f5f9}" +
+      ".ov .x{position:fixed;top:12px;right:12px;z-index:1}" +
       ".back{border:0;background:none;color:#64748b;font-size:14px;padding:4px 0;margin-bottom:8px;cursor:pointer}" +
       ".logo{display:block;max-height:36px;max-width:160px;margin-bottom:10px}" +
       ".hd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:" + p + ";margin:0 0 10px}" +
@@ -345,12 +348,7 @@
       (this.mode === "modal" ? '<div class="ov" part="overlay"><div class="card" role="dialog" aria-modal="true"></div></div>'
         : '<div class="inline"><div class="card"></div></div>');
     this.card = this.root.querySelector(".card");
-    var self = this;
-    if (this.mode === "modal") {
-      this.root.querySelector(".ov").addEventListener("click", function (e) {
-        if (e.target === e.currentTarget) self.close();
-      });
-    }
+    // Full-page screen: closes only with the × button or Escape (no click-outside).
   }
 
   Form.prototype.track = function (type, extra, beacon) {
