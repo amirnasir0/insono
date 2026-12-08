@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import Image from "next/image";
 import CtaLink from "@/components/leadform/CtaLink";
 import {
@@ -12,8 +13,8 @@ import {
 } from "lucide-react";
 
 type HeroProps = {
-  title: string;
-  subtitle: string;
+  title: React.ReactNode;
+  subtitle: React.ReactNode;
   ctaText: string;
   partnerLabel: string;
   stats: {

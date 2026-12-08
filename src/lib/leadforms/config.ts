@@ -23,6 +23,8 @@ export interface FormField {
 export interface ChoiceOption {
   label: string;
   emoji?: string;
+  /** Google Ads conversion value when this option is chosen (overrides the form's default; lowest wins). */
+  value?: number;
 }
 
 export interface ChoiceStep {

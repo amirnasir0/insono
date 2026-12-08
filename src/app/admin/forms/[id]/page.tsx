@@ -353,6 +353,19 @@ function ChoiceEditor({ step, i, setConfig }: { step: ChoiceStep; i: number; set
           <div key={k} className="flex gap-2">
             <input className={`${input} w-16 text-center`} value={o.emoji || ""} placeholder="🙂" onChange={(e) => setConfig((c) => { s(c).options[k].emoji = e.target.value; })} />
             <input className={input} value={o.label} onChange={(e) => setConfig((c) => { s(c).options[k].label = e.target.value; })} />
+            <input
+              className={`${input} w-24`}
+              type="number"
+              min={0}
+              title="Google Ads conversion value when this option is chosen. Empty = the form's default value."
+              placeholder="₹ value"
+              value={o.value ?? ""}
+              onChange={(e) => setConfig((c) => {
+                const v = e.target.value.trim();
+                if (v === "" || !(Number(v) >= 0)) delete s(c).options[k].value;
+                else s(c).options[k].value = Number(v);
+              })}
+            />
             <IconBtn title="Remove option" disabled={step.options.length <= 1} onClick={() => setConfig((c) => { s(c).options.splice(k, 1); })} danger><Trash2 size={14} /></IconBtn>
           </div>
         ))}

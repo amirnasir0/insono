@@ -309,6 +309,25 @@
   }
 
   // ── Conversion (Google Ads + dataLayer + Meta pixel) ───────────────────────
+  // Lead value: the form's default, unless a chosen option sets its own value
+  // (e.g. "Just researching" = lower). The lowest chosen option value wins.
+  function conversionValue(config, answers) {
+    var value = Number((config.tracking || {}).conversionValue) || 0;
+    var low = null;
+    var steps = config.steps || [];
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i];
+      if (st.type !== "choice") continue;
+      var chosen = answers[st.answerId];
+      for (var o = 0; o < st.options.length; o++) {
+        var opt = st.options[o];
+        if (typeof opt.value !== "number" || opt.value < 0) continue;
+        var on = st.multi ? (chosen && chosen.indexOf && chosen.indexOf(opt.label) > -1) : chosen === opt.label;
+        if (on && (low === null || opt.value < low)) low = opt.value;
+      }
+    }
+    return low === null ? value : low;
+  }
   function firedIds() { return readJSON(lsGet("lf_fired")) || []; }
   function fireConversion(leadId, design, answers, cta, done) {
     var called = false;
@@ -319,7 +338,7 @@
     fired.push(leadId);
     lsSet("lf_fired", JSON.stringify(fired.slice(-50)));
 
-    var value = Number(cfg.conversionValue) || 0;
+    var value = conversionValue(design.config, answers);
     var currency = cfg.currency || "INR";
     var ads = adsTarget(design);
     var push = function (userData) {

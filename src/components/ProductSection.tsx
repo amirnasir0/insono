@@ -23,18 +23,26 @@ type ProductSectionProps = {
   leadForm?: string;
   /** Tab selected on load, e.g. "Signia" on a Signia page (default "All"). */
   initialCategory?: string;
+  /** Only these brands, e.g. ["Signia", "Phonak"]: tabs become All + these, and "All" mixes them equally. */
+  brands?: string[];
 };
 
 const categories = ["All", "Signia", "Phonak", "Widex", "Oticon", "Starkey", "Bluetooth"];
 
 import { STATIC_PRODUCTS } from "@/lib/staticProducts";
 
-export default function ProductSection({ heading, leadForm, initialCategory = "All" }: ProductSectionProps) {
+export default function ProductSection({ heading, leadForm, initialCategory = "All", brands }: ProductSectionProps) {
+  const tabs = brands && brands.length ? ["All", ...brands] : categories;
   const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   let filteredProducts: Product[] = [];
 
-  if (activeCategory === "All") {
+  if (activeCategory === "All" && brands && brands.length) {
+    // Equal mix: alternate one model from each brand.
+    const lists = brands.map((b) => STATIC_PRODUCTS.filter((p) => p.category.includes(b.toLowerCase())));
+    for (let i = 0; filteredProducts.length < 4 && i < 4; i++)
+      lists.forEach((l) => l[i] && filteredProducts.length < 4 && filteredProducts.push(l[i] as Product));
+  } else if (activeCategory === "All") {
     // Show the first product of each brand
     const picks = [
       STATIC_PRODUCTS.find((p) => p.category.includes("signia")),
@@ -67,7 +75,7 @@ export default function ProductSection({ heading, leadForm, initialCategory = "A
       {/* Categories */}
       <div className="flex justify-center mb-8">
         <div className="flex gap-2 bg-[#184A99] p-1 rounded-full overflow-x-auto no-scrollbar">
-          {categories.map((cat) => (
+          {tabs.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
