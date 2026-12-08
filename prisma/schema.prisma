@@ -137,3 +137,79 @@ model Audiologist {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+// ─── Lead forms (CTA → popup lead capture) ───────────────────────────────────
+
+model LfForm {
+  id           String   @id // short public id used in data-leadform-open="..."
+  name         String
+  status       String   @default("active") // active | paused
+  isDefault    Boolean  @default(false)
+  config       Json // steps, button, theme, thankYou, tracking, phoneCountry, privacy
+  notifyEmails String? // comma-separated; empty = default recipients from settings
+  webhookUrl   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("lf_forms")
+}
+
+/// One row per form opening (= a lead once it has answers).
+model LfSession {
+  id           String    @id // UUID v4 generated in the browser
+  formId       String
+  visitorId    String?
+  status       String    @default("opened") // opened | partial | completed
+  cta          String?
+  maxStep      Int       @default(0)
+  totalSteps   Int       @default(0)
+  answers      Json      @default("{}")
+  name         String?
+  phone        String?
+  email        String?
+  tracking     Json      @default("{}")
+  ip           String?
+  country      String?
+  region       String?
+  city         String?
+  userAgent    String?   @db.Text
+  pageUrl      String?   @db.Text
+  landingPath  String? // path of the landing page (from tracking), for filtering
+  hasClickId   Boolean   @default(false) // gclid/gbraid/wbraid this visit or first visit
+  emailStatus  String?   @db.Text // "sent" or the error message
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  completedAt  DateTime?
+
+  @@index([formId, createdAt])
+  @@index([status, createdAt])
+  @@index([landingPath])
+  @@index([cta])
+  @@map("lf_sessions")
+}
+
+/// Funnel events: impression | click | step_view | submit | close
+model LfEvent {
+  id        BigInt   @id @default(autoincrement())
+  formId    String
+  sessionId String?
+  visitorId String?
+  type      String
+  step      Int?
+  cta       String?
+  pageUrl   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([formId, createdAt])
+  @@index([sessionId])
+  @@map("lf_events")
+}
+
+/// Key/value settings for the lead form system (email from/recipients, etc.)
+model LfSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("lf_settings")
+}
