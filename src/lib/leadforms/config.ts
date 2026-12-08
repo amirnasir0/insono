@@ -130,7 +130,7 @@ export function defaultFormConfig(): FormConfig {
       enabled: true,
       ratingScore: "4.9",
       ratingText: "1,200+ Google reviews",
-      points: ["Free hearing test", "3-day home trial", "Certified audiologists"],
+      points: ["Certified audiologists", "Free hearing test"],
       safeNote: "Your number is safe with us. No spam, ever.",
       stats: "2,00,000+ patients served across 100+ cities",
       brands: true,
