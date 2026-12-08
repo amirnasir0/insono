@@ -21,14 +21,16 @@ type ProductSectionProps = {
   heading?: string;
   /** Lead form ID: product CTAs open the new form. */
   leadForm?: string;
+  /** Tab selected on load, e.g. "Signia" on a Signia page (default "All"). */
+  initialCategory?: string;
 };
 
 const categories = ["All", "Signia", "Phonak", "Widex", "Oticon", "Starkey", "Bluetooth"];
 
 import { STATIC_PRODUCTS } from "@/lib/staticProducts";
 
-export default function ProductSection({ heading, leadForm }: ProductSectionProps) {
-  const [activeCategory, setActiveCategory] = useState("All");
+export default function ProductSection({ heading, leadForm, initialCategory = "All" }: ProductSectionProps) {
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   let filteredProducts: Product[] = [];
 
