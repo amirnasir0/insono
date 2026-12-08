@@ -331,13 +331,13 @@
           value: value,
           currency: currency,
           transaction_id: leadId, // Google de-duplicates by this
-          event_callback: finish
+          event_callback: finish // a redirect waits for Google to confirm the hit
         });
       }
       if (cfg.gtmEvent === false) return;
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({ user_data: null }); // clear any earlier lead's data from GTM's model
-      win.dataLayer.push({
+      var ev = {
         event: "lead_submitted",
         lead_id: leadId,
         transaction_id: leadId, // Google de-duplicates conversions by this
@@ -346,10 +346,11 @@
         cta: cta || "",
         value: value,
         currency: currency,
-        user_data: userData, // enhanced conversions: gtag/GTM "user-provided data" format
-        eventCallback: finish,
-        eventTimeout: 1000
-      });
+        user_data: userData // enhanced conversions: gtag/GTM "user-provided data" format
+      };
+      // Without a direct Google Ads target, a redirect waits for GTM's tags instead.
+      if (!ads) { ev.eventCallback = finish; ev.eventTimeout = 2000; }
+      win.dataLayer.push(ev);
     };
     // Hashing takes a few ms; if it fails for any reason, still count the conversion.
     enhancedUserData(answers).then(push, function () { push(rawUserData(answers)); });
@@ -358,7 +359,7 @@
         win.fbq("track", "Lead", { content_name: design.name, value: value, currency: currency }, { eventID: leadId });
       } catch (e) {}
     }
-    setTimeout(finish, 1000); // never wait longer than 1 s
+    setTimeout(finish, 2000); // never keep the visitor waiting more than 2 s
   }
 
   // ── Styles ────────────────────────────────────────────────────────────────
@@ -731,11 +732,14 @@
     var ty = this.design.config.thankYou || {};
     var redirect = this.opts.redirectUrl || ty.redirectUrl;
     var delay = redirect ? Math.max(0, Number(ty.redirectDelay) || 0) : 0;
+    if (redirect && /thankyou/i.test(redirect) && win.console) {
+      console.warn("[LeadForm] Redirecting to a 'thankyou' URL makes GTM count this lead a second time. Use /request-received.");
+    }
     var go = function () {
       if (redirect) location.href = redirect.replace(/\{name\}/g, encodeURIComponent(s.answers.name || ""));
     };
     if (redirect && delay === 0) {
-      // Immediate redirect: wait (max 1 s) for the conversion hit to go out first.
+      // Immediate redirect: wait (max 2 s) until Google confirms the conversion hit.
       if (saved) fireConversion(s.id, this.design, s.answers, this.opts.cta, go);
       else go();
       this.card.innerHTML = '<div class="spin"></div>';

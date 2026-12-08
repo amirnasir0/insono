@@ -212,11 +212,12 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                   <Field label="Button link"><input className={input} value={c.thankYou.buttonUrl || ""} onChange={(e) => setConfig((x) => { x.thankYou.buttonUrl = e.target.value; })} placeholder="https://wa.me/91…" /></Field>
                 </div>
                 <div className="grid grid-cols-[1fr_140px] gap-4">
-                  <Field label="Redirect to (optional, {name} allowed)"><input className={input} value={c.thankYou.redirectUrl || ""} onChange={(e) => setConfig((x) => { x.thankYou.redirectUrl = e.target.value; })} placeholder="/thank-you?name={name}" /></Field>
+                  <Field label="Redirect to (optional, {name} allowed)"><input className={input} value={c.thankYou.redirectUrl || ""} onChange={(e) => setConfig((x) => { x.thankYou.redirectUrl = e.target.value; })} placeholder="/request-received" /></Field>
                   <Field label="After (seconds)"><input type="number" min={0} max={60} className={input} value={c.thankYou.redirectDelay ?? 0} onChange={(e) => setConfig((x) => { x.thankYou.redirectDelay = Number(e.target.value); })} /></Field>
                 </div>
                 <p className="text-xs text-amber-700 bg-amber-50 rounded-lg p-2.5">
-                  Don&apos;t redirect to <code>/thankyou</code>: the GTM conversion that fires there is for the Zoho forms, so the lead would be counted twice.
+                  The conversion is counted when the lead is saved, before any redirect, so you can redirect anywhere. For a thank-you page use{" "}
+                  <code>/request-received</code>. Not <code>/thankyou</code>: GTM counts a conversion there for the Zoho forms, so the lead would be counted twice.
                 </p>
                 <hr className="border-gray-100" />
                 <Toggle label="Show privacy note under the final submit button" checked={c.privacy.enabled} onChange={(v) => setConfig((x) => { x.privacy.enabled = v; })} />

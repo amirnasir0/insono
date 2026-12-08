@@ -33,6 +33,14 @@ export async function PUT(req: Request, { params }: Ctx) {
   const notifyEmails = parseEmailList(String(body.notifyEmails ?? "")).join(", ");
 
   const config = normalizeConfig(body.config ?? existing.config);
+  // GTM counts a conversion on every URL containing "thankyou" (for the Zoho forms),
+  // so redirecting there would count each lead twice.
+  if (/thankyou/i.test(config.thankYou.redirectUrl || "")) {
+    return NextResponse.json(
+      { error: 'Redirect can\'t go to a "thankyou" page: GTM would count the lead a second time. Use /request-received instead.' },
+      { status: 400 },
+    );
+  }
   if (JSON.stringify(config).length > 100_000) {
     return NextResponse.json({ error: "This form is too large." }, { status: 400 });
   }
