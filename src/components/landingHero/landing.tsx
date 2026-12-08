@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import CtaLink from "@/components/leadform/CtaLink";
 import {
   ShieldCheck,
   EyeOff,
@@ -25,6 +26,8 @@ type HeroProps = {
     icon: string;
     text: string;
   }[];
+  /** Lead form ID: CTAs open the new form and the hero form becomes the new inline form. */
+  leadForm?: string;
 };
 
 const iconMap = {
@@ -41,6 +44,7 @@ export default function HeroSection({
   stats,
   heroImages,
   features, // ✅ THIS WAS MISSING
+  leadForm,
 }: HeroProps) {
   const logos = [
     "/brands/signia.svg",
@@ -49,6 +53,28 @@ export default function HeroSection({
     "/brands/oticon.svg",
     "/brands/resound.svg",
   ];
+
+  const statsBlock = (
+              <div className="grid grid-cols-3 gap-3 py-4 border-y border-gray-200 lg:border-none">
+                {stats.map((stat, idx) => {
+                  const Icon = iconMap[stat.icon];
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center lg:items-start"
+                    >
+                      <Icon className="w-5 h-5 text-[#E83D6D]" />
+                      <span className="text-lg font-bold text-[#0D2240]">
+                        {stat.value}
+                      </span>
+                      <span className="text-[10px] text-gray-500 uppercase">
+                        {stat.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+  );
 
   return (
     <section className="relative w-full bg-slate-50 overflow-hidden py-4 md:py-6">
@@ -80,13 +106,15 @@ export default function HeroSection({
             </div>
 
             {/* CTA */}
-            <a
+            <CtaLink
               href="/price-download"
+              leadForm={leadForm}
+              cta="hero-price-list"
               className="inline-flex items-center justify-center gap-2 bg-[#0D2240] text-white px-6 py-3 rounded-xl font-bold text-sm md:text-lg w-full sm:w-auto"
             >
               <FileText className="w-5 h-5" />
               {ctaText}
-            </a>
+            </CtaLink>
 
             {/* LOGOS */}
             <div className="pt-5 overflow-hidden">
@@ -136,6 +164,12 @@ export default function HeroSection({
 
           {/* FORM */}
           <div className="w-full lg:w-[30%] order-3">
+            {leadForm ? (
+              <div className="bg-white rounded-2xl shadow-lg">
+                <div data-leadform-inline={leadForm} data-leadform-cta="hero-form" className="min-h-[330px]" />
+                <div className="px-5 md:px-6">{statsBlock}</div>
+              </div>
+            ) : (
             <div className="bg-white p-5 md:p-6 rounded-2xl shadow-lg border">
               <h2 className="text-lg md:text-xl font-bold mb-2 text-[#0D2240]">
                 Book Free Appointment
@@ -196,27 +230,9 @@ export default function HeroSection({
                 </p>
               </form>
 
-              {/* STATS */}
-              <div className="grid grid-cols-3 gap-3 py-4 border-y border-gray-200 lg:border-none">
-                {stats.map((stat, idx) => {
-                  const Icon = iconMap[stat.icon];
-                  return (
-                    <div
-                      key={idx}
-                      className="flex flex-col items-center lg:items-start"
-                    >
-                      <Icon className="w-5 h-5 text-[#E83D6D]" />
-                      <span className="text-lg font-bold text-[#0D2240]">
-                        {stat.value}
-                      </span>
-                      <span className="text-[10px] text-gray-500 uppercase">
-                        {stat.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+              {statsBlock}
             </div>
+            )}
           </div>
         </div>
       </div>

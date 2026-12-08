@@ -19,13 +19,15 @@ interface Product {
 
 type ProductSectionProps = {
   heading?: string;
+  /** Lead form ID: product CTAs open the new form. */
+  leadForm?: string;
 };
 
 const categories = ["All", "Signia", "Phonak", "Widex", "Oticon", "Starkey", "Bluetooth"];
 
 import { STATIC_PRODUCTS } from "@/lib/staticProducts";
 
-export default function ProductSection({ heading }: ProductSectionProps) {
+export default function ProductSection({ heading, leadForm }: ProductSectionProps) {
   const [activeCategory, setActiveCategory] = useState("All");
 
   let filteredProducts: Product[] = [];
@@ -90,6 +92,7 @@ export default function ProductSection({ heading }: ProductSectionProps) {
             mrp={p.mrp}
             feature={p.description}
             unit={p.unit}
+            leadForm={leadForm}
           />
         ))}
       </div>

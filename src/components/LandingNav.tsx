@@ -5,12 +5,12 @@ import Link from "next/link";
 import LeadForm from "./LeadForm";
 import FestiveBanner from "@/app/landing/FestiveBanner";
 
-export default function LandingNav() {
+export default function LandingNav({ leadForm }: { leadForm?: string } = {}) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   return (
     <>
-      <FestiveBanner />
+      <FestiveBanner leadForm={leadForm} />
 
       <div className="sticky top-0 z-50">
         {/* ── Header ── */}
@@ -51,7 +51,10 @@ export default function LandingNav() {
               </a>
             </div>
             <button
-              onClick={() => setIsPopupOpen(true)}
+              type="button"
+              {...(leadForm
+                ? { "data-leadform-open": leadForm, "data-leadform-cta": "nav-compare" }
+                : { onClick: () => setIsPopupOpen(true) })}
               className="md:hidden bg-blue-600 text-white px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider"
             >
               Compare Now
@@ -115,7 +118,10 @@ export default function LandingNav() {
           WhatsApp
         </a>
         <button
-          onClick={() => setIsPopupOpen(true)}
+          type="button"
+          {...(leadForm
+            ? { "data-leadform-open": leadForm, "data-leadform-cta": "sticky-bar-compare" }
+            : { onClick: () => setIsPopupOpen(true) })}
           className="flex-[2] bg-blue-600 text-white h-14 rounded-2xl flex items-center justify-center font-black text-xs uppercase tracking-widest shadow-lg shadow-blue-200"
         >
           Compare Now

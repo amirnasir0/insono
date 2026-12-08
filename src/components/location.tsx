@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import CtaLink from "@/components/leadform/CtaLink";
 
-export default function CityListSection() {
+export default function CityListSection({ leadForm }: { leadForm?: string } = {}) {
   // 1. City List Array: Yahan se aap cities add ya remove kar sakte hain
   const cities = [
     { id: 1, name: "Delhi", link: "/our-clinic/lajpat-nagar" },
@@ -71,12 +72,14 @@ export default function CityListSection() {
             >
               Call 62042-60510
             </a>
-            <Link
+            <CtaLink
               href="/appointment"
+              leadForm={leadForm}
+              cta="locations-appointment"
               className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2"
             >
               Schedule an Appointment
-            </Link>
+            </CtaLink>
           </div>
         </div>
       </div>

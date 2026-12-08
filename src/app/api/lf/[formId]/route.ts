@@ -208,6 +208,9 @@ export async function POST(req: Request, { params }: Ctx) {
           hasClickId: hasClickIdOf(tracking),
           maxStep: Math.max(existing?.maxStep ?? 0, total ?? form.config.steps.length),
           completedAt: now,
+          // The CTA the visitor actually submitted from (they may have opened the form
+          // from another button earlier in the visit).
+          ...(cta ? { cta } : {}),
         };
         // If the "click" never arrived (network/adblock), create the lead here.
         const lead = await prisma.lfSession.upsert({

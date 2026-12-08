@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import CtaLink from "@/components/leadform/CtaLink";
 
-export default function WhyBestSection() {
+export default function WhyBestSection({ leadForm }: { leadForm?: string } = {}) {
   return (
     <section className="text-center py-12 px-4 bg-white  w-full">
       <div className="text-center mb-12">
@@ -117,12 +118,14 @@ export default function WhyBestSection() {
       <p className="mt-8 max-w-xl mx-auto text-gray-700">
         You deserve more than just a device — you deserve lifelong hearing care.
       </p>
-      <a
+      <CtaLink
         href="/appointment"
+        leadForm={leadForm}
+        cta="why-choose"
         className="mt-4 inline-block bg-[#184A99] text-white px-6 py-3 rounded-lg hover:bg-[#0f3a7e] transition"
       >
         Experience The Best Hearing Services
-      </a>
+      </CtaLink>
     </section>
   );
 }

@@ -75,6 +75,7 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { Poppins } from "next/font/google";
+import CtaLink from "@/components/leadform/CtaLink";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -89,6 +90,8 @@ interface ProductCardProps {
   feature?: string;
   showMrp?: boolean;
   unit?: string;
+  /** Lead form ID: "Get the Best Price" opens the new form. */
+  leadForm?: string;
 }
 
 export default function ProductCard({
@@ -99,6 +102,7 @@ export default function ProductCard({
   feature,
   showMrp = true,
   unit,
+  leadForm,
 }: ProductCardProps) {
   return (
     <div className="w-full rounded-xl shadow-md bg-white overflow-hidden border border-gray-200 flex flex-col h-full min-h-[380px] sm:min-h-[430px]">
@@ -167,12 +171,14 @@ export default function ProductCard({
         )}
 
         {/* CTA */}
-        <a
+        <CtaLink
           href="/price-download?utm_source=website&utm_medium=product_cards&utm_campaign=pricedownload"
+          leadForm={leadForm}
+          cta={`product-best-price · ${title}`.slice(0, 60)}
           className="block w-full text-center bg-[#184A99] text-white font-medium text-xs sm:text-sm md:text-base py-2 sm:py-2.5 rounded-md hover:bg-[#0f3a7e] transition"
         >
           Get the Best Price
-        </a>
+        </CtaLink>
       </div>
     </div>
   );

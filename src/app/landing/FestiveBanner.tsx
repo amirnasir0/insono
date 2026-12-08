@@ -217,7 +217,7 @@ function FestivePopup({ onClose }: { onClose: () => void }) {
 }
 
 /* ── Main Banner ── */
-export default function FestiveBanner() {
+export default function FestiveBanner({ leadForm }: { leadForm?: string } = {}) {
   const [dismissed, setDismissed] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
 
@@ -255,7 +255,10 @@ export default function FestiveBanner() {
 
         {/* Claim Offer button */}
         <button
-          onClick={() => setPopupOpen(true)}
+          type="button"
+          {...(leadForm
+            ? { "data-leadform-open": leadForm, "data-leadform-cta": "festive-claim-offer" }
+            : { onClick: () => setPopupOpen(true) })}
           className="inline-flex items-center gap-1 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black text-[10px] sm:text-[11px] px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full transition-all active:scale-95 shadow-md whitespace-nowrap ml-1 cursor-pointer"
         >
           🎁 Claim Offer

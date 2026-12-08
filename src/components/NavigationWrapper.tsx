@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import { LEADFORM_LANDING_PAGES } from "@/lib/leadforms/pages";
 
 // Split per site section so landing pages don't download the main-site nav
 // (which pulls in framer-motion) and footer, and vice versa. SSR stays on.
@@ -30,7 +31,18 @@ export default function NavigationWrapper({
 
   return (
     <>
-      {isLandingPage ? <LandingNav /> : <Navigation />}
+      {isLandingPage ? (
+        LEADFORM_LANDING_PAGES[pathname] ? (
+          // display:contents keeps the nav's sticky positioning; the prefix names its CTAs per page
+          <div className="contents" data-leadform-cta-prefix={pathname.split("/").pop()}>
+            <LandingNav leadForm={LEADFORM_LANDING_PAGES[pathname]} />
+          </div>
+        ) : (
+          <LandingNav />
+        )
+      ) : (
+        <Navigation />
+      )}
 
       <main className={!isLandingPage ? "pt-9 md:pt-12" : ""}>
         {children}

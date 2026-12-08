@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import CtaLink from "@/components/leadform/CtaLink";
 
 interface FAQItem {
   q: string;
@@ -10,6 +11,8 @@ interface FAQItem {
 interface FAQProps {
   faqs?: FAQItem[];
   heading?: string;
+  /** Lead form ID: the CTA opens the new form. */
+  leadForm?: string;
 }
 
 const defaultFaqs: FAQItem[] = [
@@ -31,7 +34,7 @@ const defaultFaqs: FAQItem[] = [
   },
 ];
 
-export default function FAQ({ faqs = defaultFaqs, heading }: FAQProps) {
+export default function FAQ({ faqs = defaultFaqs, heading, leadForm }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -80,12 +83,14 @@ export default function FAQ({ faqs = defaultFaqs, heading }: FAQProps) {
           <p className="text-white/80 mb-6">
             Our audiologists are here to guide you. Book a free consultation today.
           </p>
-          <a
+          <CtaLink
             href="/appointment"
+            leadForm={leadForm}
+            cta="faq-consultation"
             className="inline-block bg-white text-[#023784] font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-100 transition"
           >
             Book a Free Consultation
-          </a>
+          </CtaLink>
         </div>
       </div>
     </section>
