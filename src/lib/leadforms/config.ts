@@ -1,0 +1,248 @@
+// Shared lead-form config: types, defaults and server-side validation.
+// The browser renderer (public/lf/embed.js) mirrors the validation rules.
+
+export type FieldType =
+  | "text"
+  | "tel"
+  | "email"
+  | "number"
+  | "textarea"
+  | "select"
+  | "date"
+  | "checkbox";
+
+export interface FormField {
+  id: string; // "name" | "phone" | "email" fill lead columns; anything else goes to answers
+  type: FieldType;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  options?: string[]; // for select
+}
+
+export interface ChoiceOption {
+  label: string;
+  emoji?: string;
+}
+
+export interface ChoiceStep {
+  id: string;
+  type: "choice";
+  title: string;
+  subtitle?: string;
+  answerId: string; // key the chosen option(s) are stored under
+  multi?: boolean;
+  buttonText?: string; // Continue button for multi-select
+  options: ChoiceOption[];
+}
+
+export interface FieldsStep {
+  id: string;
+  type: "fields";
+  title: string;
+  subtitle?: string;
+  buttonText: string;
+  fields: FormField[];
+}
+
+export type FormStep = ChoiceStep | FieldsStep;
+
+export interface FormConfig {
+  steps: FormStep[];
+  button: { text: string; background: string; color: string };
+  theme: {
+    primary: string;
+    text: string;
+    background: string;
+    radius: number;
+    logoUrl?: string;
+    heading?: string;
+    progress: boolean;
+  };
+  thankYou: {
+    title: string;
+    message: string;
+    buttonText?: string;
+    buttonUrl?: string;
+    redirectUrl?: string; // "{name}" is replaced with the URL-encoded name
+    redirectDelay?: number; // seconds; 0 = immediately
+  };
+  privacy: { enabled: boolean; text: string };
+  tracking: {
+    gtmEvent: boolean; // push "lead_submitted" to the dataLayer
+    conversionValue?: number;
+    currency?: string;
+    metaLead: boolean; // fbq('track','Lead') if the Meta pixel is on the page
+  };
+  phoneCountry: "IN";
+}
+
+export const DEFAULT_FORM_ID = "default";
+
+export const DEFAULT_PRIVACY_TEXT =
+  "By submitting, you agree to be contacted by call, SMS or WhatsApp about your enquiry, and to our Privacy Policy.";
+
+export function defaultFormConfig(): FormConfig {
+  return {
+    steps: [
+      {
+        id: "contact",
+        type: "fields",
+        title: "Book your free hearing test",
+        subtitle: "Our audiologist will call you back within 30 minutes.",
+        buttonText: "Get a Call Back",
+        fields: [
+          { id: "name", type: "text", label: "Your name", placeholder: "Full name", required: true },
+          { id: "phone", type: "tel", label: "Mobile number", placeholder: "10-digit mobile number", required: true },
+        ],
+      },
+    ],
+    button: { text: "Book Free Hearing Test", background: "#023784", color: "#ffffff" },
+    theme: {
+      primary: "#023784",
+      text: "#0f172a",
+      background: "#ffffff",
+      radius: 14,
+      heading: "Insono Hearing",
+      progress: true,
+    },
+    thankYou: {
+      title: "Thank you, {name}!",
+      message: "Our hearing expert will call you shortly. For a faster reply, chat with us on WhatsApp.",
+      buttonText: "Chat on WhatsApp",
+      buttonUrl: "https://wa.me/916204260510?text=Hi%2C%20I%20just%20booked%20a%20hearing%20test",
+    },
+    privacy: { enabled: true, text: DEFAULT_PRIVACY_TEXT },
+    tracking: { gtmEvent: true, conversionValue: 200, currency: "INR", metaLead: true },
+    phoneCountry: "IN",
+  };
+}
+
+// ── Normalisation & validation ───────────────────────────────────────────────
+
+/** Indian mobile: 10 digits starting 6–9. Accepts spaces, +91, 91 or a leading 0. Returns +91XXXXXXXXXX or null. */
+export function normalizeIndianMobile(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  let digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return /^[6-9]\d{9}$/.test(digits) ? `+91${digits}` : null;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function isValidEmail(raw: unknown): boolean {
+  return typeof raw === "string" && raw.length <= 254 && EMAIL_RE.test(raw.trim());
+}
+
+function isEmpty(v: unknown): boolean {
+  if (v === undefined || v === null) return true;
+  if (typeof v === "string") return v.trim() === "";
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === "boolean") return v === false;
+  return false;
+}
+
+export interface ValidationResult {
+  errors: Record<string, string>;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  answers: Record<string, unknown>; // cleaned answers (phone normalised)
+}
+
+/** Validate final answers against every step of the form (server-side). */
+export function validateAnswers(config: FormConfig, input: Record<string, unknown>): ValidationResult {
+  const errors: Record<string, string> = {};
+  const answers: Record<string, unknown> = {};
+
+  for (const step of config.steps) {
+    if (step.type === "choice") {
+      const v = input[step.answerId];
+      if (isEmpty(v)) {
+        errors[step.answerId] = "Please choose an option.";
+      } else {
+        answers[step.answerId] = cleanValue(v);
+      }
+      continue;
+    }
+    for (const field of step.fields) {
+      const v = input[field.id];
+      if (isEmpty(v)) {
+        if (field.required) errors[field.id] = `Please enter ${field.label.toLowerCase()}.`;
+        continue;
+      }
+      if (field.type === "tel" || field.id === "phone") {
+        const phone = normalizeIndianMobile(String(v));
+        if (!phone) {
+          errors[field.id] = "Please enter a valid 10-digit mobile number.";
+          continue;
+        }
+        answers[field.id] = phone;
+      } else if (field.type === "email" || field.id === "email") {
+        if (!isValidEmail(v)) {
+          errors[field.id] = "Please enter a valid email address.";
+          continue;
+        }
+        answers[field.id] = String(v).trim().toLowerCase();
+      } else {
+        answers[field.id] = cleanValue(v);
+      }
+    }
+  }
+
+  return {
+    errors,
+    name: typeof answers.name === "string" ? answers.name : null,
+    phone: typeof answers.phone === "string" ? answers.phone : null,
+    email: typeof answers.email === "string" ? answers.email : null,
+    answers,
+  };
+}
+
+/** Keep answer values small and of simple types. */
+export function cleanValue(v: unknown): unknown {
+  if (typeof v === "string") return v.trim().slice(0, 2000);
+  if (typeof v === "number" || typeof v === "boolean") return v;
+  if (Array.isArray(v)) return v.slice(0, 50).map((x) => String(x).slice(0, 200));
+  return String(v).slice(0, 2000);
+}
+
+/** Sanitise partial answers sent with "save" (no required-field checks). */
+export function cleanPartialAnswers(input: unknown): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return out;
+  let n = 0;
+  for (const [k, v] of Object.entries(input as Record<string, unknown>)) {
+    if (n++ >= 60) break;
+    if (!/^[a-zA-Z0-9_-]{1,64}$/.test(k)) continue;
+    out[k] = cleanValue(v);
+  }
+  return out;
+}
+
+/** Field/option labels for every answer key, for email and CSV. */
+export function answerLabels(config: FormConfig): Record<string, string> {
+  const labels: Record<string, string> = {};
+  for (const step of config.steps) {
+    if (step.type === "choice") labels[step.answerId] = step.title;
+    else for (const f of step.fields) labels[f.id] = f.label;
+  }
+  return labels;
+}
+
+/** Make an admin-supplied config safe and complete (fills missing parts with defaults). */
+export function normalizeConfig(input: unknown): FormConfig {
+  const d = defaultFormConfig();
+  const c = (input && typeof input === "object" ? input : {}) as Partial<FormConfig>;
+  const steps = Array.isArray(c.steps) && c.steps.length > 0 ? c.steps : d.steps;
+  return {
+    steps: steps.slice(0, 20) as FormStep[],
+    button: { ...d.button, ...(c.button || {}) },
+    theme: { ...d.theme, ...(c.theme || {}) },
+    thankYou: { ...d.thankYou, ...(c.thankYou || {}) },
+    privacy: { ...d.privacy, ...(c.privacy || {}) },
+    tracking: { ...d.tracking, ...(c.tracking || {}) },
+    phoneCountry: "IN",
+  };
+}

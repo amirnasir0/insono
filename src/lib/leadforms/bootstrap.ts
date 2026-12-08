@@ -1,0 +1,7 @@
+/**
+ * Inline <head> bootstrap (< 1 KB): if a visitor taps a [data-leadform-open]
+ * CTA before /lf/embed.js has loaded, show a full-screen overlay at once,
+ * remember the tapped element and load the embed immediately. The embed then
+ * opens the form and removes the overlay. Closing the overlay cancels the tap.
+ */
+export const LEADFORM_BOOTSTRAP = `(function(d,w){d.addEventListener("click",function(e){if(w.LeadForm&&w.LeadForm.ready)return;var t=e.target,el=t&&t.closest?t.closest("[data-leadform-open]"):null;if(!el)return;e.preventDefault();w.__lfPending=el;if(!d.getElementById("lf-embed")){var s=d.createElement("script");s.id="lf-embed";s.src="/lf/embed.js";s.async=true;d.body.appendChild(s)}if(d.getElementById("lf-boot"))return;var o=d.createElement("div");o.id="lf-boot";o.setAttribute("style","position:fixed;inset:0;z-index:2147483646;background:#fff;display:flex;align-items:center;justify-content:center");o.innerHTML='<style>@keyframes lfs{to{transform:rotate(360deg)}}</style><div style="width:36px;height:36px;border:3px solid #e2e8f0;border-top-color:#023784;border-radius:50%;animation:lfs .8s linear infinite"></div><button type="button" aria-label="Close" style="position:absolute;top:10px;right:14px;width:40px;height:40px;font-size:28px;background:none;border:0;cursor:pointer;color:#64748b">&times;</button>';o.querySelector("button").onclick=function(){w.__lfPending=null;o.remove()};d.body.appendChild(o)},true)})(document,window);`;

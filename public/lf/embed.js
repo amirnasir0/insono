@@ -1,0 +1,817 @@
+/*!
+ * Insono lead forms – embed script (no dependencies, ES5 syntax).
+ *
+ * Triggers:
+ *   <a href="#" data-leadform-open="FORM_ID" data-leadform-cta="hero">Book now</a>
+ *   <div data-leadform="FORM_ID"></div>            renders a styled button
+ *   <div data-leadform-inline="FORM_ID"></div>     renders the form inline
+ *   window.LeadForm.open("FORM_ID", { cta: "sticky-bar", redirectUrl: "/thanks?name={name}" })
+ * Load: <script src="/lf/embed.js" async data-prefetch="FORM_ID"></script>
+ */
+(function () {
+  "use strict";
+  var win = window;
+  var doc = document;
+  if (win.LeadForm && win.LeadForm.ready) return;
+
+  // ── Setup ──────────────────────────────────────────────────────────────────
+  var script = doc.currentScript || doc.querySelector('script[src*="/lf/embed.js"]');
+  var BASE = (function () {
+    try { return new URL(script.src, location.href).origin; } catch (e) { return location.origin; }
+  })();
+  var API = BASE + "/api/lf/";
+  var DAY = 864e5;
+  var NINETY_DAYS = 90 * DAY;
+  var IS_ADMIN = /^\/admin(\/|$)/.test(location.pathname);
+
+  function assign(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var src = arguments[i];
+      if (src) for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k];
+    }
+    return target;
+  }
+  function lsGet(k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { win.localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return win.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { win.sessionStorage.setItem(k, v); } catch (e) {} }
+  function readJSON(raw) { if (!raw) return null; try { return JSON.parse(raw); } catch (e) { return null; } }
+  function nowIso() { return new Date().toISOString(); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function uuid() {
+    if (win.crypto && typeof win.crypto.randomUUID === "function") return win.crypto.randomUUID();
+    var b = new Uint8Array(16);
+    if (win.crypto && win.crypto.getRandomValues) win.crypto.getRandomValues(b);
+    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (var j = 0; j < 16; j++) h.push((b[j] + 0x100).toString(16).slice(1));
+    return h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" + h.slice(6, 8).join("") + "-" +
+      h.slice(8, 10).join("") + "-" + h.slice(10, 16).join("");
+  }
+
+  // ── Visitor & attribution ──────────────────────────────────────────────────
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"];
+  var CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid", "gad_source", "fbclid", "msclkid", "ttclid",
+    "li_fat_id", "twclid", "sccid", "dclid", "yclid", "epik", "rdt_cid"];
+  var COOKIE_KEYS = ["_fbp", "_fbc", "_ga", "_gcl_aw", "_gcl_au", "_ttp", "_uetvid", "_uetmsclkid"];
+  var FT_KEYS = UTM_KEYS.concat(["gclid", "gbraid", "wbraid", "fbclid", "msclkid", "channel", "referrer", "landing_page"]);
+  var AI_RE = /chatgpt|openai|perplexity|gemini|bard|copilot|claude|anthropic/i;
+  var SEARCH_RE = /(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia|naver|ask|aol)\.[a-z.]+$|(^|\.)search\.brave\.com$/i;
+  var SOCIAL_RE = /(^|\.)(facebook|instagram|twitter|linkedin|youtube|pinterest|reddit|tiktok|snapchat|quora|threads|whatsapp)\.[a-z.]+$|(^|\.)(t\.co|x\.com|lnkd\.in|youtu\.be|fb\.me|l\.facebook\.com|lm\.facebook\.com)$/i;
+
+  function visitorId() {
+    var v = readJSON(lsGet("lf_vid"));
+    var id = v && v.id && Date.now() - v.at < NINETY_DAYS ? v.id : uuid();
+    lsSet("lf_vid", JSON.stringify({ id: id, at: Date.now() })); // rolling 90 days
+    return id;
+  }
+
+  function hostOf(url) { try { return new URL(url).hostname.toLowerCase(); } catch (e) { return ""; } }
+  function bare(h) { return h.replace(/^www\./, ""); }
+
+  function detectChannel(p, refHost) {
+    var src = (p.utm_source || "").toLowerCase();
+    var med = (p.utm_medium || "").toLowerCase();
+    if (AI_RE.test(src) || AI_RE.test(refHost)) return "ai_assistant";
+    if (p.gclid || p.gbraid || p.wbraid) return "google_ads";
+    if (p.fbclid) return "meta_ads";
+    if (p.msclkid) return "microsoft_ads";
+    if (/cpc|ppc|paid/.test(med)) return "paid";
+    if (SEARCH_RE.test(refHost) || SEARCH_RE.test(src + ".com")) return "organic_search";
+    if (SOCIAL_RE.test(refHost) || SOCIAL_RE.test(src + ".com")) return "social";
+    if (!refHost || bare(refHost) === bare(location.hostname)) return src ? "referral" : "direct";
+    return "referral";
+  }
+
+  function captureAttribution() {
+    var params;
+    try { params = new URL(location.href).searchParams; } catch (e) { return; }
+    var p = {};
+    var hasCampaign = false;
+    var extra = 0;
+    params.forEach(function (value, key) {
+      var k = key.toLowerCase();
+      if (!value) return;
+      if (UTM_KEYS.indexOf(k) > -1 || CLICK_ID_KEYS.indexOf(k) > -1) {
+        p[k] = value.slice(0, 500);
+        hasCampaign = true;
+      } else if (extra < 20 && /^[a-z0-9_.-]{1,40}$/.test(k)) {
+        p["q_" + k] = value.slice(0, 200);
+        extra++;
+      }
+    });
+    var refHost = hostOf(doc.referrer);
+    var external = !!refHost && bare(refHost) !== bare(location.hostname);
+    var firstPageOfVisit = !ssGet("lf_visit");
+    ssSet("lf_visit", "1");
+
+    var lt = readJSON(lsGet("lf_lt"));
+    if (lt && Date.now() - (lt._at || 0) > NINETY_DAYS) lt = null;
+
+    // A new touch: campaign params or an external referrer, or no touch stored yet.
+    // A plain direct visit does not overwrite an earlier campaign touch.
+    if (hasCampaign || external || !lt || (firstPageOfVisit && !lt)) {
+      lt = assign({}, p, {
+        channel: detectChannel(p, external ? refHost : ""),
+        referrer: external ? doc.referrer.slice(0, 1000) : "",
+        landing_page: location.href.slice(0, 1000),
+        last_touch_at: nowIso(),
+        _at: Date.now()
+      });
+      lsSet("lf_lt", JSON.stringify(lt));
+    }
+
+    var ft = readJSON(lsGet("lf_ft"));
+    if (!ft || Date.now() - (ft._at || 0) > NINETY_DAYS) {
+      ft = { first_touch_at: lt.last_touch_at, _at: Date.now() };
+      for (var i = 0; i < FT_KEYS.length; i++) if (lt[FT_KEYS[i]]) ft["ft_" + FT_KEYS[i]] = lt[FT_KEYS[i]];
+      lsSet("lf_ft", JSON.stringify(ft));
+    }
+  }
+
+  function readCookies() {
+    var out = {};
+    var parts = (doc.cookie || "").split(/;\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq < 1) continue;
+      var name = parts[i].slice(0, eq);
+      if (COOKIE_KEYS.indexOf(name) > -1) {
+        try { out["ck_" + name] = decodeURIComponent(parts[i].slice(eq + 1)).slice(0, 500); }
+        catch (e) { out["ck_" + name] = parts[i].slice(eq + 1).slice(0, 500); }
+      }
+    }
+    return out;
+  }
+
+  function deviceType() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua)) return "tablet";
+    if (/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function getTracking() {
+    var t = {};
+    var lt = readJSON(lsGet("lf_lt")) || {};
+    var ft = readJSON(lsGet("lf_ft")) || {};
+    var k;
+    for (k in lt) if (k !== "_at" && lt[k]) t[k] = String(lt[k]);
+    for (k in ft) if (k !== "_at" && ft[k]) t[k] = String(ft[k]);
+    assign(t, readCookies());
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    assign(t, {
+      page_title: (doc.title || "").slice(0, 300),
+      language: navigator.language || "",
+      timezone: tz,
+      screen: (win.screen ? win.screen.width + "x" + win.screen.height : ""),
+      device: deviceType()
+    });
+    for (k in t) if (!t[k]) delete t[k];
+    return t;
+  }
+
+  // ── Network ────────────────────────────────────────────────────────────────
+  function post(formId, payload, useBeacon) {
+    var url = API + encodeURIComponent(formId);
+    var body = JSON.stringify(payload);
+    if (useBeacon && navigator.sendBeacon) {
+      try {
+        if (navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }))) return Promise.resolve(null);
+      } catch (e) {}
+    }
+    return fetch(url, {
+      method: "POST",
+      body: body,
+      headers: { "Content-Type": "text/plain" },
+      keepalive: body.length < 60000,
+      credentials: "omit"
+    });
+  }
+
+  var designs = {};
+  var loading = {};
+  function loadDesign(formId) {
+    if (designs[formId]) return Promise.resolve(designs[formId]);
+    if (loading[formId]) return loading[formId];
+    loading[formId] = fetch(API + encodeURIComponent(formId), { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error("Form " + formId + ": " + r.status); return r.json(); })
+      .then(function (d) { designs[formId] = d; delete loading[formId]; return d; },
+        function (e) { delete loading[formId]; throw e; });
+    return loading[formId];
+  }
+
+  // ── Validation (mirrors the server) ───────────────────────────────────────
+  function normalizePhone(raw) {
+    var d = String(raw || "").replace(/\D/g, "");
+    if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+    else if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? "+91" + d : null;
+  }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim()); }
+  function isEmpty(v) {
+    if (v == null) return true;
+    if (typeof v === "string") return v.replace(/^\s+|\s+$/g, "") === "";
+    if (Object.prototype.toString.call(v) === "[object Array]") return v.length === 0;
+    if (typeof v === "boolean") return v === false;
+    return false;
+  }
+  function validateFields(fields, answers) {
+    var errors = {};
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      var v = answers[f.id];
+      if (isEmpty(v)) {
+        if (f.required) errors[f.id] = "Please enter " + String(f.label || "this field").toLowerCase() + ".";
+        continue;
+      }
+      if ((f.type === "tel" || f.id === "phone") && !normalizePhone(v)) errors[f.id] = "Please enter a valid 10-digit mobile number.";
+      else if ((f.type === "email" || f.id === "email") && !validEmail(v)) errors[f.id] = "Please enter a valid email address.";
+    }
+    return errors;
+  }
+
+  // ── Conversion (GTM dataLayer + Meta pixel) ────────────────────────────────
+  function firedIds() { return readJSON(lsGet("lf_fired")) || []; }
+  function fireConversion(leadId, design, answers, cta, done) {
+    var called = false;
+    function finish() { if (!called) { called = true; if (done) done(); } }
+    var cfg = design.config.tracking || {};
+    var fired = firedIds();
+    if (fired.indexOf(leadId) > -1) { finish(); return; }
+    fired.push(leadId);
+    lsSet("lf_fired", JSON.stringify(fired.slice(-50)));
+
+    var phone = normalizePhone(answers.phone);
+    var userData = {};
+    if (phone) userData.phone_number = phone;
+    if (answers.email && validEmail(answers.email)) userData.email = String(answers.email).trim().toLowerCase();
+
+    if (cfg.gtmEvent !== false) {
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({
+        event: "lead_submitted",
+        lead_id: leadId,
+        form_id: design.id,
+        form_name: design.name,
+        cta: cta || "",
+        value: cfg.conversionValue || 0,
+        currency: cfg.currency || "INR",
+        user_data: userData,
+        eventCallback: finish,
+        eventTimeout: 1000
+      });
+    }
+    if (cfg.metaLead !== false && typeof win.fbq === "function") {
+      try {
+        win.fbq("track", "Lead", { content_name: design.name, value: cfg.conversionValue || 0, currency: cfg.currency || "INR" }, { eventID: leadId });
+      } catch (e) {}
+    }
+    setTimeout(finish, 1000); // never wait longer than 1 s
+  }
+
+  // ── Styles ────────────────────────────────────────────────────────────────
+  function css(theme) {
+    var p = theme.primary || "#023784";
+    var r = theme.radius == null ? 14 : theme.radius;
+    return "" +
+      ":host{all:initial}" +
+      "*{box-sizing:border-box}" +
+      ".ov{position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;animation:fade .15s ease-out}" +
+      ".card{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;background:" + (theme.background || "#fff") + ";color:" + (theme.text || "#0f172a") + ";border-radius:" + r + "px;padding:28px 24px 22px;box-shadow:0 24px 64px -16px rgba(0,0,0,.35);animation:pop .2s cubic-bezier(.16,1,.3,1)}" +
+      ".inline .card{max-width:none;max-height:none;box-shadow:none;border:1px solid #e2e8f0;animation:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "@media (max-width:640px){.ov{padding:0;background:" + (theme.background || "#fff") + ";align-items:stretch}.ov .card{max-width:none;max-height:none;height:100%;border-radius:0;box-shadow:none;padding:60px 20px 24px}}" +
+      "@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}" +
+      "@media (prefers-reduced-motion:reduce){.ov,.card{animation:none}}" +
+      ".x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%}.x:hover{background:#f1f5f9}" +
+      ".back{border:0;background:none;color:#64748b;font-size:14px;padding:4px 0;margin-bottom:8px;cursor:pointer}" +
+      ".logo{display:block;max-height:36px;max-width:160px;margin-bottom:10px}" +
+      ".hd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:" + p + ";margin:0 0 10px}" +
+      ".bar{height:4px;background:#e2e8f0;border-radius:4px;margin:0 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:" + p + ";transition:width .25s}" +
+      "h2{font-size:22px;line-height:1.25;margin:0 0 6px;font-weight:800}" +
+      ".sub{font-size:15px;line-height:1.45;color:#475569;margin:0 0 18px}" +
+      ".opts{display:grid;gap:10px;margin-bottom:8px}" +
+      ".opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border:2px solid #e2e8f0;background:#fff;border-radius:" + Math.min(r, 14) + "px;font-size:16px;font-weight:600;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}" +
+      ".opt:hover{border-color:" + p + "}.opt.on{border-color:" + p + ";background:" + p + "12}.opt .em{font-size:22px}" +
+      "label.l{display:block;font-size:14px;font-weight:600;margin:0 0 6px}" +
+      ".f{margin-bottom:14px}" +
+      "input.i,select.i,textarea.i{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #cbd5e1;border-radius:" + Math.min(r, 12) + "px;background:#fff;color:#0f172a;outline:none}" +
+      "textarea.i{min-height:90px;resize:vertical}" +
+      ".i:focus{border-color:" + p + ";box-shadow:0 0 0 3px " + p + "22}" +
+      ".i.bad{border-color:#dc2626}" +
+      ".err{color:#dc2626;font-size:13px;margin-top:5px}" +
+      ".chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{width:20px;height:20px;margin-top:1px}" +
+      ".btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border:0;border-radius:" + Math.min(r, 12) + "px;background:" + p + ";color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:6px}" +
+      ".btn[disabled]{opacity:.65;cursor:default}" +
+      ".btn.wa{background:#16a34a}" +
+      ".pv{font-size:12px;line-height:1.5;color:#64748b;margin:12px 0 0;text-align:center}.pv a{color:inherit;text-decoration:underline}" +
+      ".spin{width:36px;height:36px;border:3px solid #e2e8f0;border-top-color:" + p + ";border-radius:50%;animation:spin .8s linear infinite;margin:40px auto}" +
+      ".btn .spin{width:18px;height:18px;border-width:2px;margin:0;border-color:rgba(255,255,255,.4);border-top-color:#fff}" +
+      ".ty{text-align:center;padding:12px 0}.ty .ok{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:34px;line-height:64px;margin:0 auto 14px}" +
+      ".msg{font-size:15px;line-height:1.5;color:#475569;margin:0 0 18px;white-space:pre-line}";
+  }
+
+  // ── Per-form session state (one page view) ────────────────────────────────
+  var sessions = {}; // formId -> { id, step, answers, completed }
+
+  function getSession(formId) {
+    var s = sessions[formId];
+    if (!s || s.completed) {
+      s = sessions[formId] = { id: uuid(), step: 0, answers: {}, completed: false, started: false };
+    }
+    return s;
+  }
+
+  // ── Renderer ──────────────────────────────────────────────────────────────
+  // mode: "modal" | "inline" | "preview"
+  function Form(host, design, opts) {
+    this.design = design;
+    this.opts = opts || {};
+    this.mode = this.opts.mode || "modal";
+    this.root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    this.formId = design.id;
+    this.session = this.mode === "preview"
+      ? { id: "preview", step: 0, answers: {}, completed: false, started: true }
+      : getSession(this.formId);
+    this.errors = {};
+    this.root.innerHTML = "<style>" + css(design.config.theme || {}) + "</style>" +
+      (this.mode === "modal" ? '<div class="ov" part="overlay"><div class="card" role="dialog" aria-modal="true"></div></div>'
+        : '<div class="inline"><div class="card"></div></div>');
+    this.card = this.root.querySelector(".card");
+    var self = this;
+    if (this.mode === "modal") {
+      this.root.querySelector(".ov").addEventListener("click", function (e) {
+        if (e.target === e.currentTarget) self.close();
+      });
+    }
+  }
+
+  Form.prototype.track = function (type, extra, beacon) {
+    if (this.mode === "preview") return Promise.resolve(null);
+    var self = this;
+    var s = this.session;
+    var payload = assign({
+      t: type, v: visitorId(), s: s.id, cta: this.opts.cta || "",
+      page: location.href.slice(0, 1000), total: this.design.config.steps.length
+    }, extra || {});
+    // Everything after "click" waits for it, so the lead row exists before
+    // answers are saved (a fast tap could otherwise overtake it).
+    if (type === "click" || !s.clickP || beacon) return post(this.formId, payload, beacon);
+    var send = function () { return post(self.formId, payload, false); };
+    return s.clickP.then(send, send);
+  };
+
+  Form.prototype.start = function () {
+    if (this.session.started || this.mode === "preview") return;
+    this.session.started = true;
+    this.session.clickP = this.track("click", { tracking: getTracking() })["catch"](function () {});
+  };
+
+  Form.prototype.render = function () {
+    var cfg = this.design.config;
+    if (this.session.completed) return this.renderThanks();
+    var steps = cfg.steps;
+    var i = Math.min(this.session.step, steps.length - 1);
+    var step = steps[i];
+    var theme = cfg.theme || {};
+    var h = "";
+    if (this.mode === "modal") h += '<button class="x" type="button" aria-label="Close">&times;</button>';
+    if (i > 0) h += '<button class="back" type="button">&larr; Back</button>';
+    if (theme.logoUrl) h += '<img class="logo" alt="" src="' + esc(theme.logoUrl) + '">';
+    if (theme.heading) h += '<p class="hd">' + esc(theme.heading) + "</p>";
+    if (theme.progress && steps.length > 1) {
+      h += '<div class="bar"><i style="width:' + Math.round(((i + 1) / steps.length) * 100) + '%"></i></div>';
+    }
+    h += "<h2>" + esc(step.title) + "</h2>";
+    if (step.subtitle) h += '<p class="sub">' + esc(step.subtitle) + "</p>";
+
+    if (step.type === "choice") {
+      var chosen = this.session.answers[step.answerId];
+      h += '<div class="opts">';
+      for (var o = 0; o < step.options.length; o++) {
+        var opt = step.options[o];
+        var on = step.multi ? (chosen && chosen.indexOf && chosen.indexOf(opt.label) > -1) : chosen === opt.label;
+        h += '<button type="button" class="opt' + (on ? " on" : "") + '" data-v="' + esc(opt.label) + '">' +
+          (opt.emoji ? '<span class="em">' + esc(opt.emoji) + "</span>" : "") + "<span>" + esc(opt.label) + "</span></button>";
+      }
+      h += "</div>";
+      if (this.errors[step.answerId]) h += '<div class="err">' + esc(this.errors[step.answerId]) + "</div>";
+      if (step.multi) h += '<button class="btn go" type="button">' + esc(step.buttonText || "Continue") + "</button>";
+    } else {
+      h += '<form novalidate>';
+      for (var f = 0; f < step.fields.length; f++) h += this.fieldHtml(step.fields[f]);
+      h += '<button class="btn" type="submit">' + esc(step.buttonText || "Continue") + "</button>";
+      h += "</form>";
+    }
+    if (i === steps.length - 1 && cfg.privacy && cfg.privacy.enabled && cfg.privacy.text) {
+      h += '<p class="pv">' + esc(cfg.privacy.text).replace("Privacy Policy",
+        '<a href="' + BASE + '/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>') + "</p>";
+    }
+    this.card.innerHTML = h;
+    this.bind(step, i);
+    if (this.mode !== "preview" && this.session.started && this.lastTracked !== i) {
+      this.lastTracked = i;
+      this.track("step", { step: i + 1 })["catch"](function () {});
+    }
+  };
+
+  Form.prototype.fieldHtml = function (f) {
+    var v = this.session.answers[f.id];
+    var id = "lf-" + f.id;
+    var bad = this.errors[f.id] ? " bad" : "";
+    var req = f.required ? " required" : "";
+    var ph = f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : "";
+    var h = '<div class="f">';
+    if (f.type === "checkbox") {
+      h += '<label class="chk"><input type="checkbox" name="' + esc(f.id) + '"' + (v ? " checked" : "") + req + "><span>" + esc(f.label) + "</span></label>";
+    } else {
+      h += '<label class="l" for="' + id + '">' + esc(f.label) + (f.required ? "" : ' <span style="font-weight:400;color:#94a3b8">(optional)</span>') + "</label>";
+      if (f.type === "textarea") {
+        h += '<textarea class="i' + bad + '" id="' + id + '" name="' + esc(f.id) + '"' + ph + req + ">" + esc(v || "") + "</textarea>";
+      } else if (f.type === "select") {
+        h += '<select class="i' + bad + '" id="' + id + '" name="' + esc(f.id) + '"' + req + '><option value="">' + esc(f.placeholder || "Select…") + "</option>";
+        var opts = f.options || [];
+        for (var k = 0; k < opts.length; k++) h += '<option' + (v === opts[k] ? " selected" : "") + ">" + esc(opts[k]) + "</option>";
+        h += "</select>";
+      } else {
+        var type = f.type === "tel" ? "tel" : f.type === "email" ? "email" : f.type === "number" ? "number" : f.type === "date" ? "date" : "text";
+        var extra = f.type === "tel" ? ' inputmode="numeric" autocomplete="tel" maxlength="16"' :
+          f.type === "email" ? ' autocomplete="email"' : f.id === "name" ? ' autocomplete="name"' : "";
+        h += '<input class="i' + bad + '" id="' + id + '" type="' + type + '" name="' + esc(f.id) + '" value="' + esc(v || "") + '"' + ph + extra + req + ">";
+      }
+    }
+    if (this.errors[f.id]) h += '<div class="err" role="alert">' + esc(this.errors[f.id]) + "</div>";
+    return h + "</div>";
+  };
+
+  Form.prototype.bind = function (step, i) {
+    var self = this;
+    var x = this.card.querySelector(".x");
+    if (x) x.onclick = function () { self.close(); };
+    var back = this.card.querySelector(".back");
+    if (back) back.onclick = function () { self.errors = {}; self.session.step = i - 1; self.render(); };
+
+    if (step.type === "choice") {
+      var btns = this.card.querySelectorAll(".opt");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].onclick = function () {
+          var v = this.getAttribute("data-v");
+          self.start();
+          if (step.multi) {
+            var cur = self.session.answers[step.answerId] || [];
+            var at = cur.indexOf(v);
+            if (at > -1) cur.splice(at, 1); else cur.push(v);
+            self.session.answers[step.answerId] = cur;
+            this.className = "opt" + (at > -1 ? "" : " on");
+          } else {
+            self.session.answers[step.answerId] = v;
+            self.next(i);
+          }
+        };
+      }
+      var go = this.card.querySelector(".go");
+      if (go) go.onclick = function () {
+        if (isEmpty(self.session.answers[step.answerId])) {
+          self.errors = {}; self.errors[step.answerId] = "Please choose at least one option."; self.render(); return;
+        }
+        self.next(i);
+      };
+    } else {
+      var form = this.card.querySelector("form");
+      form.addEventListener("focusin", function () { self.start(); });
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        self.start();
+        for (var k = 0; k < step.fields.length; k++) {
+          var f = step.fields[k];
+          var el = form.elements[f.id];
+          if (!el) continue;
+          self.session.answers[f.id] = f.type === "checkbox" ? !!el.checked : el.value;
+        }
+        var errs = validateFields(step.fields, self.session.answers);
+        if (Object.keys(errs).length) { self.errors = errs; self.render(); self.focusFirst(true); return; }
+        self.errors = {};
+        self.next(i, form.querySelector('button[type="submit"]'));
+      };
+      if (this.mode === "modal") this.focusFirst(false);
+    }
+  };
+
+  Form.prototype.focusFirst = function (errorsOnly) {
+    var el = this.card.querySelector(errorsOnly ? ".bad" : "input.i,select.i,textarea.i");
+    if (el) try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  };
+
+  Form.prototype.next = function (i, submitBtn) {
+    var steps = this.design.config.steps;
+    if (i < steps.length - 1) {
+      this.session.step = i + 1;
+      if (this.mode !== "preview") this.track("save", { step: i + 1, answers: this.session.answers })["catch"](function () {});
+      this.render();
+      return;
+    }
+    this.submit(submitBtn);
+  };
+
+  Form.prototype.submit = function (btn) {
+    var self = this;
+    var s = this.session;
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Sending…'; }
+    if (this.mode === "preview") { s.completed = true; this.renderThanks(); return; }
+
+    this.track("submit", { step: this.design.config.steps.length, answers: s.answers, tracking: getTracking() })
+      .then(function (r) {
+        if (r && r.status === 422) {
+          return r.json().then(function (d) {
+            self.errors = (d && d.errors) || {};
+            // jump to the first step that holds an error
+            var steps = self.design.config.steps;
+            for (var k = 0; k < steps.length; k++) {
+              var st = steps[k];
+              var keys = st.type === "choice" ? [st.answerId] : st.fields.map(function (f) { return f.id; });
+              for (var j = 0; j < keys.length; j++) if (self.errors[keys[j]]) { s.step = k; self.render(); self.focusFirst(true); return; }
+            }
+            self.render();
+          });
+        }
+        var ok = r && r.ok;
+        s.completed = true;
+        self.finished(ok);
+      })
+      ["catch"](function () {
+        // A network failure must never block the visitor.
+        s.completed = true;
+        self.finished(false);
+      });
+  };
+
+  Form.prototype.finished = function (saved) {
+    var s = this.session;
+    var ty = this.design.config.thankYou || {};
+    var redirect = this.opts.redirectUrl || ty.redirectUrl;
+    var delay = redirect ? Math.max(0, Number(ty.redirectDelay) || 0) : 0;
+    var go = function () {
+      if (redirect) location.href = redirect.replace(/\{name\}/g, encodeURIComponent(s.answers.name || ""));
+    };
+    if (redirect && delay === 0) {
+      // Immediate redirect: wait (max 1 s) for the conversion hit to go out first.
+      if (saved) fireConversion(s.id, this.design, s.answers, this.opts.cta, go);
+      else go();
+      this.card.innerHTML = '<div class="spin"></div>';
+      return;
+    }
+    if (saved) fireConversion(s.id, this.design, s.answers, this.opts.cta, null);
+    this.renderThanks();
+    if (redirect) setTimeout(go, delay * 1000);
+    if (this.opts.onComplete) try { this.opts.onComplete(); } catch (e) {}
+  };
+
+  Form.prototype.renderThanks = function () {
+    var self = this;
+    var ty = this.design.config.thankYou || {};
+    var name = String(this.session.answers.name || "").split(" ")[0];
+    var fill = function (t) {
+      return esc(String(t || "")).replace(/\{name\}/g, esc(name)).replace(/,\s*!/, "!").replace(/\s+!/, "!");
+    };
+    var h = "";
+    if (this.mode === "modal") h += '<button class="x" type="button" aria-label="Close">&times;</button>';
+    h += '<div class="ty"><div class="ok">&#10003;</div><h2>' + fill(ty.title || "Thank you!") + "</h2>";
+    if (ty.message) h += '<p class="msg">' + fill(ty.message) + "</p>";
+    if (ty.buttonText && ty.buttonUrl) {
+      var wa = /wa\.me|whatsapp/i.test(ty.buttonUrl);
+      h += '<a class="btn' + (wa ? " wa" : "") + '" href="' + esc(ty.buttonUrl) + '" target="_blank" rel="noopener">' + esc(ty.buttonText) + "</a>";
+    }
+    if (this.mode === "preview" || this.mode === "inline") {
+      h += '<button class="back again" type="button" style="margin-top:14px">Start again</button>';
+    }
+    h += "</div>";
+    this.card.innerHTML = h;
+    var x = this.card.querySelector(".x");
+    if (x) x.onclick = function () { self.close(); };
+    var again = this.card.querySelector(".again");
+    if (again) again.onclick = function () {
+      if (self.mode === "preview") self.session = { id: "preview", step: 0, answers: {}, completed: false, started: true };
+      else self.session = getSession(self.formId);
+      self.render();
+    };
+  };
+
+  Form.prototype.close = function () {
+    if (this.opts.onClose) this.opts.onClose();
+    if (this.mode !== "preview" && this.session.started) this.track("close", { step: this.session.step + 1 }, true);
+  };
+
+  // ── Modal management ──────────────────────────────────────────────────────
+  var modal = null; // { host, form, prevOverflow }
+
+  function lockScroll() {
+    var b = doc.body;
+    var prev = { overflow: b.style.overflow, touch: b.style.touchAction };
+    b.style.overflow = "hidden";
+    return prev;
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    var m = modal;
+    modal = null;
+    doc.body.style.overflow = m.prev.overflow;
+    if (m.host.parentNode) m.host.parentNode.removeChild(m.host);
+    doc.removeEventListener("keydown", onKey, true);
+    if (m.returnFocus && m.returnFocus.focus) try { m.returnFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function onKey(e) {
+    if (e.key === "Escape" && modal) {
+      if (modal.form) modal.form.close(); else closeModal();
+    }
+  }
+
+  function removeBootOverlay() {
+    var o = doc.getElementById("lf-boot");
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+
+  function open(formId, options) {
+    options = options || {};
+    if (!formId || IS_ADMIN) return;
+    if (modal) closeModal();
+    var host = doc.createElement("div");
+    host.setAttribute("data-leadform-host", formId);
+    doc.body.appendChild(host);
+    modal = { host: host, form: null, prev: lockScroll(), returnFocus: doc.activeElement };
+    doc.addEventListener("keydown", onKey, true);
+
+    var show = function (design) {
+      if (!modal || modal.host !== host) return;
+      var form = new Form(host, design, {
+        mode: "modal",
+        cta: options.cta || "",
+        redirectUrl: options.redirectUrl || "",
+        onClose: closeModal
+      });
+      modal.form = form;
+      form.start();
+      form.render();
+      removeBootOverlay();
+    };
+
+    if (designs[formId]) { show(designs[formId]); return; }
+    // Not cached yet: show a spinner inside the modal while the design loads.
+    var root = host.attachShadow({ mode: "open" });
+    root.innerHTML = "<style>" + css({}) + '</style><div class="ov"><div class="card"><button class="x" type="button" aria-label="Close">&times;</button><div class="spin"></div></div></div>';
+    root.querySelector(".x").onclick = closeModal;
+    removeBootOverlay();
+    loadDesign(formId).then(function (d) { root.innerHTML = ""; show(d); }, function () {
+      if (!modal || modal.host !== host) return;
+      root.querySelector(".card").innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button>' +
+        '<p class="msg" style="padding:24px 8px 0">Sorry, the form could not be loaded. Please try again in a moment.</p>';
+      root.querySelector(".x").onclick = closeModal;
+    });
+  }
+
+  // ── CTA discovery: clicks, buttons, inline forms, impressions ─────────────
+  function ctaName(el) {
+    var name = el.getAttribute("data-leadform-cta") ||
+      String(el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").replace(/^\s|\s$/g, "").slice(0, 60);
+    var pre = el.closest ? el.closest("[data-leadform-cta-prefix]") : null;
+    var prefix = pre ? pre.getAttribute("data-leadform-cta-prefix") : "";
+    return (prefix ? prefix + " · " : "") + name;
+  }
+
+  function onDocClick(e) {
+    var t = e.target;
+    var el = t && t.closest ? t.closest("[data-leadform-open]") : null;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(el.getAttribute("data-leadform-open"), {
+      cta: ctaName(el),
+      redirectUrl: el.getAttribute("data-leadform-redirect") || ""
+    });
+  }
+
+  var seenImpressions = {};
+  var io = "IntersectionObserver" in win ? new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var en = entries[i];
+      if (!en.isIntersecting) continue;
+      io.unobserve(en.target);
+      var el = en.target;
+      var formId = el.getAttribute("data-leadform-open") || el.getAttribute("data-leadform") || el.getAttribute("data-leadform-inline");
+      var cta = el.getAttribute("data-leadform-inline") ? "inline" : ctaName(el);
+      var key = formId + "|" + cta + "|" + location.pathname;
+      if (seenImpressions[key]) continue;
+      seenImpressions[key] = 1;
+      post(formId, { t: "impression", v: visitorId(), cta: cta, page: location.href.slice(0, 1000) })["catch"](function () {});
+    }
+  }, { threshold: 0.5 }) : null;
+
+  function renderButton(el) {
+    var formId = el.getAttribute("data-leadform");
+    loadDesign(formId).then(function (d) {
+      var b = d.config.button || {};
+      var root = el.shadowRoot || el.attachShadow({ mode: "open" });
+      var r = (d.config.theme && d.config.theme.radius) || 12;
+      root.innerHTML = "<style>:host{display:inline-block}button{font:700 16px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:14px 22px;border:0;border-radius:" +
+        Math.min(r, 14) + "px;cursor:pointer;background:" + esc(b.background || "#023784") + ";color:" + esc(b.color || "#fff") + "}</style>" +
+        '<button type="button">' + esc(el.getAttribute("data-leadform-text") || b.text || "Get started") + "</button>";
+      root.querySelector("button").onclick = function () {
+        open(formId, { cta: el.getAttribute("data-leadform-cta") || b.text || "button", redirectUrl: el.getAttribute("data-leadform-redirect") || "" });
+      };
+    })["catch"](function () {});
+  }
+
+  function renderInline(el) {
+    var formId = el.getAttribute("data-leadform-inline");
+    loadDesign(formId).then(function (d) {
+      var form = new Form(el, d, { mode: "inline", cta: el.getAttribute("data-leadform-cta") || "inline", redirectUrl: el.getAttribute("data-leadform-redirect") || "" });
+      form.render();
+    })["catch"](function () {});
+  }
+
+  function scan() {
+    var nodes = doc.querySelectorAll("[data-leadform-open],[data-leadform],[data-leadform-inline]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getAttribute("data-lf-init") === location.pathname) continue;
+      el.setAttribute("data-lf-init", location.pathname);
+      if (el.hasAttribute("data-leadform")) renderButton(el);
+      if (el.hasAttribute("data-leadform-inline")) renderInline(el);
+      if (io) io.observe(el);
+    }
+  }
+
+  var scanTimer = null;
+  function scheduleScan() {
+    if (scanTimer) return;
+    scanTimer = setTimeout(function () { scanTimer = null; scan(); }, 250);
+  }
+
+  // ── Public API & boot ─────────────────────────────────────────────────────
+  win.LeadForm = {
+    ready: true,
+    version: "1.0.0",
+    open: open,
+    close: closeModal,
+    getTracking: getTracking,
+    prefetch: function (id) { return loadDesign(id); },
+    /** Admin builder: render a config into a container without any network calls. */
+    preview: function (container, design) {
+      var api = {
+        update: function (d) {
+          container.innerHTML = "";
+          var host = doc.createElement("div");
+          container.appendChild(host);
+          new Form(host, d, { mode: "preview" }).render();
+        }
+      };
+      api.update(design);
+      return api;
+    }
+  };
+
+  if (!IS_ADMIN) {
+    captureAttribution();
+    visitorId();
+  }
+  doc.addEventListener("click", onDocClick, true);
+
+  function boot() {
+    if (!IS_ADMIN) {
+      scan();
+      if ("MutationObserver" in win) new MutationObserver(scheduleScan).observe(doc.body, { childList: true, subtree: true });
+    }
+    var pre = script && script.getAttribute("data-prefetch");
+    if (pre && !IS_ADMIN) {
+      var ids = pre.split(",");
+      for (var i = 0; i < ids.length; i++) if (ids[i]) loadDesign(ids[i].replace(/\s/g, ""))["catch"](function () {});
+    }
+    // A CTA tapped before this script loaded (see the inline bootstrap).
+    var pending = win.__lfPending;
+    win.__lfPending = null;
+    if (pending && pending.getAttribute) {
+      open(pending.getAttribute("data-leadform-open"), {
+        cta: ctaName(pending),
+        redirectUrl: pending.getAttribute("data-leadform-redirect") || ""
+      });
+    }
+  }
+
+  // A form open in the background when the page is closed: record the close.
+  win.addEventListener("pagehide", function () {
+    if (modal && modal.form && modal.form.session.started && !modal.form.session.completed) {
+      modal.form.track("close", { step: modal.form.session.step + 1 }, true);
+    }
+  });
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

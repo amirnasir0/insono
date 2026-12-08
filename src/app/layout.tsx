@@ -5,6 +5,8 @@ import NewsPublisherScript from "@/components/NewsPublisherScript";
 import "./globals.css";
 import type { Metadata } from "next";
 import GtmLoader from "@/components/GtmLoader";
+import LeadFormScripts from "@/components/LeadFormScripts";
+import { LEADFORM_BOOTSTRAP } from "@/lib/leadforms/bootstrap";
 
 export const metadata: Metadata = {
   title: {
@@ -79,6 +81,8 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
+        {/* Lead forms: open instantly even if a CTA is tapped before /lf/embed.js loads */}
+        <script dangerouslySetInnerHTML={{ __html: LEADFORM_BOOTSTRAP }} />
       </head>
 
       <body className="font-museo text-gray-900 antialiased bg-gradient-to-b from-[#eaf5ff] to-white min-h-screen">
@@ -97,6 +101,7 @@ export default function RootLayout({
         <NewsPublisherScript />
         {/* GTM: on first interaction for /landing/*, after load+idle everywhere else */}
         <GtmLoader />
+        <LeadFormScripts />
       </body>
     </html>
   );
