@@ -81,6 +81,8 @@ export interface FormConfig {
   };
   tracking: {
     gtmEvent: boolean; // push "lead_submitted" to the dataLayer
+    googleAdsId?: string; // "AW-123…": the form sends the conversion straight to Google Ads (no GTM tag needed)
+    googleAdsLabel?: string; // conversion label of the Google Ads conversion action
     conversionValue?: number;
     currency?: string;
     metaLead: boolean; // fbq('track','Lead') if the Meta pixel is on the page
@@ -134,7 +136,14 @@ export function defaultFormConfig(): FormConfig {
       brands: true,
       callNumber: "+91 62042 60510",
     },
-    tracking: { gtmEvent: true, conversionValue: 200, currency: "INR", metaLead: true },
+    tracking: {
+      gtmEvent: true,
+      googleAdsId: "AW-11508686950",
+      googleAdsLabel: "_U99CNWE1poaEObA4u8q",
+      conversionValue: 200,
+      currency: "INR",
+      metaLead: true,
+    },
     phoneCountry: "IN",
   };
 }
@@ -264,7 +273,7 @@ export function normalizeConfig(input: unknown): FormConfig {
     thankYou: { ...d.thankYou, ...(c.thankYou || {}) },
     privacy: { ...d.privacy, ...(c.privacy || {}) },
     trust: normalizeTrust(c.trust, d.trust),
-    tracking: { ...d.tracking, ...(c.tracking || {}) },
+    tracking: normalizeTracking({ ...d.tracking, ...(c.tracking || {}) }),
     phoneCountry: "IN",
   };
 }
@@ -281,5 +290,17 @@ function normalizeTrust(input: unknown, d: FormConfig["trust"]): FormConfig["tru
     stats: str(t.stats, 100),
     brands: t.brands !== false,
     callNumber: str(t.callNumber, 20).replace(/[^\d+ ]/g, ""),
+  };
+}
+
+function normalizeTracking(t: FormConfig["tracking"]): FormConfig["tracking"] {
+  const id = String(t.googleAdsId || "").trim().toUpperCase();
+  const label = String(t.googleAdsLabel || "").trim();
+  return {
+    ...t,
+    googleAdsId: /^AW-\d{6,15}$/.test(id) ? id : "",
+    googleAdsLabel: /^[A-Za-z0-9_-]{4,64}$/.test(label) ? label : "",
+    conversionValue: Math.max(0, Number(t.conversionValue) || 0),
+    currency: /^[A-Z]{3}$/.test(String(t.currency || "")) ? t.currency : "INR",
   };
 }

@@ -228,31 +228,28 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
             {tab === "Tracking" && (
               <div className="space-y-4">
-                <Toggle
-                  label='Send a "lead_submitted" event to Google Tag Manager on every completed lead'
-                  checked={c.tracking.gtmEvent}
-                  onChange={(v) => setConfig((x) => { x.tracking.gtmEvent = v; })}
-                />
+                <p className="text-sm text-gray-600">
+                  Every completed lead is sent <strong>straight to Google Ads</strong> by the form itself, with enhanced-conversion data (hashed mobile,
+                  email and name). No GTM tag is needed. It fires once per lead, only after the lead is saved.
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Google Ads conversion ID"><input className={input} value={c.tracking.googleAdsId || ""} onChange={(e) => setConfig((x) => { x.tracking.googleAdsId = e.target.value; })} placeholder="AW-11508686950" /></Field>
+                  <Field label="Conversion label"><input className={input} value={c.tracking.googleAdsLabel || ""} onChange={(e) => setConfig((x) => { x.tracking.googleAdsLabel = e.target.value; })} placeholder="from Google Ads → Conversions → Tag setup" /></Field>
+                </div>
+                <p className="text-xs text-gray-500">Leave either box empty to stop sending to Google Ads.</p>
                 <div className="grid grid-cols-2 gap-4">
                   <Field label="Conversion value"><input type="number" min={0} className={input} value={c.tracking.conversionValue ?? 0} onChange={(e) => setConfig((x) => { x.tracking.conversionValue = Number(e.target.value); })} /></Field>
                   <Field label="Currency"><input className={input} value={c.tracking.currency || "INR"} onChange={(e) => setConfig((x) => { x.tracking.currency = e.target.value.toUpperCase().slice(0, 3); })} /></Field>
                 </div>
                 <Toggle label="Send a Meta pixel Lead event (if the pixel is on the page)" checked={c.tracking.metaLead} onChange={(v) => setConfig((x) => { x.tracking.metaLead = v; })} />
-                <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 leading-relaxed space-y-1.5">
-                  <p>
-                    Fires only after the lead is saved on our server, once per lead. The event carries <code>transaction_id</code> (the lead ID, so Google
-                    never counts a lead twice), <code>value</code>, <code>currency</code>, <code>form_id</code>, <code>cta</code> and <code>user_data</code>.
-                  </p>
-                  <p>
-                    <code>user_data</code> is ready for <strong>enhanced conversions</strong>: SHA-256 hashed mobile (+91 format), email (if asked) and
-                    first/last name, plus country. No raw personal data is put in the dataLayer.
-                  </p>
-                  <p>
-                    In GTM: Google Ads Conversion Tracking tag, trigger = custom event <code>lead_submitted</code>, Transaction ID ={" "}
-                    <code>transaction_id</code>, and &quot;Include user-provided data&quot; = a User-Provided Data variable (type <em>Code</em>) that reads the{" "}
-                    <code>user_data</code> Data Layer Variable.
-                  </p>
-                </div>
+                <Toggle
+                  label='Also push a "lead_submitted" event to the dataLayer (for GA4 or other GTM tags)'
+                  checked={c.tracking.gtmEvent}
+                  onChange={(v) => setConfig((x) => { x.tracking.gtmEvent = v; })}
+                />
+                <p className="text-xs text-amber-700 bg-amber-50 rounded-lg p-2.5">
+                  Don&apos;t also add a Google Ads conversion tag for <code>lead_submitted</code> in GTM: the form already sends it.
+                </p>
               </div>
             )}
 

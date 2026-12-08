@@ -285,7 +285,30 @@
     return Promise.all(jobs).then(function () { return u; });
   }
 
-  // ── Conversion (GTM dataLayer + Meta pixel) ────────────────────────────────
+  // ── Google Ads, sent directly by the form (no GTM tag needed) ──────────────
+  // The Google tag is loaded when a form opens (not on page load, so PageSpeed is
+  // unaffected) and is ready by the time the visitor submits.
+  var googleTags = {};
+  function adsTarget(design) {
+    var t = (design.config && design.config.tracking) || {};
+    return /^AW-\d+$/.test(t.googleAdsId || "") && t.googleAdsLabel ? { id: t.googleAdsId, label: t.googleAdsLabel } : null;
+  }
+  function googleTag(adsId) {
+    win.dataLayer = win.dataLayer || [];
+    if (typeof win.gtag !== "function") win.gtag = function () { win.dataLayer.push(arguments); };
+    if (!googleTags[adsId]) {
+      googleTags[adsId] = true;
+      win.gtag("js", new Date());
+      win.gtag("config", adsId, { send_page_view: false, allow_enhanced_conversions: true });
+      var sc = doc.createElement("script");
+      sc.async = true;
+      sc.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(adsId);
+      (doc.head || doc.documentElement).appendChild(sc);
+    }
+    return win.gtag;
+  }
+
+  // ── Conversion (Google Ads + dataLayer + Meta pixel) ───────────────────────
   function firedIds() { return readJSON(lsGet("lf_fired")) || []; }
   function fireConversion(leadId, design, answers, cta, done) {
     var called = false;
@@ -298,7 +321,19 @@
 
     var value = Number(cfg.conversionValue) || 0;
     var currency = cfg.currency || "INR";
+    var ads = adsTarget(design);
     var push = function (userData) {
+      if (ads) {
+        var g = googleTag(ads.id);
+        g("set", "user_data", userData); // enhanced conversions (hashed)
+        g("event", "conversion", {
+          send_to: ads.id + "/" + ads.label,
+          value: value,
+          currency: currency,
+          transaction_id: leadId, // Google de-duplicates by this
+          event_callback: finish
+        });
+      }
       if (cfg.gtmEvent === false) return;
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({ user_data: null }); // clear any earlier lead's data from GTM's model
@@ -484,6 +519,8 @@
   Form.prototype.start = function () {
     if (this.session.started || this.mode === "preview") return;
     this.session.started = true;
+    var ads = adsTarget(this.design);
+    if (ads) try { googleTag(ads.id); } catch (e) {}
     this.session.clickP = this.track("click", { tracking: getTracking() })["catch"](function () {});
   };
 
