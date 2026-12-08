@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import HearingAidGuide from "@/components/hearingaidsguide";
 import HeroSection from "@/components/landingHero/landing";
-import Location from "@/components/location";
 import Whychoose from "@/components/whychoose";
 import ProductSection from "@/components/ProductSection";
 import Testomonial from "@/components/testomonial";
@@ -119,8 +118,6 @@ export default function Page() {
       <Whychoose leadForm={LEAD_FORM} />
 
       <HearingAidGuide leadForm={LEAD_FORM} />
-
-      <Location leadForm={LEAD_FORM} />
 
       <Testomonial />
 
