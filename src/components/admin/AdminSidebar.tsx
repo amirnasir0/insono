@@ -20,6 +20,9 @@ import {
     MapPin,
     BookOpen,
     UserCheck,
+    ClipboardList,
+    Inbox,
+    Mail,
 } from "lucide-react";
 
 const navLinks = [
@@ -28,10 +31,13 @@ const navLinks = [
     { href: "/admin/clinics", label: "Clinics", icon: MapPin },
     { href: "/admin/audiologists", label: "Audiologists", icon: UserCheck },
     { href: "/admin/latest", label: "Stories", icon: BookOpen },
+    { href: "/admin/leads", label: "Leads", icon: Inbox },
+    { href: "/admin/forms", label: "Lead Forms", icon: ClipboardList },
     { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
     { href: "/admin/offers", label: "Offers", icon: Tag },
     { href: "/admin/blog-redirects", label: "Blog Redirects", icon: CornerDownRight },
     { href: "/admin/settings", label: "Settings", icon: Settings },
+    { href: "/admin/lead-settings", label: "Lead Email Settings", icon: Mail },
 ];
 
 export function AdminSidebar() {
