@@ -179,7 +179,7 @@ export default function ChandigarhLandingPage() {
               <Image src="/logo.webp" alt="Insono Hearing" width={100} height={32} className="h-8 w-auto object-contain" />
             </Link>
             <a
-              href="tel:+916204260510"
+              href="tel:+918047285555"
               className="bg-[#184A99] text-white px-5 py-2.5 rounded-full text-[10px] font-bold flex items-center gap-2 active:scale-95 transition uppercase tracking-widest"
             >
               <Phone className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export default function ChandigarhLandingPage() {
           </a>
           <div className="w-px bg-white/20" />
           <a
-            href="tel:+916204260510"
+            href="tel:+918047285555"
             className="flex-1 bg-[#184A99] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2"
           >
             <Phone className="w-4 h-4" />

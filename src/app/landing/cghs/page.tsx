@@ -717,7 +717,7 @@ export default function CGHSLandingPage() {
           </a>
           <div className="w-px bg-slate-100" />
           <a
-            href="tel:+916204260510"
+            href="tel:+918047285555"
             className="flex-1 bg-[#E83D6D] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2"
           >
             <svg

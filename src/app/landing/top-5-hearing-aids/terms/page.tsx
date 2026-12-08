@@ -93,7 +93,7 @@ export default function TermsAndConditions() {
               <br /><br />
               <strong>Insono Hearing</strong><br />
               Email: care@insonohearing.com<br />
-              Phone: 6204260510<br />
+              Phone: 080 4728 5555<br />
               Address: D-251, Ground Floor, D Block, West Vinod Nagar, New Delhi - 110092
             </p>
           </section>

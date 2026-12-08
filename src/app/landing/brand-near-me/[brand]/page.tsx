@@ -276,8 +276,8 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
           <Link href="/">
             <Image src="/logo.webp" alt="Insono Hearing" width={130} height={42} className="h-12 md:h-14 w-auto object-contain" priority />
           </Link>
-          <a href="tel:+916204260510" className="flex items-center gap-2 bg-[#184A99] hover:bg-[#13366e] text-white font-semibold rounded-full px-5 py-2.5 text-sm transition-all active:scale-95 shadow-sm">
-            <Phone className="w-4 h-4" /> +91 62042 60510
+          <a href="tel:+918047285555" className="flex items-center gap-2 bg-[#184A99] hover:bg-[#13366e] text-white font-semibold rounded-full px-5 py-2.5 text-sm transition-all active:scale-95 shadow-sm">
+            <Phone className="w-4 h-4" /> 080 4728 5555
           </a>
         </div>
       </header>
@@ -721,7 +721,7 @@ export default async function BrandNearMePage({ params }: { params: Promise<{ br
           <span className="text-[10px] font-black leading-none">Chat with Audiologist</span>
         </a>
         <div className="w-px bg-white/20" />
-        <a href="tel:+916204260510" className="flex-1 bg-[#184A99] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2">
+        <a href="tel:+918047285555" className="flex-1 bg-[#184A99] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2">
           <Phone className="w-4 h-4" />
           <span className="text-[10px] font-black leading-none text-center">Call &amp; Save up to ₹31,500</span>
         </a>

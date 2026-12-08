@@ -31,7 +31,7 @@ export default function LandingNav({ leadForm }: { leadForm?: string } = {}) {
                 Multi-Brand Comparison Experts
               </span>
               <a
-                href="tel:+916204260510"
+                href="tel:+918047285555"
                 className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-sm font-bold transition-all shadow-lg shadow-blue-200 flex items-center gap-2"
               >
                 <svg

@@ -159,7 +159,7 @@ export default function LucknowHindiLandingPage() {
               <Image src="/logo.webp" alt="Insono Hearing" width={100} height={32} className="h-8 w-auto object-contain" />
             </Link>
             <a
-              href="tel:+916204260510"
+              href="tel:+918047285555"
               className="bg-[#184A99] text-white px-4 py-2.5 rounded-full text-[12px] font-bold flex items-center gap-2 active:scale-95 transition"
             >
               <Phone className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export default function LucknowHindiLandingPage() {
           </a>
           <div className="w-px bg-white/20" />
           <a
-            href="tel:+916204260510"
+            href="tel:+918047285555"
             className="flex-1 bg-[#184A99] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2 font-bold"
           >
             <Phone className="w-4 h-4" />
@@ -345,11 +345,11 @@ export default function LucknowHindiLandingPage() {
               </Link>
               <div className="flex items-center gap-6">
                 <a
-                  href="tel:+916204260510"
+                  href="tel:+918047285555"
                   className="bg-[#184A99] text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-md hover:bg-[#13366e] transition flex items-center gap-2 active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  कॉल करें: +91 62042 60510
+                  कॉल करें: 080 4728 5555
                 </a>
               </div>
             </div>

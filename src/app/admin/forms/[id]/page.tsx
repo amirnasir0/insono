@@ -171,7 +171,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                 </Field>
                 <Toggle label="Show brand logos (Signia, Phonak, Widex, Oticon, ReSound, Starkey)" checked={c.trust.brands} onChange={(v) => setConfig((x) => { x.trust.brands = v; })} />
                 <Field label='"Prefer to talk? Call …" number (empty = hide)'>
-                  <input className={input} value={c.trust.callNumber || ""} onChange={(e) => setConfig((x) => { x.trust.callNumber = e.target.value; })} placeholder="+91 62042 60510" />
+                  <input className={input} value={c.trust.callNumber || ""} onChange={(e) => setConfig((x) => { x.trust.callNumber = e.target.value; })} placeholder="080 4728 5555" />
                 </Field>
               </div>
             )}

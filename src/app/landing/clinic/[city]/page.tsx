@@ -194,7 +194,7 @@ export default async function ClinicCityLandingPage({
               Multi-Brand Comparison Experts
             </span>
             <a
-              href="tel:+916204260510"
+              href="tel:+918047285555"
               className="flex items-center gap-2 bg-[#184A99] hover:bg-[#13366e] text-white font-semibold rounded-full px-6 py-2.5 text-xs transition-all active:scale-95 shadow-sm"
             >
               <Phone className="w-3.5 h-3.5" /> Call Now
@@ -210,7 +210,7 @@ export default async function ClinicCityLandingPage({
             <Image src="/logo.webp" alt="Insono Hearing" width={100} height={32} className="h-8 w-auto object-contain" />
           </Link>
           <a
-            href="tel:+916204260510"
+            href="tel:+918047285555"
             className="bg-[#184A99] text-white px-4 py-2.5 rounded-full text-[12px] font-bold flex items-center gap-2 active:scale-95 transition"
           >
             <Phone className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export default async function ClinicCityLandingPage({
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:+916204260510"
+                  href="tel:+918047285555"
                   className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl px-6 py-4 text-sm text-center transition-all active:scale-95 flex items-center justify-center gap-2"
                 >
                   <Phone className="w-4 h-4" /> Call Clinic
@@ -376,7 +376,7 @@ export default async function ClinicCityLandingPage({
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
-                    href="tel:+916204260510"
+                    href="tel:+918047285555"
                     className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl px-6 py-4 text-sm text-center transition-all active:scale-95 flex items-center justify-center gap-2"
                   >
                     <Phone className="w-4 h-4" /> Call Clinic
@@ -528,7 +528,7 @@ export default async function ClinicCityLandingPage({
         </a>
         <div className="w-px bg-white/20" />
         <a
-          href="tel:+916204260510"
+          href="tel:+918047285555"
           className="flex-1 bg-[#184A99] text-white flex flex-col items-center justify-center py-2.5 gap-0.5 px-2"
         >
           <Phone className="w-4 h-4" />

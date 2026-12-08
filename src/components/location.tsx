@@ -67,10 +67,10 @@ export default function CityListSection({ leadForm }: { leadForm?: string } = {}
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a
-              href="tel:6204260510"
+              href="tel:+918047285555"
               className="bg-black text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2"
             >
-              Call 62042-60510
+              Call 080 4728 5555
             </a>
             <CtaLink
               href="/appointment"

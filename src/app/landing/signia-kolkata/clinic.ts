@@ -13,8 +13,8 @@ export const KOLKATA_CLINIC = {
   postalCode: "700084",
   landmark: "Opposite Sreeleathers, Kanungo Park, Garia",
   hours: "Open until 7 PM",
-  phoneE164: "+916204260510",
-  phoneDisplay: "62042 60510",
+  phoneE164: "+918047285555",
+  phoneDisplay: "080 4728 5555",
   directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_QUERY)}`,
 };
 

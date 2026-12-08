@@ -136,7 +136,7 @@ export function defaultFormConfig(): FormConfig {
       safeNote: "Your number is safe with us. No spam, ever.",
       stats: "2,00,000+ patients served across 100+ cities",
       brands: true,
-      callNumber: "+91 62042 60510",
+      callNumber: "080 4728 5555",
     },
     tracking: {
       gtmEvent: true,

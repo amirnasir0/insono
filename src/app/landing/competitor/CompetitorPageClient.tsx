@@ -387,10 +387,10 @@ export default function CompetitorPageClient() {
                   Get Price List
                 </button>
                 <a
-                  href="tel:+916204260510"
+                  href="tel:+918047285555"
                   className="w-full sm:w-auto border-2 border-white/30 hover:border-white text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest transition-all"
                 >
-                  Call +91 6204 260 510
+                  Call 080 4728 5555
                 </a>
               </div>
             </div>
