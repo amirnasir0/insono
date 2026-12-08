@@ -281,19 +281,37 @@
   function css(theme) {
     var p = theme.primary || "#023784";
     var r = theme.radius == null ? 14 : theme.radius;
+    var bg = theme.background || "#fff";
     return "" +
       ":host{all:initial}" +
       "*{box-sizing:border-box}" +
-      // Pop-up = a complete full-page screen on every device; content in a centred column.
-      ".ov{position:fixed;inset:0;z-index:2147483647;background:" + (theme.background || "#fff") + ";display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;animation:fade .18s ease-out}" +
-      ".card{position:relative;width:100%;background:" + (theme.background || "#fff") + ";color:" + (theme.text || "#0f172a") + ";border-radius:" + r + "px;padding:28px 24px 22px}" +
-      ".ov .card{max-width:480px;margin:auto;border-radius:0;padding:72px 24px 48px;animation:rise .25s cubic-bezier(.16,1,.3,1)}" +
+      // Pop-up = a complete full-page screen on every device: sticky top bar (brand + ×),
+      // content in a centred column, safe areas respected (notch / home bar).
+      ".ov{position:fixed;inset:0;z-index:2147483647;background:" + bg + ";display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;animation:fade .18s ease-out}" +
+      ".top{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:env(safe-area-inset-top,0px) max(6px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));background:" + bg + ";border-bottom:1px solid #eef2f7}" +
+      ".top .hd,.top .logo{margin:0}.top .logo{max-height:28px}" +
+      ".card{position:relative;width:100%;background:" + bg + ";color:" + (theme.text || "#0f172a") + ";border-radius:" + r + "px;padding:28px 24px 22px}" +
+      ".card:focus{outline:none}" +
+      ".ov .card{flex:none;max-width:480px;margin:auto;border-radius:0;padding:28px 24px calc(40px + env(safe-area-inset-bottom,0px));animation:rise .25s cubic-bezier(.16,1,.3,1)}" +
       ".inline .card{border:1px solid #e2e8f0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
-      "@media (max-width:640px){.ov .card{margin:0 auto;padding:64px 20px 32px}}" +
+      "@media (max-width:640px){.ov .card{margin:0 auto;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}h2{font-size:24px}}" +
       "@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}" +
       "@media (prefers-reduced-motion:reduce){.ov,.ov .card{animation:none}}" +
-      ".x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:30px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%}.x:hover{background:#f1f5f9}" +
-      ".ov .x{position:fixed;top:12px;right:12px;z-index:1}" +
+      ".x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:30px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}.x:hover{background:#f1f5f9}" +
+      ".top .x{position:static;flex:none;margin-left:auto}" +
+      // Trust elements
+      ".rt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;color:#475569;margin:0 0 12px}.rt b{font-size:15px;color:#0f172a}.rt .st{color:#f59e0b;font-size:15px;letter-spacing:1px}.rt svg{width:18px;height:18px;flex:none}" +
+      ".pts{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}.pts li{font-size:13px;font-weight:600;color:#065f46;background:#ecfdf5;border-radius:999px;padding:6px 11px;line-height:1.2}.pts li:before{content:'\\2713';font-weight:800;margin-right:5px}" +
+      ".safe{font-size:13px;line-height:1.45;color:#047857;margin:12px 0 0;text-align:center}.safe svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}" +
+      ".tr2{margin-top:26px;padding-top:20px;border-top:1px solid #eef2f7;text-align:center}" +
+      ".stats{font-size:14px;font-weight:600;color:#334155;margin:0 0 14px;line-height:1.4}" +
+      ".brands{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:16px 12px;max-width:340px;margin:0 auto 18px}.brands img{height:19px;max-width:100%;width:auto;opacity:.55;filter:grayscale(1)}.brands img.sk{height:30px}" +
+      ".call{font-size:14px;color:#475569;margin:0}.call a{color:" + p + ";font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:6px 2px}" +
+      // Small phones (iPhone SE / short screens): tighter spacing so the button stays above the fold.
+      "@media (max-width:380px),(max-height:620px){.top{min-height:48px}.ov .card{padding-top:14px}.rt{margin-bottom:8px;font-size:13px}h2{font-size:21px}.sub{font-size:14px;margin-bottom:12px}" +
+      ".pts{gap:4px 12px;margin-bottom:14px}.pts li{background:none;padding:0;font-size:12.5px}.f{margin-bottom:10px}label.l{margin-bottom:4px}input.i{padding-top:11px;padding-bottom:11px}}" +
+      // +91 prefix on mobile number fields
+      ".ph{position:relative}.ph .cc{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;display:flex;align-items:center;padding:0 10px 0 13px;font-size:16px;color:#334155;border-right:1px solid #e2e8f0;pointer-events:none}.ph input.i{padding-left:60px}" +
       ".back{border:0;background:none;color:#64748b;font-size:14px;padding:4px 0;margin-bottom:8px;cursor:pointer}" +
       ".logo{display:block;max-height:36px;max-width:160px;margin-bottom:10px}" +
       ".hd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:" + p + ";margin:0 0 10px}" +
@@ -344,11 +362,59 @@
       ? { id: "preview", step: 0, answers: {}, completed: false, started: true }
       : getSession(this.formId);
     this.errors = {};
-    this.root.innerHTML = "<style>" + css(design.config.theme || {}) + "</style>" +
-      (this.mode === "modal" ? '<div class="ov" part="overlay"><div class="card" role="dialog" aria-modal="true"></div></div>'
+    var theme = design.config.theme || {};
+    this.root.innerHTML = "<style>" + css(theme) + "</style>" +
+      (this.mode === "modal" ? '<div class="ov" part="overlay">' + topBar(theme) +
+          '<div class="card" role="dialog" aria-modal="true" tabindex="-1"' + (theme.heading ? ' aria-label="' + esc(theme.heading) + '"' : "") + "></div></div>"
         : '<div class="inline"><div class="card"></div></div>');
     this.card = this.root.querySelector(".card");
     // Full-page screen: closes only with the × button or Escape (no click-outside).
+    var self = this;
+    var x = this.root.querySelector(".top .x");
+    if (x) x.onclick = function () { self.close(); };
+  }
+
+  // Sticky bar at the top of the full-page screen: brand on the left, × on the right.
+  function topBar(theme) {
+    var brand = theme.logoUrl ? '<img class="logo" alt="' + esc(theme.heading || "") + '" src="' + esc(theme.logoUrl) + '">'
+      : theme.heading ? '<p class="hd">' + esc(theme.heading) + "</p>" : "";
+    return '<div class="top">' + brand + '<button class="x" type="button" aria-label="Close">&times;</button></div>';
+  }
+
+  var IS_TOUCH = !!(win.matchMedia && win.matchMedia("(pointer:coarse)").matches);
+  var BRANDS = [["signia", "Signia"], ["phonaklogo", "Phonak"], ["widex", "Widex"], ["oticon", "Oticon"], ["resound", "ReSound"], ["starkey", "Starkey"]];
+  var G_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  var LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  function trustTop(t) {
+    var h = "";
+    if (t.ratingScore) {
+      h += '<div class="rt">' + G_ICON + "<b>" + esc(t.ratingScore) + '</b><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' +
+        (t.ratingText ? "<span>" + esc(t.ratingText) + "</span>" : "") + "</div>";
+    }
+    if (t.points && t.points.length) {
+      h += '<ul class="pts">';
+      for (var k = 0; k < t.points.length; k++) h += "<li>" + esc(t.points[k]) + "</li>";
+      h += "</ul>";
+    }
+    return h;
+  }
+
+  function trustBottom(t) {
+    var h = "";
+    if (t.stats) h += '<p class="stats">' + esc(t.stats) + "</p>";
+    if (t.brands) {
+      h += '<div class="brands">';
+      for (var k = 0; k < BRANDS.length; k++) {
+        h += '<img' + (BRANDS[k][0] === "starkey" ? ' class="sk"' : "") + ' src="' + BASE + "/brands/" + BRANDS[k][0] + '.svg" alt="' + BRANDS[k][1] + '" loading="lazy" decoding="async">';
+      }
+      h += "</div>";
+    }
+    var digits = String(t.callNumber || "").replace(/[^\d+]/g, "");
+    if (digits.replace(/\D/g, "").length >= 10) {
+      h += '<p class="call">Prefer to talk? <a href="tel:' + esc(digits) + '">Call ' + esc(t.callNumber) + "</a></p>";
+    }
+    return h ? '<div class="tr2">' + h + "</div>" : "";
   }
 
   Form.prototype.track = function (type, extra, beacon) {
@@ -379,16 +445,20 @@
     var i = Math.min(this.session.step, steps.length - 1);
     var step = steps[i];
     var theme = cfg.theme || {};
+    var trust = cfg.trust && cfg.trust.enabled && this.mode !== "inline" ? cfg.trust : null;
     var h = "";
-    if (this.mode === "modal") h += '<button class="x" type="button" aria-label="Close">&times;</button>';
     if (i > 0) h += '<button class="back" type="button">&larr; Back</button>';
-    if (theme.logoUrl) h += '<img class="logo" alt="" src="' + esc(theme.logoUrl) + '">';
-    if (theme.heading) h += '<p class="hd">' + esc(theme.heading) + "</p>";
+    if (this.mode !== "modal") { // the full-page screen shows these in its top bar
+      if (theme.logoUrl) h += '<img class="logo" alt="" src="' + esc(theme.logoUrl) + '">';
+      if (theme.heading) h += '<p class="hd">' + esc(theme.heading) + "</p>";
+    }
     if (theme.progress && steps.length > 1) {
       h += '<div class="bar"><i style="width:' + Math.round(((i + 1) / steps.length) * 100) + '%"></i></div>';
     }
+    if (trust && i === 0 && trust.ratingScore) h += trustTop({ ratingScore: trust.ratingScore, ratingText: trust.ratingText });
     h += "<h2>" + esc(step.title) + "</h2>";
     if (step.subtitle) h += '<p class="sub">' + esc(step.subtitle) + "</p>";
+    if (trust && i === 0) h += trustTop({ points: trust.points });
 
     if (step.type === "choice") {
       var chosen = this.session.answers[step.answerId];
@@ -406,12 +476,16 @@
       h += '<form novalidate>';
       for (var f = 0; f < step.fields.length; f++) h += this.fieldHtml(step.fields[f]);
       h += '<button class="btn" type="submit">' + esc(step.buttonText || "Continue") + "</button>";
+      var asksPhone = false;
+      for (var q = 0; q < step.fields.length; q++) if (step.fields[q].type === "tel") asksPhone = true;
+      if (trust && trust.safeNote && asksPhone) h += '<p class="safe">' + LOCK_ICON + esc(trust.safeNote) + "</p>";
       h += "</form>";
     }
     if (i === steps.length - 1 && cfg.privacy && cfg.privacy.enabled && cfg.privacy.text) {
       h += '<p class="pv">' + esc(cfg.privacy.text).replace("Privacy Policy",
         '<a href="' + BASE + '/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>') + "</p>";
     }
+    if (trust) h += trustBottom(trust);
     this.card.innerHTML = h;
     this.bind(step, i);
     if (this.mode !== "preview" && this.session.started && this.lastTracked !== i) {
@@ -440,9 +514,12 @@
         h += "</select>";
       } else {
         var type = f.type === "tel" ? "tel" : f.type === "email" ? "email" : f.type === "number" ? "number" : f.type === "date" ? "date" : "text";
-        var extra = f.type === "tel" ? ' inputmode="numeric" autocomplete="tel" maxlength="16"' :
-          f.type === "email" ? ' autocomplete="email"' : f.id === "name" ? ' autocomplete="name"' : "";
-        h += '<input class="i' + bad + '" id="' + id + '" type="' + type + '" name="' + esc(f.id) + '" value="' + esc(v || "") + '"' + ph + extra + req + ">";
+        var extra = f.type === "tel" ? ' inputmode="numeric" autocomplete="tel-national" maxlength="16"' :
+          f.type === "email" ? ' autocomplete="email" autocapitalize="off" spellcheck="false"' :
+          f.id === "name" ? ' autocomplete="name" autocapitalize="words" spellcheck="false"' : "";
+        var input = '<input class="i' + bad + '" id="' + id + '" type="' + type + '" name="' + esc(f.id) + '" value="' + esc(v || "") + '"' + ph + extra + req +
+          (this.errors[f.id] ? ' aria-invalid="true"' : "") + ">";
+        h += f.type === "tel" ? '<div class="ph"><span class="cc" aria-hidden="true">+91</span>' + input + "</div>" : input;
       }
     }
     if (this.errors[f.id]) h += '<div class="err" role="alert">' + esc(this.errors[f.id]) + "</div>";
@@ -451,8 +528,6 @@
 
   Form.prototype.bind = function (step, i) {
     var self = this;
-    var x = this.card.querySelector(".x");
-    if (x) x.onclick = function () { self.close(); };
     var back = this.card.querySelector(".back");
     if (back) back.onclick = function () { self.errors = {}; self.session.step = i - 1; self.render(); };
 
@@ -484,6 +559,16 @@
     } else {
       var form = this.card.querySelector("form");
       form.addEventListener("focusin", function () { self.start(); });
+      // Keyboard "Next" moves to the next box; the last box shows "Send" and submits.
+      var boxes = form.querySelectorAll("input.i,select.i");
+      for (var n = 0; n < boxes.length; n++) {
+        boxes[n].setAttribute("enterkeyhint", n < boxes.length - 1 ? "next" : "send");
+        if (n < boxes.length - 1) (function (nextBox) {
+          boxes[n].addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); nextBox.focus(); }
+          });
+        })(boxes[n + 1]);
+      }
       form.onsubmit = function (e) {
         e.preventDefault();
         self.start();
@@ -498,7 +583,12 @@
         self.errors = {};
         self.next(i, form.querySelector('button[type="submit"]'));
       };
-      if (this.mode === "modal") this.focusFirst(false);
+      // On phones, don't pop the keyboard up on open: it would hide the form and the
+      // trust points. Focus the dialog itself so screen readers still land inside it.
+      if (this.mode === "modal") {
+        if (IS_TOUCH) try { this.card.focus({ preventScroll: true }); } catch (e) {}
+        else this.focusFirst(false);
+      }
     }
   };
 
@@ -579,7 +669,6 @@
       return esc(String(t || "")).replace(/\{name\}/g, esc(name)).replace(/,\s*!/, "!").replace(/\s+!/, "!");
     };
     var h = "";
-    if (this.mode === "modal") h += '<button class="x" type="button" aria-label="Close">&times;</button>';
     h += '<div class="ty"><div class="ok">&#10003;</div><h2>' + fill(ty.title || "Thank you!") + "</h2>";
     if (ty.message) h += '<p class="msg">' + fill(ty.message) + "</p>";
     if (ty.buttonText && ty.buttonUrl) {
@@ -591,8 +680,6 @@
     }
     h += "</div>";
     this.card.innerHTML = h;
-    var x = this.card.querySelector(".x");
-    if (x) x.onclick = function () { self.close(); };
     var again = this.card.querySelector(".again");
     if (again) again.onclick = function () {
       if (self.mode === "preview") self.session = { id: "preview", step: 0, answers: {}, completed: false, started: true };
@@ -664,14 +751,13 @@
     if (designs[formId]) { show(designs[formId]); return; }
     // Not cached yet: show a spinner inside the modal while the design loads.
     var root = host.attachShadow({ mode: "open" });
-    root.innerHTML = "<style>" + css({}) + '</style><div class="ov"><div class="card"><button class="x" type="button" aria-label="Close">&times;</button><div class="spin"></div></div></div>';
+    root.innerHTML = "<style>" + css({}) + '</style><div class="ov">' + topBar({}) + '<div class="card"><div class="spin"></div></div></div>';
     root.querySelector(".x").onclick = closeModal;
     removeBootOverlay();
     loadDesign(formId).then(function (d) { root.innerHTML = ""; show(d); }, function () {
       if (!modal || modal.host !== host) return;
-      root.querySelector(".card").innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button>' +
+      root.querySelector(".card").innerHTML =
         '<p class="msg" style="padding:24px 8px 0">Sorry, the form could not be loaded. Please try again in a moment.</p>';
-      root.querySelector(".x").onclick = closeModal;
     });
   }
 

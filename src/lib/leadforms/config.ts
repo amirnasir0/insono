@@ -68,6 +68,17 @@ export interface FormConfig {
     redirectDelay?: number; // seconds; 0 = immediately
   };
   privacy: { enabled: boolean; text: string };
+  /** Trust elements shown on the full-page form (and inline). Every part is optional. */
+  trust: {
+    enabled: boolean;
+    ratingScore?: string; // "4.9"
+    ratingText?: string; // "1,200+ Google reviews"
+    points: string[]; // short ticks under the subtitle
+    safeNote?: string; // reassurance under the submit button
+    stats?: string; // one line under the form
+    brands: boolean; // brand logo row
+    callNumber?: string; // "Prefer to talk? Call …" (digits with +91)
+  };
   tracking: {
     gtmEvent: boolean; // push "lead_submitted" to the dataLayer
     conversionValue?: number;
@@ -113,6 +124,16 @@ export function defaultFormConfig(): FormConfig {
       buttonUrl: "https://wa.me/916204260510?text=Hi%2C%20I%20just%20booked%20a%20hearing%20test",
     },
     privacy: { enabled: true, text: DEFAULT_PRIVACY_TEXT },
+    trust: {
+      enabled: true,
+      ratingScore: "4.9",
+      ratingText: "1,200+ Google reviews",
+      points: ["Free hearing test", "3-day home trial", "Certified audiologists"],
+      safeNote: "Your number is safe with us. No spam, ever.",
+      stats: "2,00,000+ patients served across 100+ cities",
+      brands: true,
+      callNumber: "+91 62042 60510",
+    },
     tracking: { gtmEvent: true, conversionValue: 200, currency: "INR", metaLead: true },
     phoneCountry: "IN",
   };
@@ -242,7 +263,23 @@ export function normalizeConfig(input: unknown): FormConfig {
     theme: { ...d.theme, ...(c.theme || {}) },
     thankYou: { ...d.thankYou, ...(c.thankYou || {}) },
     privacy: { ...d.privacy, ...(c.privacy || {}) },
+    trust: normalizeTrust(c.trust, d.trust),
     tracking: { ...d.tracking, ...(c.tracking || {}) },
     phoneCountry: "IN",
+  };
+}
+
+function normalizeTrust(input: unknown, d: FormConfig["trust"]): FormConfig["trust"] {
+  const t = { ...d, ...(input && typeof input === "object" ? (input as Partial<FormConfig["trust"]>) : {}) };
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  return {
+    enabled: t.enabled !== false,
+    ratingScore: str(t.ratingScore, 6),
+    ratingText: str(t.ratingText, 60),
+    points: (Array.isArray(t.points) ? t.points : []).map((p) => str(p, 40)).filter(Boolean).slice(0, 4),
+    safeNote: str(t.safeNote, 120),
+    stats: str(t.stats, 100),
+    brands: t.brands !== false,
+    callNumber: str(t.callNumber, 20).replace(/[^\d+ ]/g, ""),
   };
 }

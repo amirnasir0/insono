@@ -16,7 +16,7 @@ interface FormRecord {
   webhookUrl: string | null;
 }
 
-const TABS = ["Steps", "Button", "Theme", "Thank you", "Tracking", "Delivery", "Embed code"] as const;
+const TABS = ["Steps", "Trust", "Button", "Theme", "Thank you", "Tracking", "Delivery", "Embed code"] as const;
 type Tab = (typeof TABS)[number];
 
 const FIELD_TYPES: FieldType[] = ["text", "tel", "email", "number", "textarea", "select", "date", "checkbox"];
@@ -149,6 +149,32 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             {tab === "Steps" && <StepsEditor steps={c.steps} setConfig={setConfig} />}
+
+            {tab === "Trust" && (
+              <div className="space-y-4">
+                <p className="text-sm text-gray-500">
+                  Shown on the full-page form (not on inline forms). Only use claims you can back up: they appear in your ads&apos; landing experience. Leave a box empty to hide it.
+                </p>
+                <Toggle label="Show trust elements" checked={c.trust.enabled} onChange={(v) => setConfig((x) => { x.trust.enabled = v; })} />
+                <div className="grid grid-cols-[110px_1fr] gap-4">
+                  <Field label="Google rating"><input className={input} value={c.trust.ratingScore || ""} onChange={(e) => setConfig((x) => { x.trust.ratingScore = e.target.value; })} placeholder="4.9" /></Field>
+                  <Field label="Next to the rating"><input className={input} value={c.trust.ratingText || ""} onChange={(e) => setConfig((x) => { x.trust.ratingText = e.target.value; })} placeholder="1,200+ Google reviews" /></Field>
+                </div>
+                <Field label="Ticks under the subtitle (one per line, up to 4, keep them short)">
+                  <textarea className={input} rows={4} value={c.trust.points.join("\n")} onChange={(e) => setConfig((x) => { x.trust.points = e.target.value.split("\n").slice(0, 4); })} />
+                </Field>
+                <Field label="Reassurance under the button (on the step that asks for the mobile number)">
+                  <input className={input} value={c.trust.safeNote || ""} onChange={(e) => setConfig((x) => { x.trust.safeNote = e.target.value; })} placeholder="Your number is safe with us. No spam, ever." />
+                </Field>
+                <Field label="Line under the form">
+                  <input className={input} value={c.trust.stats || ""} onChange={(e) => setConfig((x) => { x.trust.stats = e.target.value; })} placeholder="2,00,000+ patients served across 100+ cities" />
+                </Field>
+                <Toggle label="Show brand logos (Signia, Phonak, Widex, Oticon, ReSound, Starkey)" checked={c.trust.brands} onChange={(v) => setConfig((x) => { x.trust.brands = v; })} />
+                <Field label='"Prefer to talk? Call …" number (empty = hide)'>
+                  <input className={input} value={c.trust.callNumber || ""} onChange={(e) => setConfig((x) => { x.trust.callNumber = e.target.value; })} placeholder="+91 62042 60510" />
+                </Field>
+              </div>
+            )}
 
             {tab === "Button" && (
               <div className="space-y-4">
