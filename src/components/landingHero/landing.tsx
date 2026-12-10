@@ -165,9 +165,11 @@ export default function HeroSection({
               ))}
             </div>
 
-            <p className="text-[10px] text-gray-400 text-center mt-2 lg:hidden">
-              ← Swipe →
-            </p>
+            {heroImages.length > 1 && (
+              <p className="text-[10px] text-gray-400 text-center mt-2 lg:hidden">
+                ← Swipe →
+              </p>
+            )}
           </div>
 
           {/* FORM */}

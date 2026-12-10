@@ -25,19 +25,35 @@ type ProductSectionProps = {
   initialCategory?: string;
   /** Only these brands, e.g. ["Signia", "Phonak"]: tabs become All + these, and "All" mixes them equally. */
   brands?: string[];
+  /** Cards from the catalogue, cheapest first per brand (see getPriceLadder). With these,
+   *  "All" shows each brand's cheapest model, lowest price first, and one brand hides the tabs. */
+  products?: Product[];
 };
 
 const categories = ["All", "Signia", "Phonak", "Widex", "Oticon", "Starkey", "Bluetooth"];
 
 import { STATIC_PRODUCTS } from "@/lib/staticProducts";
 
-export default function ProductSection({ heading, leadForm, initialCategory = "All", brands }: ProductSectionProps) {
-  const tabs = brands && brands.length ? ["All", ...brands] : categories;
+export default function ProductSection({ heading, leadForm, initialCategory = "All", brands, products }: ProductSectionProps) {
+  const ladderBrands = products ? brands || [...new Set(products.map((p) => p.category[0]))] : [];
+  const tabs = products
+    ? ladderBrands.length > 1 ? ["All", ...ladderBrands] : []
+    : brands && brands.length ? ["All", ...brands] : categories;
   const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   let filteredProducts: Product[] = [];
 
-  if (activeCategory === "All" && brands && brands.length) {
+  if (products) {
+    const ofBrand = (b: string) => products.filter((p) => p.category.includes(b.toLowerCase()));
+    filteredProducts =
+      activeCategory === "All" && ladderBrands.length > 1
+        ? ladderBrands
+            .map((b) => ofBrand(b)[0])
+            .filter(Boolean)
+            .sort((a, b) => (a.mrp ?? 0) - (b.mrp ?? 0))
+            .slice(0, 4)
+        : ofBrand(activeCategory === "All" ? ladderBrands[0] || "" : activeCategory).slice(0, 4);
+  } else if (activeCategory === "All" && brands && brands.length) {
     // Equal mix: alternate one model from each brand.
     const lists = brands.map((b) => STATIC_PRODUCTS.filter((p) => p.category.includes(b.toLowerCase())));
     for (let i = 0; filteredProducts.length < 4 && i < 4; i++)
@@ -73,6 +89,7 @@ export default function ProductSection({ heading, leadForm, initialCategory = "A
       </div>
 
       {/* Categories */}
+      {tabs.length > 0 && (
       <div className="flex justify-center mb-8">
         <div className="flex gap-2 bg-[#184A99] p-1 rounded-full overflow-x-auto no-scrollbar">
           {tabs.map((cat) => (
@@ -90,6 +107,8 @@ export default function ProductSection({ heading, leadForm, initialCategory = "A
           ))}
         </div>
       </div>
+
+      )}
 
       {/* Products Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">

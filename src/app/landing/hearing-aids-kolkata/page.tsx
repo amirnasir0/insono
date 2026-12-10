@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import HearingAidGuide from "@/components/hearingaidsguide";
 import HeroSection from "@/components/landingHero/landing";
 import Whychoose from "@/components/whychoose";
 import ProductSection from "@/components/ProductSection";
 import Testomonial from "@/components/testomonial";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/landingHero/fotern";
+import { getPriceLadder } from "@/lib/priceLadder";
 import KolkataClinic from "../signia-kolkata/KolkataClinic";
 import { KOLKATA_CLINIC, AREAS_NEAR, AREAS_CITY } from "../signia-kolkata/clinic";
 
@@ -30,7 +30,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const heroImages = ["/lp/signia1.png", "/lp/phonak1.png", "/lp/oticon1.png", "/lp/widex1.png"];
+// Product cards come from the catalogue (cheapest first, from ₹15,000); refreshed hourly.
+export const revalidate = 3600;
+
+const BRANDS = ["Signia", "Phonak", "Oticon", "Widex", "ReSound", "Starkey"];
+
+const heroImages = ["/signia_bct2.png"];
 
 const statsList = [
   { label: "Happy Customers", value: "2 Lakh+", icon: "users" as const },
@@ -131,7 +136,8 @@ const heroAreas = (
   </>
 );
 
-export default function Page() {
+export default async function Page() {
+  const products = await getPriceLadder(BRANDS);
   return (
     <div data-leadform-cta-prefix="hearing-aids-kolkata">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -148,13 +154,11 @@ export default function Page() {
         mobileImageFirst
       />
 
-      <ProductSection heading="Latest Hearing Aids in Kolkata" leadForm={LEAD_FORM} />
+      <ProductSection heading="Hearing Aid Prices in Kolkata" brands={BRANDS} products={products} leadForm={LEAD_FORM} />
 
       <KolkataClinic leadForm={LEAD_FORM} brand="" />
 
       <Whychoose leadForm={LEAD_FORM} />
-
-      <HearingAidGuide leadForm={LEAD_FORM} />
 
       <Testomonial />
 
