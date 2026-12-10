@@ -39,7 +39,6 @@ const statsList = [
 ];
 
 const featuresList = [
-  { icon: "📍", text: "Hearing aid clinic in <b>Garia, Kolkata</b> (opp. Sreeleathers)" },
   { icon: "💰", text: "Save <b class='text-red-600'>UPTO ₹31,500</b> on hearing aids" },
   { icon: "🩺", text: "<b>Free hearing test</b> by certified audiologists" },
   { icon: "🔋", text: "<b>Signia, Phonak, Oticon, Widex</b> & Starkey models" },
@@ -108,6 +107,25 @@ const jsonLd = [
   },
 ];
 
+// Hero: areas we serve, as small pills (the hero renders the subtitle inside a <p>, so spans only).
+const HERO_AREAS = [
+  "Garia", "Jadavpur", "Tollygunge", "Behala", "Kasba", "Ballygunge", "Gariahat",
+  "Park Street", "Salt Lake", "New Town", "Dum Dum", "Howrah", "Sonarpur",
+];
+
+const heroAreas = (
+  <>
+    <span className="block text-xs font-bold uppercase tracking-widest text-[#0D2240] mb-2">Areas we serve in Kolkata</span>
+    <span className="flex flex-wrap justify-center lg:justify-start gap-1.5">
+      {HERO_AREAS.map((a) => (
+        <span key={a} className="rounded-full border border-[#023784]/20 bg-[#f4f8ff] px-2.5 py-1 text-xs font-medium text-[#023784]">
+          {a}
+        </span>
+      ))}
+    </span>
+  </>
+);
+
 export default function Page() {
   return (
     <div data-leadform-cta-prefix="hearing-aids-kolkata">
@@ -115,7 +133,7 @@ export default function Page() {
 
       <HeroSection
         title="Hearing Aids in Kolkata"
-        subtitle="Top hearing aid brands at our Garia clinic: free hearing test, best price, warranty and expert fitting by certified audiologists."
+        subtitle={heroAreas}
         ctaText="Download Price List"
         partnerLabel="Brands available at our Kolkata clinic"
         stats={statsList}
