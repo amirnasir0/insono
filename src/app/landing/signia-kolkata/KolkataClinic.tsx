@@ -2,16 +2,18 @@ import CtaLink from "@/components/leadform/CtaLink";
 import { KOLKATA_CLINIC, AREAS_NEAR, AREAS_CITY } from "./clinic";
 
 /** Clinic card + areas served. Server component: no JavaScript sent to the browser. */
-export default function KolkataClinic({ leadForm }: { leadForm: string }) {
+/** brand: "Signia" on the Signia page; leave empty for a brand-neutral clinic section. */
+export default function KolkataClinic({ leadForm, brand = "Signia" }: { leadForm: string; brand?: string }) {
   const c = KOLKATA_CLINIC;
+  const b = brand ? `${brand} ` : "";
   return (
     <section id="clinic" className="w-full bg-gradient-to-b from-white to-[#f4f8ff] px-4 py-12 md:py-16">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8 md:mb-10">
           <p className="text-xs font-bold uppercase tracking-widest text-[#E83D6D] mb-2">Our Kolkata clinic</p>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-[#0D2240]">Signia Hearing Aid Clinic in Garia, Kolkata</h2>
+          <h2 className="text-2xl md:text-4xl font-extrabold text-[#0D2240]">{b}Hearing Aid Clinic in Garia, Kolkata</h2>
           <p className="text-gray-600 mt-3 max-w-2xl mx-auto text-sm md:text-base">
-            Get your hearing tested and your Signia hearing aid fitted by a certified audiologist, all at one clinic in South
+            Get your hearing tested and your {b}hearing aid fitted by a certified audiologist, all at one clinic in South
             Kolkata.
           </p>
         </div>
@@ -45,7 +47,7 @@ export default function KolkataClinic({ leadForm }: { leadForm: string }) {
               {[
                 ["🕖", c.hours],
                 ["🩺", "Free hearing test by certified audiologists"],
-                ["🎧", "Expert Signia fitting & programming"],
+                ["🎧", `Expert ${b}fitting & programming`],
                 ["🔧", "Servicing & follow-ups"],
               ].map(([icon, text]) => (
                 <li key={text} className="flex items-center gap-2.5 bg-slate-50 rounded-xl px-3.5 py-2.5 text-gray-700">
