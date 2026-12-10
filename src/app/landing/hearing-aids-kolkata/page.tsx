@@ -6,6 +6,7 @@ import Testomonial from "@/components/testomonial";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/landingHero/fotern";
 import { getPriceLadder } from "@/lib/priceLadder";
+import HeroAreas from "../signia-kolkata/HeroAreas";
 import KolkataClinic from "../signia-kolkata/KolkataClinic";
 import { KOLKATA_CLINIC, AREAS_NEAR, AREAS_CITY } from "../signia-kolkata/clinic";
 
@@ -112,30 +113,6 @@ const jsonLd = [
   },
 ];
 
-// Hero: areas we serve (one line on mobile, pills on desktop). The hero renders the subtitle inside a <p>, so spans only.
-const HERO_AREAS = [
-  "Garia", "Jadavpur", "Tollygunge", "Behala", "Kasba", "Ballygunge", "Gariahat",
-  "Park Street", "Salt Lake", "New Town", "Dum Dum", "Howrah", "Sonarpur",
-];
-
-const heroAreas = (
-  <>
-    {/* Mobile: one short line */}
-    <span className="lg:hidden block text-sm text-[#0D2240]">
-      📍 <b>Serving</b> Garia, Jadavpur, Salt Lake &amp; Howrah
-    </span>
-    {/* Desktop: all areas as pills */}
-    <span className="hidden lg:block text-xs font-bold uppercase tracking-widest text-[#0D2240] mb-2">Areas we serve in Kolkata</span>
-    <span className="hidden lg:flex flex-wrap justify-start gap-1.5">
-      {HERO_AREAS.map((a) => (
-        <span key={a} className="rounded-full border border-[#023784]/20 bg-[#f4f8ff] px-2.5 py-1 text-xs font-medium text-[#023784]">
-          {a}
-        </span>
-      ))}
-    </span>
-  </>
-);
-
 export default async function Page() {
   const products = await getPriceLadder(BRANDS);
   return (
@@ -144,7 +121,7 @@ export default async function Page() {
 
       <HeroSection
         title="Hearing Aids in Kolkata"
-        subtitle={heroAreas}
+        subtitle={<HeroAreas />}
         ctaText="Download Price List"
         partnerLabel="Brands available at our Kolkata clinic"
         stats={statsList}

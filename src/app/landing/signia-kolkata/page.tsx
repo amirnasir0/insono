@@ -7,6 +7,7 @@ import FAQ from "@/components/FAQ";
 import Footer from "@/components/landingHero/fotern";
 import { getPriceLadder } from "@/lib/priceLadder";
 import KolkataClinic from "./KolkataClinic";
+import HeroAreas from "./HeroAreas";
 import { KOLKATA_CLINIC, AREAS_NEAR, AREAS_CITY } from "./clinic";
 
 // Signia Kolkata ad landing page. Every CTA opens the new lead form (full-page) and the
@@ -42,7 +43,6 @@ const statsList = [
 ];
 
 const featuresList = [
-  { icon: "📍", text: "Signia clinic in <b>Garia, Kolkata</b> (opp. Sreeleathers)" },
   { icon: "💰", text: "Save <b class='text-red-600'>UPTO ₹31,500</b> on Signia Hearing Aids" },
   { icon: "🩺", text: "<b>Free hearing test</b> by certified audiologists" },
   { icon: "🔋", text: "Rechargeable, <b>Bluetooth</b> & app-controlled models" },
@@ -119,13 +119,14 @@ export default async function Page() {
 
       <HeroSection
         title="Signia Hearing Aids in Kolkata"
-        subtitle="Original Signia hearing aids at our Garia clinic: free hearing test, best price, warranty and expert fitting by certified audiologists."
+        subtitle={<HeroAreas />}
         ctaText="Download Signia Price List"
         partnerLabel="Brands available at our Kolkata clinic"
         stats={statsList}
         heroImages={heroImages}
         features={featuresList}
         leadForm={LEAD_FORM}
+        mobileImageFirst
       />
 
       <ProductSection heading="Signia Hearing Aid Prices in Kolkata" initialCategory="Signia" products={products} leadForm={LEAD_FORM} />
