@@ -114,6 +114,8 @@ export default function ProductCard({
             alt={title}
             width={220}
             height={220}
+            loading="lazy" // below the hero: don't compete with the hero image
+            decoding="async"
             className="mx-auto object-contain cursor-pointer max-h-[160px] sm:max-h-[200px]"
           />
         </Link>

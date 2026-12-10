@@ -107,7 +107,7 @@ const jsonLd = [
   },
 ];
 
-// Hero: areas we serve, as small pills (the hero renders the subtitle inside a <p>, so spans only).
+// Hero: areas we serve (one line on mobile, pills on desktop). The hero renders the subtitle inside a <p>, so spans only.
 const HERO_AREAS = [
   "Garia", "Jadavpur", "Tollygunge", "Behala", "Kasba", "Ballygunge", "Gariahat",
   "Park Street", "Salt Lake", "New Town", "Dum Dum", "Howrah", "Sonarpur",
@@ -115,8 +115,13 @@ const HERO_AREAS = [
 
 const heroAreas = (
   <>
-    <span className="block text-xs font-bold uppercase tracking-widest text-[#0D2240] mb-2">Areas we serve in Kolkata</span>
-    <span className="flex flex-wrap justify-center lg:justify-start gap-1.5">
+    {/* Mobile: one short line */}
+    <span className="lg:hidden block text-sm text-[#0D2240]">
+      📍 <b>Serving</b> Garia, Jadavpur, Salt Lake &amp; Howrah
+    </span>
+    {/* Desktop: all areas as pills */}
+    <span className="hidden lg:block text-xs font-bold uppercase tracking-widest text-[#0D2240] mb-2">Areas we serve in Kolkata</span>
+    <span className="hidden lg:flex flex-wrap justify-start gap-1.5">
       {HERO_AREAS.map((a) => (
         <span key={a} className="rounded-full border border-[#023784]/20 bg-[#f4f8ff] px-2.5 py-1 text-xs font-medium text-[#023784]">
           {a}
@@ -140,6 +145,7 @@ export default function Page() {
         heroImages={heroImages}
         features={featuresList}
         leadForm={LEAD_FORM}
+        mobileImageFirst
       />
 
       <ProductSection heading="Latest Hearing Aids in Kolkata" leadForm={LEAD_FORM} />

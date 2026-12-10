@@ -93,7 +93,6 @@ export default function HearingAidGuideSection({ leadForm }: { leadForm?: string
                 alt="Hearing Aid Guide"
                 width={220}
                 height={280}
-                priority
                 className="w-[120px] md:w-[180px] lg:w-[220px] h-auto drop-shadow-2xl transform md:rotate-2 transition-transform group-hover:rotate-0"
               />
             </div>

@@ -29,6 +29,8 @@ type HeroProps = {
   }[];
   /** Lead form ID: CTAs open the new form and the hero form becomes the new inline form. */
   leadForm?: string;
+  /** Mobile order: title → photo → subtitle → bullets → CTA (the photo moves up under the title). Desktop unchanged. */
+  mobileImageFirst?: boolean;
 };
 
 const iconMap = {
@@ -46,7 +48,11 @@ export default function HeroSection({
   heroImages,
   features, // ✅ THIS WAS MISSING
   leadForm,
+  mobileImageFirst = false,
 }: HeroProps) {
+  // With mobileImageFirst the text column is display:contents below lg, so its children and
+  // the photo column share one flex column and can be ordered; from lg it is a normal column.
+  const m = mobileImageFirst;
   const logos = [
     "/brands/signia.svg",
     "/brands/widex.svg",
@@ -80,21 +86,21 @@ export default function HeroSection({
   return (
     <section className="relative w-full bg-slate-50 overflow-hidden py-4 md:py-6">
       <div className="max-w-7xl mx-auto px-4 mt-0">
-        <div className="flex flex-col lg:flex-row gap-10 items-start">
+        <div className={`flex flex-col lg:flex-row ${m ? "gap-4" : "gap-10"} lg:gap-10 items-start`}>
           {/* TEXT */}
-          <div className="w-full lg:w-[40%] space-y-5 text-center lg:text-left order-1">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold">
+          <div className={`${m ? "contents lg:block lg:space-y-5" : "space-y-5"} w-full lg:w-[40%] text-center lg:text-left order-1`}>
+            <h1 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold ${m ? "order-1 w-full text-center lg:text-left" : ""}`}>
               <span className="bg-gradient-to-r from-[#E83D6D] via-[#0D2240] to-[#7C7C7C] bg-clip-text text-transparent">
                 {title}
               </span>
             </h1>
 
-            <p className="text-gray-600 text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0">
+            <p className={`text-gray-600 text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 ${m ? "order-3 w-full text-center lg:text-left" : ""}`}>
               {subtitle}
             </p>
 
             {/* FEATURES */}
-            <div className="space-y-2 text-left max-w-md mx-auto lg:mx-0">
+            <div className={`space-y-2 text-left max-w-md mx-auto lg:mx-0 ${m ? "order-4 w-full" : ""}`}>
               {features.map((item, i) => (
                 <div key={i} className="flex items-center gap-2 text-sm">
                   <span className="text-lg">{item.icon}</span>
@@ -111,14 +117,14 @@ export default function HeroSection({
               href="/price-download"
               leadForm={leadForm}
               cta="hero-price-list"
-              className="inline-flex items-center justify-center gap-2 bg-[#0D2240] text-white px-6 py-3 rounded-xl font-bold text-sm md:text-lg w-full sm:w-auto"
+              className={`inline-flex items-center justify-center gap-2 bg-[#0D2240] text-white px-6 py-3 rounded-xl font-bold text-sm md:text-lg w-full sm:w-auto ${m ? "order-5 self-center lg:self-auto" : ""}`}
             >
               <FileText className="w-5 h-5" />
               {ctaText}
             </CtaLink>
 
             {/* LOGOS */}
-            <div className="pt-5 overflow-hidden">
+            <div className={`pt-5 overflow-hidden ${m ? "order-6 w-full" : ""}`}>
               <p className="text-[10px] font-bold text-gray-400 uppercase mb-3">
                 {partnerLabel}
               </p>
@@ -139,7 +145,7 @@ export default function HeroSection({
           </div>
 
           {/* IMAGE */}
-          <div className="w-full lg:w-[30%] order-2">
+          <div className={`w-full lg:w-[30%] order-2 ${m ? "lg:order-2" : ""}`}>
             <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth gap-4 rounded-3xl h-[220px] sm:h-[260px] lg:h-auto ">
               {heroImages.map((img, i) => (
                 <div
@@ -151,7 +157,8 @@ export default function HeroSection({
                     alt="Hearing Aid"
                     fill
                     priority={i === 0}
-                    sizes="(min-width: 1024px) 30vw, 100vw"
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    sizes="(min-width: 1024px) 30vw, 260px"
                     className="object-contain drop-shadow-xl px-4"
                   />
                 </div>
@@ -164,7 +171,7 @@ export default function HeroSection({
           </div>
 
           {/* FORM */}
-          <div className="w-full lg:w-[30%] order-3">
+          <div className={`w-full lg:w-[30%] ${m ? "order-7 lg:order-3" : "order-3"}`}>
             {leadForm ? (
               <div className="bg-white rounded-2xl shadow-lg">
                 <div data-leadform-inline={leadForm} data-leadform-cta="hero-form" className="min-h-[330px]" />
