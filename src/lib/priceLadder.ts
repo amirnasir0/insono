@@ -53,11 +53,32 @@ function cardImage(url: string): string {
  * Cheapest-first models per brand, from `minPrice` up: one model per price point so the
  * cards climb in price instead of repeating near-identical models.
  */
-export async function getPriceLadder(brands: string[], { minPrice = 15000, perBrand = 4 } = {}) {
+export async function getPriceLadder(
+  brands: string[],
+  {
+    minPrice = 15000,
+    perBrand = 4,
+    shapes,
+    technology,
+  }: {
+    minPrice?: number;
+    perBrand?: number;
+    /** Only these styles, e.g. ["CIC", "IIC", "ITC"] for invisible models. */
+    shapes?: string[];
+    /** Models with all of these, e.g. ["Rechargeable", "Bluetooth"]. */
+    technology?: string[];
+  } = {},
+) {
   const rows = await Promise.all(
     brands.map((b) =>
       prisma.product.findMany({
-        where: { category: b.toLowerCase() as ProductCategory, mrp: { gte: minPrice }, NOT: { images: { isEmpty: true } } },
+        where: {
+          category: b.toLowerCase() as ProductCategory,
+          mrp: { gte: minPrice },
+          NOT: { images: { isEmpty: true } },
+          ...(shapes?.length ? { shape: { hasSome: shapes } } : {}),
+          ...(technology?.length ? { technology: { hasEvery: technology } } : {}),
+        },
         orderBy: [{ mrp: "asc" }, { title: "asc" }],
         take: 40,
         select: { id: true, slug: true, title: true, mrp: true, images: true, shape: true, suitableFor: true },

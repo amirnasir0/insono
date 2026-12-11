@@ -33,13 +33,17 @@ const INTERACTION_EVENTS = ["scroll", "touchstart", "pointerdown", "keydown", "m
  * Loads Google Tag Manager.
  * - /landing/* pages: on the visitor's first interaction (keeps GTM, Google Ads,
  *   GA4 and the Meta pixel off the critical path for mobile PageSpeed).
+ * - /landing/offers/* (display & social ads): after load + idle, so retargeting gets every visitor.
  * - Every other page (incl. /thankyou, where the Ads conversion fires): after the
  *   page has loaded and the browser is idle — same as the previous lazyOnload.
  * GTM is injected at most once per visit, including across client-side navigations.
  */
 export default function GtmLoader() {
   const pathname = usePathname();
-  const isLandingPage = pathname === "/landing" || pathname.startsWith("/landing/");
+  // Display/social ad pages (/landing/offers/*) load GTM after page load like the main site,
+  // so every visitor reaches the Meta pixel + Google remarketing audiences (retargeting).
+  const isRetargetingPage = pathname.startsWith("/landing/offers/");
+  const isLandingPage = !isRetargetingPage && (pathname === "/landing" || pathname.startsWith("/landing/"));
 
   useEffect(() => {
     if (window.__gtmLoaded) return;

@@ -328,6 +328,21 @@
     }
     return low === null ? value : low;
   }
+  // Meta pixel may still be loading (GTM loads it): retry for a few seconds instead of losing the event.
+  function whenFbq(cb, tries) {
+    if (typeof win.fbq === "function") { try { cb(win.fbq); } catch (e) {} return; }
+    if ((tries || 0) < 20) setTimeout(function () { whenFbq(cb, (tries || 0) + 1); }, 500);
+  }
+
+  // Funnel events for retargeting ("opened the form", "reached the contact step").
+  // No answers are sent: health details stay out of the ad platforms.
+  function funnelEvent(design, metaName, googleName) {
+    var cfg = (design.config && design.config.tracking) || {};
+    if (cfg.metaLead !== false) whenFbq(function (fbq) { fbq("trackCustom", metaName, { form_id: design.id }); });
+    var ads = adsTarget(design);
+    if (ads) try { googleTag(ads.id)("event", googleName, { send_to: ads.id, form_id: design.id }); } catch (e) {}
+  }
+
   function firedIds() { return readJSON(lsGet("lf_fired")) || []; }
   function fireConversion(leadId, design, answers, cta, done) {
     var called = false;
@@ -373,10 +388,9 @@
     };
     // Hashing takes a few ms; if it fails for any reason, still count the conversion.
     enhancedUserData(answers).then(push, function () { push(rawUserData(answers)); });
-    if (cfg.metaLead !== false && typeof win.fbq === "function") {
-      try {
-        win.fbq("track", "Lead", { content_name: design.name, value: value, currency: currency }, { eventID: leadId });
-      } catch (e) {}
+    // eventID = lead ID: Meta de-duplicates this against the server-side (Conversions API) Lead.
+    if (cfg.metaLead !== false) {
+      whenFbq(function (fbq) { fbq("track", "Lead", { content_name: design.name, value: value, currency: currency }, { eventID: leadId }); });
     }
     setTimeout(finish, 2000); // never keep the visitor waiting more than 2 s
   }
@@ -542,6 +556,7 @@
     var ads = adsTarget(this.design);
     if (ads) try { googleTag(ads.id); } catch (e) {}
     this.session.clickP = this.track("click", { tracking: getTracking() })["catch"](function () {});
+    funnelEvent(this.design, "FormStart", "form_start");
   };
 
   Form.prototype.render = function () {
@@ -707,6 +722,10 @@
     var steps = this.design.config.steps;
     if (i < steps.length - 1) {
       this.session.step = i + 1;
+      if (this.mode !== "preview" && i + 1 === steps.length - 1 && steps.length > 1 && !this.session.contactSent) {
+        this.session.contactSent = true; // answered every question, now at name + phone
+        funnelEvent(this.design, "FormQualified", "form_qualified");
+      }
       if (this.mode !== "preview") this.track("save", { step: i + 1, answers: this.session.answers })["catch"](function () {});
       this.render();
       return;

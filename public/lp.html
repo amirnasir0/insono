@@ -102,6 +102,64 @@
     <tbody>
 
       <!-- NEW LEAD FORM -->
+      <tr class="section-divider"><td colspan="4">Display &amp; Social Offer Pages (Meta / Google Display, Dec 2026)</td></tr>
+
+      <tr>
+        <td>O1</td>
+        <td class="url-cell"><a href="/landing/offers/hearing-aid-offer" target="_blank">/landing/offers/hearing-aid-offer</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Discount / best price.</strong> Persona: Retired, 60–70, price-conscious. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O2</td>
+        <td class="url-cell"><a href="/landing/offers/hearing-aid-offer-for-parents" target="_blank">/landing/offers/hearing-aid-offer-for-parents</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Discount / best price.</strong> Persona: Son or daughter buying for a parent. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O3</td>
+        <td class="url-cell"><a href="/landing/offers/invisible-hearing-aids" target="_blank">/landing/offers/invisible-hearing-aids</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Invisible + clear sound.</strong> Persona: 45–60, embarrassed to wear something visible. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O4</td>
+        <td class="url-cell"><a href="/landing/offers/invisible-hearing-aids-for-parents" target="_blank">/landing/offers/invisible-hearing-aids-for-parents</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Invisible + clear sound.</strong> Persona: Parent refuses a visible hearing aid. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O5</td>
+        <td class="url-cell"><a href="/landing/offers/german-hearing-aids" target="_blank">/landing/offers/german-hearing-aids</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>German technology (Signia).</strong> Persona: Quality-minded, 55–70. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O6</td>
+        <td class="url-cell"><a href="/landing/offers/german-hearing-aids-for-parents" target="_blank">/landing/offers/german-hearing-aids-for-parents</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>German technology (Signia).</strong> Persona: Child wants a reliable brand for a parent. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O7</td>
+        <td class="url-cell"><a href="/landing/offers/rechargeable-hearing-aids" target="_blank">/landing/offers/rechargeable-hearing-aids</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Rechargeable + Bluetooth.</strong> Persona: Phone/WhatsApp user, 50–65, hates batteries. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
+      <tr>
+        <td>O8</td>
+        <td class="url-cell"><a href="/landing/offers/rechargeable-hearing-aids-for-parents" target="_blank">/landing/offers/rechargeable-hearing-aids-for-parents</a></td>
+        <td><span class="badge badge-lf">New lead form</span></td>
+        <td class="purpose-cell"><strong>Rechargeable + Bluetooth.</strong> Persona: Parents miss calls, tiny batteries are hard. Article-style page; every CTA opens <code>display-offers</code> (who it&apos;s for → hearing → what matters → budget → home visit or clinic → when → name + mobile + city). Cards: catalogue models from ₹15,000, cheapest first. Not indexed.</td>
+      </tr>
+
       <tr class="section-divider"><td colspan="4">New Lead Form Pages (Dec 2026)</td></tr>
 
       <tr>
@@ -476,7 +534,7 @@
     <h2>How conversions are tracked</h2>
     <p class="lead">Two systems are live. Pages with the <span class="badge badge-lf">New lead form</span> use the new one; all other pages still use Zoho forms + the GTM thank-you tag.</p>
 
-    <h3>1. New lead form pages (/landing/digital-hearing-machine, /landing/signia-kolkata, /landing/hearing-aids-kolkata)</h3>
+    <h3>1. New lead form pages (/landing/offers/*, /landing/digital-hearing-machine, /landing/signia-kolkata, /landing/hearing-aids-kolkata)</h3>
     <ol>
       <li>The visitor submits the form. The lead is saved first in our database (Admin → Forms → Leads) with all answers, the button clicked (CTA), page URL, UTMs, click IDs, IP, city and device. Lead emails go out from there.</li>
       <li><strong>Only if the save succeeds</strong>, the form sends the conversion straight to Google Ads from the browser with Google&apos;s own tag (gtag.js). No GTM tag is needed for it.</li>
@@ -498,6 +556,23 @@
       <li>GTM dataLayer event <code>lead_submitted</code> (lead_id, form, CTA, value, hashed user_data), for GA4 or other GTM tags. Do <strong>not</strong> add a Google Ads conversion tag on it in GTM, or leads count twice.</li>
       <li>Meta pixel <code>Lead</code> (with the lead ID as eventID), if the pixel is on the page.</li>
     </ul>
+
+    <h3>Display &amp; social offer pages (/landing/offers/*): extra tracking</h3>
+    <table>
+      <thead><tr><th>What</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Retargeting audiences</td><td>GTM (Meta pixel PageView + Google Ads remarketing) loads right after page load on these pages, not on the first scroll, so <strong>every visitor</strong> lands in your audiences. Build audiences by URL, e.g. &ldquo;URL contains /landing/offers/invisible&rdquo;.</td></tr>
+        <tr><td>Meta custom events</td><td><code>FormStart</code> (opened the form) and <code>FormQualified</code> (answered every question, reached name + phone). Best retargeting audience: FormStart in the last 30 days, excluding Lead.</td></tr>
+        <tr><td>Google Ads events</td><td><code>form_start</code> and <code>form_qualified</code> on AW-11508686950, usable in Google Ads audience rules.</td></tr>
+        <tr><td>Meta Lead</td><td>Browser pixel <code>Lead</code> (eventID = lead ID) <strong>plus</strong> a server copy through the Conversions API with the same event ID, so Meta counts it once but still gets iPhone / ad-blocker leads. Hashed phone, name, city, fbp/fbc, IP and browser are sent; <strong>form answers are never sent to Meta</strong> (health data rules). Needs <code>META_CAPI_TOKEN</code> in Vercel (Events Manager → Settings → Conversions API → Generate access token). Each lead logs <code>meta_capi</code> = sent / skipped / error.</td></tr>
+        <tr><td>Report</td><td>Admin → <a href="/admin/leads/sources">Leads by Source</a>: visitors, form opens, reached contact, leads, qualified leads by platform, placement, campaign, ad set, ad or landing page.</td></tr>
+      </tbody>
+    </table>
+    <h3>UTM templates (paste into every ad)</h3>
+    <p><strong>Meta</strong> (Ad → Tracking → URL parameters):</p>
+    <pre style="white-space:pre-wrap;background:#f1f5f9;padding:10px;border-radius:8px;font-size:12px">utm_source={{site_source_name}}&amp;utm_medium=paid_social&amp;utm_campaign={{campaign.name}}&amp;utm_term={{adset.name}}&amp;utm_content={{ad.name}}&amp;placement={{placement}}&amp;ad_id={{ad.id}}&amp;adset_id={{adset.id}}&amp;campaign_id={{campaign.id}}</pre>
+    <p><strong>Google Display</strong> (Campaign → Settings → Campaign URL options → Final URL suffix):</p>
+    <pre style="white-space:pre-wrap;background:#f1f5f9;padding:10px;border-radius:8px;font-size:12px">utm_source=google&amp;utm_medium=display&amp;utm_campaign={campaignid}&amp;utm_term={adgroupid}&amp;utm_content={creative}&amp;placement={placement}&amp;network={network}&amp;device={device}</pre>
 
     <h3>2. Older pages (Zoho forms)</h3>
     <p>The Zoho form redirects to <code>/thankyou</code>. In GTM (<code>GTM-T3FWLWC8</code>) the Google Ads conversion tag (same label) fires on any page URL containing &ldquo;thankyou&rdquo;. No lead ID or value check, so a refresh of the thank-you page can count again.</p>

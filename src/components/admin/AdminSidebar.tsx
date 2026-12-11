@@ -23,6 +23,7 @@ import {
     ClipboardList,
     Inbox,
     Mail,
+    BarChart3,
 } from "lucide-react";
 
 const navLinks = [
@@ -31,7 +32,8 @@ const navLinks = [
     { href: "/admin/clinics", label: "Clinics", icon: MapPin },
     { href: "/admin/audiologists", label: "Audiologists", icon: UserCheck },
     { href: "/admin/latest", label: "Stories", icon: BookOpen },
-    { href: "/admin/leads", label: "Leads", icon: Inbox },
+    { href: "/admin/leads", label: "Leads", icon: Inbox, exact: true },
+    { href: "/admin/leads/sources", label: "Leads by Source", icon: BarChart3 },
     { href: "/admin/forms", label: "Lead Forms", icon: ClipboardList },
     { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
     { href: "/admin/offers", label: "Offers", icon: Tag },

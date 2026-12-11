@@ -14,7 +14,7 @@ export default function LandingNav({ leadForm }: { leadForm?: string } = {}) {
 
       <div className="sticky top-0 z-50">
         {/* ── Header ── */}
-        <header className="bg-transparent">
+        <header className="bg-white/95 backdrop-blur border-b border-slate-100">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
             <Link href="/">
               <Image

@@ -12,6 +12,7 @@ import {
   sanitizeTracking,
 } from "@/lib/leadforms/server";
 import { sendLeadEmail } from "@/lib/leadforms/email";
+import { sendMetaLead } from "@/lib/leadforms/metaCapi";
 
 // Public endpoint used by /lf/embed.js on any page or domain.
 const CORS = {
@@ -230,6 +231,14 @@ export async function POST(req: Request, { params }: Ctx) {
 
         after(async () => {
           await logEvent("submit").catch((e) => console.error("lf submit event", e));
+          // Meta Conversions API (server copy of the pixel Lead); the result is kept as an event.
+          const capi = await sendMetaLead(
+            { ...lead, answers: lead.answers as Record<string, unknown>, tracking: lead.tracking as Record<string, string> },
+            form
+          );
+          await prisma.lfEvent
+            .create({ data: { formId, sessionId, visitorId, type: "meta_capi", cta: capi.slice(0, 190), pageUrl: page } })
+            .catch((e) => console.error("lf capi event", e));
           await sendLeadEmail(
             {
               ...lead,
