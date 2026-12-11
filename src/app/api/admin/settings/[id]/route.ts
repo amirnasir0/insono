@@ -8,7 +8,7 @@ export async function DELETE(
 ) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { id } = await params;
         await prisma.adminSetting.delete({ where: { id } });

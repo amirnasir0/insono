@@ -5,7 +5,7 @@ import { auth } from "@/lib/auth";
 export async function GET() {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const orders = await prisma.order.findMany({
             orderBy: { createdAt: "desc" },
@@ -21,7 +21,7 @@ export async function GET() {
 export async function PATCH(req: Request) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { id, status } = await req.json();
         if (!id || !status) return NextResponse.json({ error: "Missing id or status" }, { status: 400 });

@@ -14,7 +14,7 @@ function generateSlug(city: string, state: string): string {
 export async function GET() {
   try {
     const session = await auth();
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const clinics = await prisma.clinic.findMany({ orderBy: { createdAt: "desc" } });
     return NextResponse.json(clinics);
@@ -27,7 +27,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const session = await auth();
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const body = await req.json();
     const { name, city, state, locationLine, address, hours, tag, isNew, placeId, images, faqs, isActive, customId } = body;

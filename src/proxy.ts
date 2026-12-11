@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
     // Protect /admin/* routes
     if (pathname.startsWith("/admin")) {
         const session = await auth();
-        if (!session) {
+        if (!session?.user) {
             return NextResponse.redirect(new URL("/admin/login", request.url));
         }
     }

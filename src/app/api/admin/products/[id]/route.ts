@@ -10,7 +10,7 @@ export async function GET(
 ) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { id } = await params;
         const product = await prisma.product.findUnique({ where: { id } });
@@ -28,7 +28,7 @@ export async function PUT(
 ) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { id } = await params;
         const body = await req.json();
@@ -69,7 +69,7 @@ export async function DELETE(
 ) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { id } = await params;
         const productToDelete = await prisma.product.findUnique({ where: { id }, select: { slug: true } });

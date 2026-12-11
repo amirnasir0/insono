@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 export async function GET() {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const settings = await prisma.adminSetting.findMany({ orderBy: { group: "asc" } });
         const grouped = settings.reduce(
@@ -27,7 +27,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
     try {
         const session = await auth();
-        if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const { group, value } = await req.json();
         if (!group || !value) {

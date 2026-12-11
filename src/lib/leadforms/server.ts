@@ -176,7 +176,7 @@ export function parseEmailList(raw: string | null | undefined): string[] {
 
 export async function isAdmin(): Promise<boolean> {
   const session = await auth();
-  return !!session;
+  return !!session?.user; // auth() can return an error object (e.g. untrusted host): require a user
 }
 
 export function siteUrl(): string {
