@@ -6,6 +6,7 @@
 //  invisible     Working or socially active, 45–60, embarrassed to wear something visible.
 //  german        Quality-minded, 55–70, trusts German engineering, wants something that lasts.
 //  rechargeable  Phone user, 50–65, WhatsApp/video calls, hates fiddly tiny batteries.
+// Copy: wrap a phrase in ==double equals== to show it with a highlighter background.
 // Rules: no trial claims (we don't offer one), only real offers (up to ₹31,500 off, price
 // match guarantee, 0% EMI, free home visit, free hearing test), no invented testimonials.
 
@@ -87,10 +88,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "You keep asking people to repeat themselves, and it is getting tiring",
     ],
     painText:
-      "You are not alone. Most people we meet put off buying a hearing aid for years because of price. The good news: you don't need the most expensive model to hear clearly again, and you shouldn't pay more than the best price available.",
+      "You are not alone. Most people we meet put off buying a hearing aid for years because of price. The good news: ==you don't need the most expensive model to hear clearly again==, and ==you shouldn't pay more than the best price available==.",
     solutionTitle: "How we keep your hearing aid affordable",
     solutionText:
-      "We work with every major brand, so our audiologist can show you models across budgets and recommend what your hearing actually needs, not the most expensive one.",
+      "We work with every major brand, so our audiologist can show you models across budgets and ==recommend what your hearing actually needs, not the most expensive one==.",
     benefits: [
       { icon: "💰", title: "Up to ₹31,500 off", text: "Current offers on branded hearing aids from Signia, Phonak, Oticon, Widex and more." },
       { icon: "🤝", title: "Price match guarantee", text: "Found the same model cheaper at an authorised seller? We'll match it." },
@@ -131,10 +132,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "They refuse a hearing aid because they think it's too expensive",
     ],
     painText:
-      "Many parents say no to a hearing aid because of the price, or because they don't want to trouble anyone with clinic visits. We can bring the hearing test to their home, and find a model that fits the family budget.",
+      "Many parents say no to a hearing aid because of the price, or because they don't want to trouble anyone with clinic visits. ==We can bring the hearing test to their home==, and ==find a model that fits the family budget==.",
     solutionTitle: "A simple, affordable way to help them hear again",
     solutionText:
-      "Our audiologist visits your parent at home, tests their hearing for free, and shows you models across budgets from every major brand. You decide together, with no pressure.",
+      "Our audiologist visits your parent at home, tests their hearing for free, and ==shows you models across budgets from every major brand==. You decide together, with no pressure.",
     benefits: [
       { icon: "🏠", title: "Free home visit", text: "No travel, no waiting rooms. The hearing test happens at home." },
       { icon: "💰", title: "Up to ₹31,500 off", text: "Current offers on Signia, Phonak, Oticon, Widex and more." },
@@ -181,10 +182,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "You feel left out when everyone laughs and you missed the joke",
     ],
     painText:
-      "Hearing aids have changed. The newest models are so small they fit inside your ear canal, and most people around you will never know you're wearing one. You get clear speech back without anyone noticing.",
+      "Hearing aids have changed. The newest models are so small they fit inside your ear canal, and ==most people around you will never know you're wearing one==. You get clear speech back without anyone noticing.",
     solutionTitle: "Small enough to hide, smart enough to hear clearly",
     solutionText:
-      "Invisible hearing aids (IIC, CIC and ITC styles) are made to sit deep in the ear. Modern digital processing reduces background noise so voices stay clear, even in busy places.",
+      "Invisible hearing aids (IIC, CIC and ITC styles) are made to sit deep in the ear. ==Modern digital processing reduces background noise so voices stay clear==, even in busy places.",
     benefits: [
       { icon: "🙈", title: "Practically invisible", text: "Sits inside the ear canal, so it's hard for others to see." },
       { icon: "🗣️", title: "Clear speech", text: "Digital noise reduction keeps voices clear in busy places." },
@@ -233,10 +234,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "Relatives have noticed and keep asking you to do something",
     ],
     painText:
-      "The most common reason parents refuse a hearing aid is how it looks. Invisible hearing aids solve that: they sit inside the ear canal, so friends and relatives won't notice them.",
+      "The most common reason parents refuse a hearing aid is how it looks. Invisible hearing aids solve that: ==they sit inside the ear canal, so friends and relatives won't notice them==.",
     solutionTitle: "A hearing aid they won't be embarrassed to wear",
     solutionText:
-      "Our audiologist visits your parent at home, tests their hearing for free and checks whether an invisible model suits their ears. Clear sound, no visible device.",
+      "Our audiologist visits your parent at home, tests their hearing for free and ==checks whether an invisible model suits their ears==. Clear sound, no visible device.",
     benefits: [
       { icon: "🙈", title: "Nobody will notice", text: "Sits inside the ear canal, out of sight." },
       { icon: "🗣️", title: "Clear conversations", text: "Speech becomes clearer at home, on the phone and at family events." },
@@ -283,10 +284,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "You want a trusted brand with proper service and warranty",
     ],
     painText:
-      "Signia is one of the world's leading hearing aid brands, engineered in Germany. Its hearing aids are known for natural sound and reliable build, and we offer them at the best price with full warranty and aftercare.",
+      "Signia is one of the world's leading hearing aid brands, engineered in Germany. Its hearing aids are ==known for natural sound and reliable build==, and ==we offer them at the best price with full warranty and aftercare==.",
     solutionTitle: "Why people choose German-engineered Signia",
     solutionText:
-      "From affordable everyday models to premium rechargeable ones, every Signia hearing aid is fitted and fine-tuned by a certified audiologist so it sounds natural to you.",
+      "From affordable everyday models to premium rechargeable ones, ==every Signia hearing aid is fitted and fine-tuned by a certified audiologist== so it sounds natural to you.",
     benefits: [
       { icon: "🇩🇪", title: "German engineering", text: "Signia hearing aids are designed and engineered in Germany." },
       { icon: "🔊", title: "Natural sound", text: "Clear speech and a natural-sounding own voice." },
@@ -331,10 +332,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "You want someone to look after fitting and follow-ups for them",
     ],
     painText:
-      "Signia is engineered in Germany and trusted around the world. We bring the hearing test to your parent's home, fit the hearing aid properly and take care of follow-ups, at the best price.",
+      "Signia is engineered in Germany and trusted around the world. We bring the hearing test to your parent's home, ==fit the hearing aid properly and take care of follow-ups==, at the best price.",
     solutionTitle: "German quality, with care at home",
     solutionText:
-      "Our audiologist tests your parent's hearing at home for free, recommends the right Signia model and budget, then fits and fine-tunes it so it feels natural.",
+      "Our audiologist tests your parent's hearing at home for free, ==recommends the right Signia model and budget==, then fits and fine-tunes it so it feels natural.",
     benefits: [
       { icon: "🇩🇪", title: "German engineering", text: "Reliable Signia hearing aids, built to last." },
       { icon: "🏠", title: "Free home visit", text: "Hearing test and consultation at home." },
@@ -381,10 +382,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "You want to hear the TV and music without turning the volume up",
     ],
     painText:
-      "Modern rechargeable hearing aids connect to your phone by Bluetooth. Calls, video calls and music go straight to your ears, and you simply charge them overnight like a phone.",
+      "Modern rechargeable hearing aids connect to your phone by Bluetooth. ==Calls, video calls and music go straight to your ears==, and you simply charge them overnight like a phone.",
     solutionTitle: "Your hearing aid, connected to your phone",
     solutionText:
-      "Rechargeable Bluetooth hearing aids from Signia, Phonak, Oticon and more. Our audiologist sets them up with your phone and shows you how to use them.",
+      "Rechargeable Bluetooth hearing aids from Signia, Phonak, Oticon and more. ==Our audiologist sets them up with your phone== and shows you how to use them.",
     benefits: [
       { icon: "🔋", title: "Charge overnight", text: "Put them in the charger at night and wear them all day." },
       { icon: "📞", title: "Calls in your ears", text: "Phone and WhatsApp calls stream straight to your hearing aids." },
@@ -433,10 +434,10 @@ export const OFFER_PAGES: OfferPage[] = [
       "Their old hearing aid keeps running out of battery",
     ],
     painText:
-      "Rechargeable hearing aids are much easier for parents: they just place them in the charger at night. With Bluetooth, your calls go straight to their ears, so they hear you clearly.",
+      "Rechargeable hearing aids are much easier for parents: they just place them in the charger at night. With Bluetooth, ==your calls go straight to their ears==, so they hear you clearly.",
     solutionTitle: "Easy for them, reassuring for you",
     solutionText:
-      "Our audiologist visits your parent at home, tests their hearing for free and sets up a rechargeable hearing aid with their phone, then shows them how simple it is to use.",
+      "Our audiologist visits your parent at home, tests their hearing for free and ==sets up a rechargeable hearing aid with their phone==, then shows them how simple it is to use.",
     benefits: [
       { icon: "🔋", title: "No batteries to change", text: "Charge overnight, wear all day." },
       { icon: "📞", title: "Hear your calls clearly", text: "Phone and video calls stream to their hearing aids." },
