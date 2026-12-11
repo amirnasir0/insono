@@ -423,7 +423,12 @@
       ".safe{font-size:13px;line-height:1.45;color:#047857;margin:12px 0 0;text-align:center}.safe svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}" +
       ".tr2{margin-top:26px;padding-top:20px;border-top:1px solid #eef2f7;text-align:center}" +
       ".stats{font-size:14px;font-weight:600;color:#334155;margin:0 0 14px;line-height:1.4}" +
-      ".brands{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:16px 12px;max-width:340px;margin:0 auto 18px}.brands img{height:19px;max-width:100%;width:auto;opacity:.55;filter:grayscale(1)}.brands img.sk{height:30px}" +
+      // Brand logos: one row, slow marquee (two identical halves → seamless loop), faded edges.
+      ".brands{overflow:hidden;max-width:340px;margin:0 auto 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}" +
+      ".brands .mq{display:flex;align-items:center;width:max-content;animation:lfmq 22s linear infinite}" +
+      ".brands img{flex:none;height:15px;width:auto;margin-right:30px;opacity:.5;filter:grayscale(1)}.brands img.sk{height:22px}" +
+      "@keyframes lfmq{to{transform:translateX(-50%)}}" +
+      "@media (prefers-reduced-motion:reduce){.brands{-webkit-mask-image:none;mask-image:none}.brands .mq{animation:none;width:auto;justify-content:center}.brands img{height:12px;margin:0 7px}.brands img.sk{height:18px}.brands img.dup{display:none}}" +
       ".call{font-size:14px;color:#475569;margin:0}.call a{color:" + p + ";font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:6px 2px}" +
       // Small phones (iPhone SE / short screens): tighter spacing so the button stays above the fold.
       "@media (max-width:380px),(max-height:620px){.top{min-height:48px}.ov .card{padding-top:14px}.rt{margin-bottom:8px;font-size:13px}h2{font-size:21px}.sub{font-size:14px;margin-bottom:12px}" +
@@ -522,11 +527,13 @@
     var h = "";
     if (t.stats) h += '<p class="stats">' + esc(t.stats) + "</p>";
     if (t.brands) {
-      h += '<div class="brands">';
-      for (var k = 0; k < BRANDS.length; k++) {
-        h += '<img' + (BRANDS[k][0] === "starkey" ? ' class="sk"' : "") + ' src="' + BASE + "/brands/" + BRANDS[k][0] + '.svg" alt="' + BRANDS[k][1] + '" loading="lazy" decoding="async">';
+      h += '<div class="brands" aria-label="Brands available"><div class="mq">';
+      for (var k = 0; k < BRANDS.length * 2; k++) { // second set: copy for the seamless loop
+        var br = BRANDS[k % BRANDS.length], dup = k >= BRANDS.length;
+        var cls = (br[0] === "starkey" ? "sk" : "") + (dup ? " dup" : "");
+        h += '<img' + (cls ? ' class="' + cls.replace(/^ /, "") + '"' : "") + ' src="' + BASE + "/brands/" + br[0] + '.svg" alt="' + (dup ? "" : br[1]) + '"' + (dup ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">';
       }
-      h += "</div>";
+      h += "</div></div>";
     }
     var digits = String(t.callNumber || "").replace(/[^\d+]/g, "");
     if (digits.replace(/\D/g, "").length >= 10) {
