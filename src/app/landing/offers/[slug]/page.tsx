@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Testomonial from "@/components/testomonial";
-import FAQ from "@/components/FAQ";
 import Footer from "@/components/landingHero/fotern";
 import CtaLink from "@/components/leadform/CtaLink";
 import { getPriceLadder, type LadderProduct } from "@/lib/priceLadder";
@@ -243,10 +242,6 @@ export default async function Page({ params }: Props) {
       </article>
 
       <Testomonial />
-
-      <div className="max-w-3xl mx-auto">
-        <FAQ faqs={page.faqs} heading="Frequently asked questions" leadForm={LEAD_FORM} />
-      </div>
 
       {/* Final CTA */}
       <section className="w-full px-5 pb-12">
