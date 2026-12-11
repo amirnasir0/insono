@@ -423,6 +423,7 @@
       ".safe{font-size:13px;line-height:1.45;color:#047857;margin:12px 0 0;text-align:center}.safe svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}" +
       ".tr2{margin-top:26px;padding-top:20px;border-top:1px solid #eef2f7;text-align:center}" +
       ".stats{font-size:14px;font-weight:600;color:#334155;margin:0 0 14px;line-height:1.4}" +
+      ".bl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 10px}" +
       // Brand logos: one row, slow marquee (two identical halves → seamless loop), faded edges.
       ".brands{overflow:hidden;max-width:340px;margin:0 auto 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}" +
       ".brands .mq{display:flex;align-items:center;width:max-content;animation:lfmq 22s linear infinite}" +
@@ -525,9 +526,11 @@
 
   function trustBottom(t) {
     var h = "";
-    if (t.stats) h += '<p class="stats">' + esc(t.stats) + "</p>";
+    // With the logo row on, it is introduced as "Authorised partner of" (the stats line is
+    // only shown when the logos are off).
+    if (t.stats && !t.brands) h += '<p class="stats">' + esc(t.stats) + "</p>";
     if (t.brands) {
-      h += '<div class="brands" aria-label="Brands available"><div class="mq">';
+      h += '<p class="bl">Authorised partner of</p><div class="brands" aria-label="Authorised partner of these brands"><div class="mq">';
       for (var k = 0; k < BRANDS.length * 2; k++) { // second set: copy for the seamless loop
         var br = BRANDS[k % BRANDS.length], dup = k >= BRANDS.length;
         var cls = (br[0] === "starkey" ? "sk" : "") + (dup ? " dup" : "");

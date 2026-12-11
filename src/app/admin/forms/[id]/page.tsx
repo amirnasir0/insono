@@ -168,6 +168,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                 </Field>
                 <Field label="Line under the form">
                   <input className={input} value={c.trust.stats || ""} onChange={(e) => setConfig((x) => { x.trust.stats = e.target.value; })} placeholder="2,00,000+ patients served across 100+ cities" />
+                  <p className="text-xs text-gray-400 mt-1">Shown only when the brand logos are off. With logos on, the form shows &ldquo;Authorised partner of&rdquo; + the scrolling logos.</p>
                 </Field>
                 <Toggle label="Show brand logos (Signia, Phonak, Widex, Oticon, ReSound, Starkey)" checked={c.trust.brands} onChange={(v) => setConfig((x) => { x.trust.brands = v; })} />
                 <Field label='"Prefer to talk? Call …" number (empty = hide)'>
