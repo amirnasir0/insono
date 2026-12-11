@@ -10,7 +10,7 @@ import CtaLink from "@/components/leadform/CtaLink";
 import { getPriceLadder, type LadderProduct } from "@/lib/priceLadder";
 import { OFFER_PAGE_SLUGS, getOfferPage, type Angle } from "../content";
 
-// Display & social ad pages in a blog-post (advertorial) layout: post title, byline, hero
+// Display & social ad pages in a blog-post (advertorial) layout: post title, hero
 // image and article text with highlighted key points. 4 angles × (self | parent). Every CTA
 // opens the "display-offers" qualifying form. GTM (Meta pixel + Google remarketing) loads
 // right after page load on /landing/offers/* so every visitor can be retargeted (GtmLoader).
@@ -103,13 +103,7 @@ export default async function Page({ params }: Props) {
         <h1 className="text-[28px] leading-[1.2] md:text-[40px] md:leading-[1.15] font-extrabold text-[#0D2240] tracking-tight mb-4">
           {page.title}
         </h1>
-        <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-5">{page.subtitle}</p>
-        <div className="flex items-center gap-3 pb-5 mb-6 border-b border-gray-100">
-          <Image src="/logo.webp" alt="Insono Hearing" width={96} height={32} className="h-7 w-auto" />
-          <span className="text-sm text-gray-500">
-            By the Insono Hearing team · Updated December 2026 · 3 min read
-          </span>
-        </div>
+        <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">{page.subtitle}</p>
 
         {/* Hero image */}
         <figure className="relative w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#f4f8ff] to-[#fde7f0] overflow-hidden mb-6">
