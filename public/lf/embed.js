@@ -308,14 +308,34 @@
     return win.gtag;
   }
 
+  // ── Milestones (mirrors config.ts; step numbers are 1-based) ───────────────
+  /** The step that asks for the mobile number; 0 if there is none. */
+  function phoneStepNumber(steps) {
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i].type !== "fields") continue;
+      for (var f = 0; f < steps[i].fields.length; f++) if (steps[i].fields[f].id === "phone") return i + 1;
+    }
+    return 0;
+  }
+  /** The lead is counted once this step is done: the admin's choice, never before the mobile number. */
+  function leadStepNumber(config) {
+    var steps = config.steps || [];
+    var id = (config.milestones || {}).leadStep;
+    var phone = phoneStepNumber(steps);
+    if (id && phone) for (var i = 0; i < steps.length; i++) if (steps[i].id === id) return Math.max(i + 1, phone);
+    return steps.length;
+  }
+
   // ── Conversion (Google Ads + dataLayer + Meta pixel) ───────────────────────
   // Lead value: the form's default, unless a chosen option sets its own value
   // (e.g. "Just researching" = lower). The lowest chosen option value wins.
+  // Only steps up to the one that counts the lead matter (mirrors the server).
   function conversionValue(config, answers) {
     var value = Number((config.tracking || {}).conversionValue) || 0;
     var low = null;
     var steps = config.steps || [];
-    for (var i = 0; i < steps.length; i++) {
+    var upTo = leadStepNumber(config);
+    for (var i = 0; i < upTo; i++) {
       var st = steps[i];
       if (st.type !== "choice") continue;
       var chosen = answers[st.answerId];
@@ -612,7 +632,7 @@
       if (trust && trust.safeNote && asksPhone) h += '<p class="safe">' + LOCK_ICON + esc(trust.safeNote) + "</p>";
       h += "</form>";
     }
-    if (i === steps.length - 1 && cfg.privacy && cfg.privacy.enabled && cfg.privacy.text) {
+    if (i + 1 === (phoneStepNumber(steps) || steps.length) && cfg.privacy && cfg.privacy.enabled && cfg.privacy.text) {
       h += '<p class="pv">' + esc(cfg.privacy.text).replace("Privacy Policy",
         '<a href="' + BASE + '/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>') + "</p>";
     }
@@ -732,15 +752,26 @@
     var steps = this.design.config.steps;
     if (i < steps.length - 1) {
       this.session.step = i + 1;
-      if (this.mode !== "preview" && i + 1 === steps.length - 1 && steps.length > 1 && !this.session.contactSent) {
-        this.session.contactSent = true; // answered every question, now at name + phone
+      // Answered the questions before the mobile number. Contact-first forms have none, so no event.
+      if (this.mode !== "preview" && i + 2 === (phoneStepNumber(steps) || steps.length) && !this.session.contactSent) {
+        this.session.contactSent = true;
         funnelEvent(this.design, "FormQualified", "form_qualified");
       }
-      if (this.mode !== "preview") this.track("save", { step: i + 1, answers: this.session.answers })["catch"](function () {});
+      if (this.mode !== "preview") this.save(i + 1);
       this.render();
       return;
     }
     this.submit(submitBtn);
+  };
+
+  /** Save the answers so far. The server says whether this makes it a lead; if so, count it now. */
+  Form.prototype.save = function (doneStep) {
+    var self = this, s = this.session;
+    var extra = { step: doneStep, answers: s.answers };
+    if (normalizePhone(s.answers.phone)) extra.tracking = getTracking(); // may become a lead: keep its source
+    this.track("save", extra).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.lead) fireConversion(s.id, self.design, s.answers, self.opts.cta, null); // once per lead
+    })["catch"](function () {});
   };
 
   Form.prototype.submit = function (btn) {

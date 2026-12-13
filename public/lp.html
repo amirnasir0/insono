@@ -536,15 +536,15 @@
 
     <h3>1. New lead form pages (/landing/offers/*, /landing/digital-hearing-machine, /landing/signia-kolkata, /landing/hearing-aids-kolkata)</h3>
     <ol>
-      <li>The visitor submits the form. The lead is saved first in our database (Admin → Forms → Leads) with all answers, the button clicked (CTA), page URL, UTMs, click IDs, IP, city and device. Lead emails go out from there.</li>
+      <li>The visitor finishes the step chosen in Admin → Forms → (form) → Steps → &ldquo;Count the lead after&rdquo; (the last step unless you change it; never before the mobile number). The lead is saved first in our database (Admin → Forms → Leads) with all answers, the button clicked (CTA), page URL, UTMs, click IDs, IP, city and device. Lead emails go out from there, after the step chosen under &ldquo;Email the lead after&rdquo;. If that is before the last step, a second email with all the answers follows when the visitor finishes.</li>
       <li><strong>Only if the save succeeds</strong>, the form sends the conversion straight to Google Ads from the browser with Google&apos;s own tag (gtag.js). No GTM tag is needed for it.</li>
-      <li>After Google confirms the hit (at most 2 seconds), the visitor goes to <code>/request-received</code>.</li>
+      <li>After the last step, once Google has confirmed the hit (at most 2 seconds), the visitor goes to <code>/request-received</code>.</li>
     </ol>
     <table>
       <thead><tr><th>Sent to Google Ads</th><th>Value</th></tr></thead>
       <tbody>
         <tr><td>Conversion action</td><td><code>AW-11508686950</code> / label <code>_U99CNWE1poaEObA4u8q</code> (the same action as the Zoho thank-you tag)</td></tr>
-        <tr><td>Value</td><td>₹200 per lead. On the qualifying form, &ldquo;Just researching&rdquo; = ₹50, so bidding favours buyers. Per-answer values can be changed in Admin → Forms → (form) → Steps.</td></tr>
+        <tr><td>Value</td><td>₹200 per lead. On the qualifying form, &ldquo;Just researching&rdquo; = ₹50, so bidding favours buyers. Per-answer values can be changed in Admin → Forms → (form) → Steps; only answers given before the lead is counted affect the value.</td></tr>
         <tr><td>Transaction ID</td><td>The lead ID, so Google never counts the same lead twice</td></tr>
         <tr><td>Enhanced conversions</td><td>Mobile (+91), email (if asked), first and last name and country IN, <strong>hashed (SHA-256) in the browser</strong>. Raw details never leave our site.</td></tr>
         <tr><td>Click IDs</td><td>gclid / gbraid / wbraid are read automatically by Google&apos;s tag from the ad click (gbraid keeps iPhone/Safari clicks counted).</td></tr>
@@ -562,7 +562,7 @@
       <thead><tr><th>What</th><th>How</th></tr></thead>
       <tbody>
         <tr><td>Retargeting audiences</td><td>GTM (Meta pixel PageView + Google Ads remarketing) loads right after page load on these pages, not on the first scroll, so <strong>every visitor</strong> lands in your audiences. Build audiences by URL, e.g. &ldquo;URL contains /landing/offers/invisible&rdquo;.</td></tr>
-        <tr><td>Meta custom events</td><td><code>FormStart</code> (opened the form) and <code>FormQualified</code> (answered every question, reached name + phone). Best retargeting audience: FormStart in the last 30 days, excluding Lead.</td></tr>
+        <tr><td>Meta custom events</td><td><code>FormStart</code> (opened the form) and <code>FormQualified</code> (answered the questions before the mobile number and reached that step; forms that ask for contact details first don&apos;t send it). Best retargeting audience: FormStart in the last 30 days, excluding Lead.</td></tr>
         <tr><td>Google Ads events</td><td><code>form_start</code> and <code>form_qualified</code> on AW-11508686950, usable in Google Ads audience rules.</td></tr>
         <tr><td>Meta Lead</td><td>Browser pixel <code>Lead</code> (eventID = lead ID) <strong>plus</strong> a server copy through the Conversions API with the same event ID, so Meta counts it once but still gets iPhone / ad-blocker leads. Hashed phone, name, city, fbp/fbc, IP and browser are sent; <strong>form answers are never sent to Meta</strong> (health data rules). Needs the access token in <strong>Admin → Settings → Meta Conversions API</strong> (get it from Events Manager → Settings → Conversions API → Generate access token). Each lead logs <code>meta_capi</code> = sent / skipped / error.</td></tr>
         <tr><td>Report</td><td>Admin → <a href="/admin/leads/sources">Leads by Source</a>: visitors, form opens, reached contact, leads, qualified leads by platform, placement, campaign, ad set, ad or landing page.</td></tr>

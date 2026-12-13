@@ -121,7 +121,7 @@ function SourcesInner() {
                 <th className={th} title="Unique visitors who saw a form button">Visitors</th>
                 <th className={th}>Form opens</th>
                 <th className={th} title="Form opens ÷ visitors">Open rate</th>
-                <th className={th} title="Answered every question and reached name + phone">Reached contact</th>
+                <th className={th} title="Reached the step that asks for the mobile number">Reached contact</th>
                 <th className={th}>Leads</th>
                 <th className={th} title="Leads ÷ form opens">Lead rate</th>
                 <th className={th} title="Leads not 'Just researching'">Qualified leads</th>

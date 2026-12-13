@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { answerLabels, type FormConfig } from "./config";
 import { getEmailSettings, parseEmailList, siteUrl, type LoadedForm } from "./server";
 
+/** complete: the only email · early: sent before the last step · update: all answers, after an early email */
+export type LeadEmailKind = "complete" | "early" | "update";
+
 export interface LeadForEmail {
   id: string;
   formId: string;
@@ -134,8 +137,18 @@ export function leadSections(lead: LeadForEmail, form: { name: string; config: F
   ].filter((s) => s.rows.length > 0);
 }
 
-export function renderLeadEmail(lead: LeadForEmail, form: { name: string; config: FormConfig }) {
-  const subject = `New lead: ${[lead.name, lead.phone].filter(Boolean).join(" ")} (${form.name})`.slice(0, 200);
+const EMAIL_KIND: Record<LeadEmailKind, { prefix: string; note: string }> = {
+  complete: { prefix: "New lead", note: "" },
+  early: {
+    prefix: "New lead",
+    note: "This person has left their number but has not finished the form yet. If they finish, you get a second email with all their answers.",
+  },
+  update: { prefix: "Form finished", note: "You already received this lead. Here are all the answers." },
+};
+
+export function renderLeadEmail(lead: LeadForEmail, form: { name: string; config: FormConfig }, kind: LeadEmailKind = "complete") {
+  const { prefix, note } = EMAIL_KIND[kind];
+  const subject = `${prefix}: ${[lead.name, lead.phone].filter(Boolean).join(" ")} (${form.name})`.slice(0, 200);
   const sections = leadSections(lead, form)
     .map(
       (s) => `
@@ -155,6 +168,7 @@ export function renderLeadEmail(lead: LeadForEmail, form: { name: string; config
   const html = `<!doctype html><html><body style="margin:0;background:#f8fafc;padding:24px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;border:1px solid #e2e8f0">
     <tr><td colspan="2" style="font:700 20px/1.3 Arial,sans-serif;color:#0f172a;padding-bottom:4px">${escapeHtml(subject)}</td></tr>
+    ${note ? `<tr><td colspan="2" style="font:14px/1.5 Arial,sans-serif;color:#475569;padding:4px 0">${escapeHtml(note)}</td></tr>` : ""}
     ${sections}
   </table></body></html>`;
 
@@ -162,7 +176,7 @@ export function renderLeadEmail(lead: LeadForEmail, form: { name: string; config
 }
 
 /** Send the lead email and record "sent" or the exact error on the lead. */
-export async function sendLeadEmail(lead: LeadForEmail, form: LoadedForm): Promise<string> {
+export async function sendLeadEmail(lead: LeadForEmail, form: LoadedForm, kind: LeadEmailKind = "complete"): Promise<string> {
   let status: string;
   try {
     const apiKey = process.env.RESEND_API_KEY;
@@ -171,7 +185,7 @@ export async function sendLeadEmail(lead: LeadForEmail, form: LoadedForm): Promi
     if (!apiKey) status = "skipped: RESEND_API_KEY is not set";
     else if (to.length === 0) status = "skipped: no recipients configured";
     else {
-      const { subject, html } = renderLeadEmail(lead, form);
+      const { subject, html } = renderLeadEmail(lead, form, kind);
       const resend = new Resend(apiKey);
       const { error } = await resend.emails.send({
         from: `${settings.fromName} <${settings.fromEmail}>`,

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { LEAD_STATUSES } from "@/lib/leadforms/leads";
 import { ADMIN_TOOLS, LANDING_PAGES } from "@/lib/landingPages";
 
 // Admin → Landing Pages: every campaign page built with the new lead forms, with its form
@@ -19,9 +20,9 @@ export default async function LandingPagesAdmin() {
       _count: { _all: true },
     })
     .catch(() => []);
-  const stat = (path: string, status?: string) =>
+  const stat = (path: string, statuses?: string[]) =>
     counts
-      .filter((c) => c.landingPath === path && (!status || c.status === status))
+      .filter((c) => c.landingPath === path && (!statuses || statuses.includes(c.status)))
       .reduce((n, c) => n + c._count._all, 0);
 
   const groups = [...new Set(LANDING_PAGES.map((p) => p.group))];
@@ -81,7 +82,7 @@ export default async function LandingPagesAdmin() {
                       </td>
                       <td className={td}>{stat(path)}</td>
                       <td className={`${td} font-bold text-[#023784]`}>
-                        <Link href={`/admin/leads?landing=${encodeURIComponent(path)}&range=30d`} className="underline">{stat(path, "completed")}</Link>
+                        <Link href={`/admin/leads?landing=${encodeURIComponent(path)}&status=leads&range=30d`} className="underline">{stat(path, LEAD_STATUSES)}</Link>
                       </td>
                       <td className={`${td} whitespace-nowrap`}>{p.indexed ? "Indexed" : "Hidden (ads only)"}</td>
                       <td className={`${td} text-gray-500`}>{p.notes}</td>

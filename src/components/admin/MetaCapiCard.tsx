@@ -66,7 +66,7 @@ export default function MetaCapiCard() {
                 )}
             </div>
             <p className="text-sm text-gray-500 mt-1">
-                Sends each completed lead to Meta from our server too, so leads the browser pixel misses are still counted.
+                Sends each lead to Meta from our server too, so leads the browser pixel misses are still counted.
                 {status && <> Pixel {status.pixelId}.</>}
                 {status?.source === "env" && <> The current token comes from the server environment; one saved here replaces it.</>}
             </p>

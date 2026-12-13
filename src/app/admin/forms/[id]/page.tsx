@@ -4,7 +4,10 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { ArrowDown, ArrowLeft, ArrowUp, Check, Copy, Loader2, Plus, Trash2 } from "lucide-react";
-import type { ChoiceStep, FieldType, FieldsStep, FormConfig, FormField, FormStep } from "@/lib/leadforms/config";
+import {
+  emailStepNumber, leadStepNumber, phoneStepNumber,
+  type ChoiceStep, type FieldType, type FieldsStep, type FormConfig, type FormField, type FormStep,
+} from "@/lib/leadforms/config";
 
 interface FormRecord {
   id: string;
@@ -148,7 +151,12 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
           </div>
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-            {tab === "Steps" && <StepsEditor steps={c.steps} setConfig={setConfig} />}
+            {tab === "Steps" && (
+              <div className="space-y-6">
+                <MilestonesEditor config={c} setConfig={setConfig} />
+                <StepsEditor steps={c.steps} leadStep={leadStepNumber(c)} emailStep={emailStepNumber(c)} setConfig={setConfig} />
+              </div>
+            )}
 
             {tab === "Trust" && (
               <div className="space-y-4">
@@ -221,7 +229,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                   <code>/request-received</code>. Not <code>/thankyou</code>: GTM counts a conversion there for the Zoho forms, so the lead would be counted twice.
                 </p>
                 <hr className="border-gray-100" />
-                <Toggle label="Show privacy note under the final submit button" checked={c.privacy.enabled} onChange={(v) => setConfig((x) => { x.privacy.enabled = v; })} />
+                <Toggle label="Show privacy note (on the step that asks for the mobile number)" checked={c.privacy.enabled} onChange={(v) => setConfig((x) => { x.privacy.enabled = v; })} />
                 <Field label='Privacy note ("Privacy Policy" becomes a link to /privacy-policy)'>
                   <textarea className={input} rows={2} value={c.privacy.text} onChange={(e) => setConfig((x) => { x.privacy.text = e.target.value; })} />
                 </Field>
@@ -231,8 +239,10 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             {tab === "Tracking" && (
               <div className="space-y-4">
                 <p className="text-sm text-gray-600">
-                  Every completed lead is sent <strong>straight to Google Ads</strong> by the form itself, with enhanced-conversion data (hashed mobile,
-                  email and name). No GTM tag is needed. It fires once per lead, only after the lead is saved.
+                  Every lead is sent <strong>straight to Google Ads</strong> by the form itself, with enhanced-conversion data (hashed mobile,
+                  email and name). No GTM tag is needed. It fires once per lead, only after the lead is saved. This form counts a lead after{" "}
+                  <strong>step {leadStepNumber(c)} of {c.steps.length}</strong>;{" "}
+                  <button type="button" onClick={() => setTab("Steps")} className="text-[#023784] underline">change the step</button>.
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   <Field label="Google Ads conversion ID"><input className={input} value={c.tracking.googleAdsId || ""} onChange={(e) => setConfig((x) => { x.tracking.googleAdsId = e.target.value; })} placeholder="AW-11508686950" /></Field>
@@ -284,9 +294,58 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
   );
 }
 
+// ── When a lead is counted and emailed ───────────────────────────────────────
+
+function MilestonesEditor({ config: c, setConfig }: { config: FormConfig; setConfig: (fn: (c: FormConfig) => void) => void }) {
+  const { steps } = c;
+  const last = steps.length;
+  const phone = phoneStepNumber(steps);
+  const phoneField = phone ? (steps[phone - 1] as FieldsStep).fields.find((f) => f.id === "phone") : undefined;
+  const lead = leadStepNumber(c);
+  const ignoredValues = steps.some((s, i) => i >= lead && s.type === "choice" && s.options.some((o) => typeof o.value === "number"));
+
+  const picker = (key: "leadStep" | "emailStep", current: number) => (
+    <select
+      className={input}
+      value={current}
+      disabled={last === 1 || !phone}
+      onChange={(e) => setConfig((x) => {
+        const n = Number(e.target.value);
+        x.milestones[key] = n >= x.steps.length ? "" : x.steps[n - 1].id;
+      })}
+    >
+      {steps.map((s, i) => {
+        const n = i + 1;
+        if (n !== last && (!phone || n < phone)) return null;
+        return <option key={s.id} value={n}>{n === last ? `Step ${n} (last): ${s.title}` : `Step ${n}: ${s.title}`}</option>;
+      })}
+    </select>
+  );
+
+  return (
+    <div className="bg-blue-50/60 border border-blue-100 rounded-xl p-4 space-y-3">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block"><span className={label}>Count the lead after (Google conversion + Meta Lead)</span>{picker("leadStep", lead)}</label>
+        <label className="block"><span className={label}>Email the lead after</span>{picker("emailStep", emailStepNumber(c))}</label>
+      </div>
+      <p className="text-xs text-gray-500">
+        {!phone
+          ? <>To choose an earlier step, add a field with the ID <code>phone</code>.</>
+          : "Steps before the mobile number can't be chosen. Each lead is counted once. If the email goes out before the last step, a second one with all the answers follows when the visitor finishes."}
+      </p>
+      {phoneField && !phoneField.required && (lead < last || emailStepNumber(c) < last) && (
+        <p className="text-xs text-amber-700">The mobile number is optional here. Visitors who skip it are only counted and emailed if they finish the form.</p>
+      )}
+      {ignoredValues && (
+        <p className="text-xs text-amber-700">₹ values on options after step {lead} are ignored, because the lead has already been counted by then.</p>
+      )}
+    </div>
+  );
+}
+
 // ── Steps editor ─────────────────────────────────────────────────────────────
 
-function StepsEditor({ steps, setConfig }: { steps: FormStep[]; setConfig: (fn: (c: FormConfig) => void) => void }) {
+function StepsEditor({ steps, leadStep, emailStep, setConfig }: { steps: FormStep[]; leadStep: number; emailStep: number; setConfig: (fn: (c: FormConfig) => void) => void }) {
   const move = (i: number, d: number) =>
     setConfig((c) => { const [s] = c.steps.splice(i, 1); c.steps.splice(i + d, 0, s); });
 
@@ -295,7 +354,11 @@ function StepsEditor({ steps, setConfig }: { steps: FormStep[]; setConfig: (fn: 
       {steps.map((step, i) => (
         <div key={step.id} className="border border-gray-200 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold text-gray-700">Step {i + 1}</span>
+            <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-700">
+              Step {i + 1}
+              {leadStep === i + 1 && <span className="text-[11px] font-medium bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Lead counted after this</span>}
+              {emailStep === i + 1 && <span className="text-[11px] font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Email after this</span>}
+            </span>
             <div className="flex items-center gap-1">
               <select
                 className="border border-gray-200 rounded-lg px-2 py-1 text-xs"

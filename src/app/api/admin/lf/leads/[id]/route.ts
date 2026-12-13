@@ -18,7 +18,7 @@ export async function GET(req: Request, { params }: Ctx) {
       where: { sessionId: id },
       orderBy: { createdAt: "asc" },
       take: 200,
-      select: { type: true, step: true, createdAt: true },
+      select: { type: true, step: true, cta: true, createdAt: true },
     }),
   ]);
   const config = normalizeConfig(form?.config);

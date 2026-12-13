@@ -22,12 +22,14 @@ interface LeadDetail {
   };
   form: { id: string; name: string };
   sections: Section[];
-  events: { type: string; step: number | null; createdAt: string }[];
+  events: { type: string; step: number | null; cta: string | null; createdAt: string }[];
 }
 
 const EVENT_LABEL: Record<string, string> = {
   click: "Opened the form",
   step_view: "Viewed step",
+  lead: "Counted as a lead",
+  meta_capi: "Meta server event",
   submit: "Submitted",
   close: "Closed the form",
 };
@@ -98,8 +100,8 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
         <Stat label="CTA clicked" value={lead.cta || "—"} />
         <Stat
           label="Email notification"
-          value={lead.emailStatus || (lead.status === "completed" ? "pending" : "not sent (not completed)")}
-          tone={lead.emailStatus ? (emailOk ? "good" : "bad") : undefined}
+          value={lead.emailStatus || (lead.status === "completed" ? "pending" : "not sent yet")}
+          tone={lead.emailStatus ? (emailOk ? "good" : lead.emailStatus === "sending" ? undefined : "bad") : undefined}
         />
       </div>
 
@@ -130,7 +132,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
             <ol className="px-5 py-3 space-y-2.5 text-sm">
               {events.map((e, i) => (
                 <li key={i} className="flex justify-between gap-3">
-                  <span className="text-gray-700">{EVENT_LABEL[e.type] || e.type}{e.type === "step_view" && e.step ? ` ${e.step}` : ""}</span>
+                  <span className="text-gray-700">{EVENT_LABEL[e.type] || e.type}{e.type === "step_view" && e.step ? ` ${e.step}` : ""}{e.type === "meta_capi" && e.cta ? `: ${e.cta}` : ""}</span>
                   <span className="text-gray-400 whitespace-nowrap">{formatIST(e.createdAt)}</span>
                 </li>
               ))}

@@ -1,6 +1,6 @@
 import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { cleanPartialAnswers, normalizeIndianMobile, validateAnswers } from "@/lib/leadforms/config";
+import { cleanPartialAnswers, emailStepNumber, leadStepNumber, normalizeIndianMobile, validateAnswers } from "@/lib/leadforms/config";
 import {
   FORM_ID_RE,
   UUID_RE,
@@ -11,7 +11,7 @@ import {
   requestInfo,
   sanitizeTracking,
 } from "@/lib/leadforms/server";
-import { sendLeadEmail } from "@/lib/leadforms/email";
+import { sendLeadEmail, type LeadEmailKind } from "@/lib/leadforms/email";
 import { sendMetaLead } from "@/lib/leadforms/metaCapi";
 
 // Public endpoint used by /lf/embed.js on any page or domain.
@@ -103,6 +103,32 @@ export async function POST(req: Request, { params }: Ctx) {
       data: { formId, sessionId, visitorId, type, step, cta, pageUrl: page },
     });
 
+  // Atomic claims, so a lead is counted once and gets one first email even if requests overlap.
+  const claimLead = async (id: string, fromCta: string | null) =>
+    (
+      await prisma.lfSession.updateMany({
+        where: { id, formId, status: { in: ["opened", "partial"] } },
+        data: { status: "lead", completedAt: new Date(), ...(fromCta ? { cta: fromCta } : {}) },
+      })
+    ).count === 1;
+  const claimEmail = async (id: string) =>
+    (await prisma.lfSession.updateMany({ where: { id, formId, emailStatus: null }, data: { emailStatus: "sending" } })).count === 1;
+
+  /** Meta Conversions API (server copy of the pixel Lead) and the lead email. Runs after the response. */
+  const notify = async (id: string, what: { logLead: boolean; meta: boolean; email: LeadEmailKind | null }) => {
+    const row = await prisma.lfSession.findUnique({ where: { id } });
+    if (!row) return;
+    const lead = { ...row, answers: row.answers as Record<string, unknown>, tracking: row.tracking as Record<string, string> };
+    if (what.logLead) await logEvent("lead").catch((e) => console.error("lf lead event", e));
+    if (what.meta) {
+      const capi = await sendMetaLead(lead, form);
+      await prisma.lfEvent
+        .create({ data: { formId, sessionId: id, visitorId, type: "meta_capi", cta: capi.slice(0, 190), pageUrl: page } })
+        .catch((e) => console.error("lf capi event", e));
+    }
+    if (what.email) await sendLeadEmail(lead, form, what.email);
+  };
+
   try {
     switch (body.t) {
       case "impression": {
@@ -159,31 +185,48 @@ export async function POST(req: Request, { params }: Ctx) {
         if (!sessionId) return json({ error: "Bad session" }, 400);
         const existing = await prisma.lfSession.findUnique({ where: { id: sessionId } });
         if (existing && existing.formId !== formId) return json({ error: "Unknown session" }, 404);
-        if (existing?.status === "completed") return json({ ok: true }); // never downgrade a lead
+        if (existing?.status === "completed") return json({ ok: true, lead: true }); // never downgrade a lead
         const answers = { ...((existing?.answers as object) || {}), ...cleanPartialAnswers(body.answers) } as Record<string, unknown>;
         const phone = normalizeIndianMobile(answers.phone as string);
+        // Sent once the mobile number is known, so an early lead keeps its source.
+        const tracking = { ...((existing?.tracking as Record<string, string>) || {}), ...sanitizeTracking(body.tracking) };
         const data = {
-          status: "partial",
           answers: answers as object,
           name: typeof answers.name === "string" ? answers.name.slice(0, 200) : existing?.name ?? null,
           phone: phone ?? existing?.phone ?? null,
           email: typeof answers.email === "string" ? answers.email.slice(0, 254) : existing?.email ?? null,
           maxStep: Math.max(existing?.maxStep ?? 0, step ?? 0),
+          ...(body.tracking ? { tracking, landingPath: landingPathOf(tracking, page), hasClickId: hasClickIdOf(tracking) } : {}),
+        };
+        const update = async () => {
+          await prisma.lfSession.updateMany({ where: { id: sessionId, formId, status: { not: "completed" } }, data });
+          await prisma.lfSession.updateMany({ where: { id: sessionId, formId, status: "opened" }, data: { status: "partial" } });
         };
         if (existing) {
-          await prisma.lfSession.update({ where: { id: sessionId }, data });
+          await update();
         } else {
           // The "click" hasn't arrived (yet): create the lead so the answers aren't lost.
           await prisma.lfSession
             .create({
-              data: { id: sessionId, formId, visitorId, cta, pageUrl: page, totalSteps: total ?? form.config.steps.length, ...requestInfo(req), ...data },
+              data: { id: sessionId, formId, visitorId, cta, pageUrl: page, totalSteps: total ?? form.config.steps.length, ...requestInfo(req), ...data, status: "partial" },
             })
             .catch(async (e) => {
               if ((e as { code?: string }).code !== "P2002") throw e;
-              await prisma.lfSession.updateMany({ where: { id: sessionId, formId, status: { not: "completed" } }, data });
+              await update();
             });
         }
-        return json({ ok: true });
+
+        // Milestones the admin set before the last step (the last step is handled by "submit").
+        const done = (n: number) =>
+          n < form.config.steps.length &&
+          (step ?? 0) >= n &&
+          !!phone &&
+          Object.keys(validateAnswers({ steps: form.config.steps.slice(0, n) }, answers).errors).length === 0;
+        const isLead = done(leadStepNumber(form.config));
+        const newLead = isLead && (await claimLead(sessionId, cta));
+        const email = done(emailStepNumber(form.config)) && (await claimEmail(sessionId)) ? "early" : null;
+        if (newLead || email) after(() => notify(sessionId, { logLead: newLead, meta: newLead, email }));
+        return json({ ok: true, lead: isLead || existing?.status === "lead" });
       }
 
       case "submit": {
@@ -197,7 +240,6 @@ export async function POST(req: Request, { params }: Ctx) {
         if (existing?.status === "completed") return json({ ok: true, id: sessionId }); // idempotent
 
         const tracking = { ...((existing?.tracking as Record<string, string>) || {}), ...sanitizeTracking(body.tracking) };
-        const now = new Date();
         const data = {
           status: "completed",
           answers: result.answers as object,
@@ -208,45 +250,44 @@ export async function POST(req: Request, { params }: Ctx) {
           landingPath: landingPathOf(tracking, page),
           hasClickId: hasClickIdOf(tracking),
           maxStep: Math.max(existing?.maxStep ?? 0, total ?? form.config.steps.length),
-          completedAt: now,
           // The CTA the visitor actually submitted from (they may have opened the form
           // from another button earlier in the visit).
           ...(cta ? { cta } : {}),
         };
-        // If the "click" never arrived (network/adblock), create the lead here.
-        const lead = await prisma.lfSession.upsert({
-          where: { id: sessionId },
-          update: data,
-          create: {
-            id: sessionId,
-            formId,
-            visitorId,
-            cta,
-            pageUrl: page,
-            totalSteps: total ?? form.config.steps.length,
-            ...requestInfo(req),
-            ...data,
-          },
-        });
+        let newLead = true;
+        let created = false;
+        if (!existing) {
+          // If the "click" never arrived (network/adblock), create the lead here.
+          created = await prisma.lfSession
+            .create({
+              data: {
+                id: sessionId,
+                formId,
+                visitorId,
+                cta,
+                pageUrl: page,
+                totalSteps: total ?? form.config.steps.length,
+                ...requestInfo(req),
+                ...data,
+                completedAt: new Date(),
+              },
+            })
+            .then(() => true)
+            .catch((e) => {
+              if ((e as { code?: string }).code !== "P2002") throw e;
+              return false;
+            });
+        }
+        if (!created) {
+          newLead = await claimLead(sessionId, cta); // false if an earlier step already counted it
+          const finished = await prisma.lfSession.updateMany({ where: { id: sessionId, formId, status: { not: "completed" } }, data });
+          if (finished.count === 0) return json({ ok: true, id: sessionId }); // a second submit won the race
+        }
 
         after(async () => {
           await logEvent("submit").catch((e) => console.error("lf submit event", e));
-          // Meta Conversions API (server copy of the pixel Lead); the result is kept as an event.
-          const capi = await sendMetaLead(
-            { ...lead, answers: lead.answers as Record<string, unknown>, tracking: lead.tracking as Record<string, string> },
-            form
-          );
-          await prisma.lfEvent
-            .create({ data: { formId, sessionId, visitorId, type: "meta_capi", cta: capi.slice(0, 190), pageUrl: page } })
-            .catch((e) => console.error("lf capi event", e));
-          await sendLeadEmail(
-            {
-              ...lead,
-              answers: lead.answers as Record<string, unknown>,
-              tracking: lead.tracking as Record<string, string>,
-            },
-            form
-          );
+          const firstEmail = await claimEmail(sessionId).catch(() => true);
+          await notify(sessionId, { logLead: false, meta: newLead, email: firstEmail ? "complete" : "update" });
         });
         return json({ ok: true, id: sessionId });
       }

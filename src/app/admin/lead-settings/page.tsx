@@ -62,7 +62,7 @@ export default function LeadSettingsPage() {
     <div className="p-6 lg:p-8 max-w-2xl">
       <h1 className="text-2xl font-bold text-gray-800">Lead email settings</h1>
       <p className="text-gray-500 text-sm mt-1 mb-6">
-        Every completed lead is emailed to these recipients (a form can override them in its Delivery tab). Emails are sent with Resend.
+        Every lead is emailed to these recipients (a form can override them in its Delivery tab). Emails are sent with Resend.
       </p>
 
       {!resendConfigured && (

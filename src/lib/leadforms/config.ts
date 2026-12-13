@@ -89,6 +89,8 @@ export interface FormConfig {
     currency?: string;
     metaLead: boolean; // fbq('track','Lead') if the Meta pixel is on the page
   };
+  /** Step IDs after which the lead is counted (Google/Meta) and first emailed. Empty = the last step. */
+  milestones: { leadStep: string; emailStep: string };
   phoneCountry: "IN";
 }
 
@@ -146,8 +148,40 @@ export function defaultFormConfig(): FormConfig {
       currency: "INR",
       metaLead: true,
     },
+    milestones: { leadStep: "", emailStep: "" },
     phoneCountry: "IN",
   };
+}
+
+// ── Milestones: after which step a lead is counted and emailed ───────────────
+// All step numbers here are 1-based. embed.js mirrors phoneStepNumber and leadStepNumber.
+
+/** The step that asks for the mobile number (field ID "phone"); 0 if the form has none. */
+export function phoneStepNumber(steps: FormStep[]): number {
+  return steps.findIndex((s) => s.type === "fields" && s.fields.some((f) => f.id === "phone")) + 1;
+}
+
+/** Never before the mobile number: without one there is nobody to call and nothing for Google/Meta to match. */
+function milestoneNumber(steps: FormStep[], stepId: string): number {
+  const phone = phoneStepNumber(steps);
+  const chosen = steps.findIndex((s) => s.id === stepId) + 1;
+  if (!stepId || !chosen || !phone) return steps.length;
+  return Math.max(chosen, phone);
+}
+
+/** The lead is counted (Google conversion, Meta Lead, reports) once this step is done. */
+export const leadStepNumber = (c: Pick<FormConfig, "steps" | "milestones">) => milestoneNumber(c.steps, c.milestones.leadStep);
+
+/** The first lead email goes out once this step is done. */
+export const emailStepNumber = (c: Pick<FormConfig, "steps" | "milestones">) => milestoneNumber(c.steps, c.milestones.emailStep);
+
+function normalizeMilestones(input: unknown, steps: FormStep[]): FormConfig["milestones"] {
+  const m = (input && typeof input === "object" ? input : {}) as Partial<FormConfig["milestones"]>;
+  const clean = (id: unknown) => {
+    const n = milestoneNumber(steps, typeof id === "string" ? id : "");
+    return n >= steps.length ? "" : steps[n - 1].id; // "" keeps meaning "last" when steps are added later
+  };
+  return { leadStep: clean(m.leadStep), emailStep: clean(m.emailStep) };
 }
 
 // ── Normalisation & validation ───────────────────────────────────────────────
@@ -183,8 +217,8 @@ export interface ValidationResult {
   answers: Record<string, unknown>; // cleaned answers (phone normalised)
 }
 
-/** Validate final answers against every step of the form (server-side). */
-export function validateAnswers(config: FormConfig, input: Record<string, unknown>): ValidationResult {
+/** Validate answers against every given step (server-side). */
+export function validateAnswers(config: Pick<FormConfig, "steps">, input: Record<string, unknown>): ValidationResult {
   const errors: Record<string, string> = {};
   const answers: Record<string, unknown> = {};
 
@@ -267,15 +301,16 @@ export function answerLabels(config: FormConfig): Record<string, string> {
 export function normalizeConfig(input: unknown): FormConfig {
   const d = defaultFormConfig();
   const c = (input && typeof input === "object" ? input : {}) as Partial<FormConfig>;
-  const steps = Array.isArray(c.steps) && c.steps.length > 0 ? c.steps : d.steps;
+  const steps = (Array.isArray(c.steps) && c.steps.length > 0 ? c.steps : d.steps).slice(0, 20) as FormStep[];
   return {
-    steps: steps.slice(0, 20) as FormStep[],
+    steps,
     button: { ...d.button, ...(c.button || {}) },
     theme: { ...d.theme, ...(c.theme || {}) },
     thankYou: { ...d.thankYou, ...(c.thankYou || {}) },
     privacy: { ...d.privacy, ...(c.privacy || {}) },
     trust: normalizeTrust(c.trust, d.trust),
     tracking: normalizeTracking({ ...d.tracking, ...(c.tracking || {}) }),
+    milestones: normalizeMilestones(c.milestones, steps),
     phoneCountry: "IN",
   };
 }

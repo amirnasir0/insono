@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
-import type { FormConfig } from "./config";
+import { leadStepNumber, type FormConfig } from "./config";
 
 // Meta Conversions API: the server sends the same "Lead" the browser pixel sends, with the
 // same event ID (the lead ID), so Meta counts it once but still gets leads the browser
@@ -45,10 +45,11 @@ export async function removeMetaToken() {
 
 const sha = (v: string) => createHash("sha256").update(v).digest("hex");
 
-/** Lead value: the form default unless a chosen option sets its own (lowest wins). Mirrors embed.js. */
+/** Lead value: the form default unless a chosen option sets its own (lowest wins).
+ *  Only steps up to the one that counts the lead matter, so browser and server always agree. Mirrors embed.js. */
 export function leadValue(config: FormConfig, answers: Record<string, unknown>): number {
   let low: number | null = null;
-  for (const st of config.steps) {
+  for (const st of config.steps.slice(0, leadStepNumber(config))) {
     if (st.type !== "choice") continue;
     const chosen = answers[st.answerId];
     for (const opt of st.options) {

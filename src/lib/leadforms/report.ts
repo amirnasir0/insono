@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { dateRange } from "./leads";
+import { normalizeConfig, phoneStepNumber } from "./config";
+import { LEAD_STATUSES, dateRange } from "./leads";
 
 // "Leads by source": visitors (unique visitors who saw a form button), form opens, leads and qualified leads,
 // grouped by platform / placement / campaign / ad set / ad / landing page.
@@ -59,7 +60,7 @@ export interface ReportRow {
   key: string;
   views: number; // unique visitors who saw a CTA / inline form
   opens: number;
-  qualifiedStep: number; // reached the last (contact) step
+  qualifiedStep: number; // reached the step that asks for the mobile number
   leads: number;
   qualifiedLeads: number; // leads not "just researching"
 }
@@ -86,10 +87,10 @@ export async function leadsBySource(q: URLSearchParams) {
   const form = q.get("form") || undefined;
   const created = range.gte || range.lt ? { createdAt: range } : {};
 
-  const [sessions, views] = await Promise.all([
+  const [sessions, views, forms] = await Promise.all([
     prisma.lfSession.findMany({
       where: { ...created, ...(form ? { formId: form } : {}) },
-      select: { status: true, tracking: true, answers: true, landingPath: true, maxStep: true, totalSteps: true },
+      select: { formId: true, status: true, tracking: true, answers: true, landingPath: true, maxStep: true, totalSteps: true },
       take: MAX_ROWS,
     }),
     prisma.lfEvent.findMany({
@@ -97,7 +98,16 @@ export async function leadsBySource(q: URLSearchParams) {
       select: { pageUrl: true, visitorId: true },
       take: MAX_ROWS,
     }),
+    prisma.lfForm.findMany({ select: { id: true, config: true } }),
   ]);
+  // Contact-first forms reach it early; elsewhere it is the last step.
+  const phoneStep = new Map(
+    forms.map((f) => {
+      const { steps } = normalizeConfig(f.config);
+      const n = phoneStepNumber(steps);
+      return [f.id, n < steps.length ? n : 0];
+    }),
+  );
 
   const rows = new Map<string, ReportRow>();
   const row = (key: string) => {
@@ -120,8 +130,10 @@ export async function leadsBySource(q: URLSearchParams) {
     const t = (s.tracking || {}) as Src;
     const r = row(keyOf(group, t, s.landingPath));
     r.opens++;
-    if (s.status === "completed" || (s.totalSteps > 1 && s.maxStep >= s.totalSteps)) r.qualifiedStep++;
-    if (s.status === "completed") {
+    const isLead = LEAD_STATUSES.includes(s.status);
+    const contactStep = phoneStep.get(s.formId) || s.totalSteps;
+    if (isLead || (s.totalSteps > 1 && s.maxStep >= contactStep)) r.qualifiedStep++;
+    if (isLead) {
       r.leads++;
       const timeline = (s.answers as Record<string, unknown> | null)?.timeline;
       if (timeline !== "Just researching") r.qualifiedLeads++;

@@ -38,8 +38,10 @@ interface LeadsResponse {
 }
 
 const STATUS_OPTIONS = [
-  { value: "cp", label: "Completed + partial" },
-  { value: "completed", label: "Completed" },
+  { value: "cp", label: "Leads + partial" },
+  { value: "leads", label: "All leads" },
+  { value: "completed", label: "Leads: finished the form" },
+  { value: "lead", label: "Leads: didn't finish" },
   { value: "partial", label: "Partial (dropped off)" },
   { value: "opened", label: "Opened only" },
   { value: "all", label: "Everything" },
@@ -49,6 +51,7 @@ const FILTER_KEYS = ["range", "from", "to", "form", "landing", "cta", "gclid", "
 
 const STATUS_BADGE: Record<string, string> = {
   completed: "bg-green-100 text-green-700",
+  lead: "bg-emerald-50 text-emerald-700 border border-emerald-200",
   partial: "bg-amber-100 text-amber-700",
   opened: "bg-gray-100 text-gray-600",
 };

@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { FORM_ID_RE, ensureDefaultForm, isAdmin } from "@/lib/leadforms/server";
-import { dateRange } from "@/lib/leadforms/leads";
+import { LEAD_STATUSES, dateRange } from "@/lib/leadforms/leads";
 import { defaultFormConfig, normalizeConfig } from "@/lib/leadforms/config";
 
-/** Forms with impressions, opens, unique openers, partial, completed for a date range. */
+/** Forms with impressions, opens, unique openers, partial, leads for a date range. */
 export async function GET(req: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
       const ev = (type: string) => events.find((e) => e.formId === f.id && e.type === type)?._count._all ?? 0;
       const st = (status: string) => statuses.find((s) => s.formId === f.id && s.status === status)?._count._all ?? 0;
       const clicks = ev("click");
-      const completed = st("completed");
+      const leads = LEAD_STATUSES.reduce((n, s) => n + st(s), 0);
       return {
         id: f.id,
         name: f.name,
@@ -45,8 +45,8 @@ export async function GET(req: Request) {
         clicks,
         uniqueOpeners: Number(uniques.find((u) => u.formId === f.id)?.n ?? 0),
         partial: st("partial"),
-        completed,
-        conversionRate: clicks ? completed / clicks : 0,
+        leads,
+        conversionRate: clicks ? leads / clicks : 0,
       };
     });
     return NextResponse.json(rows);

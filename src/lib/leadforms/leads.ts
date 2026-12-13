@@ -18,6 +18,9 @@ export function dateRange(q: URLSearchParams): { gte?: Date; lt?: Date } {
   return range;
 }
 
+/** Sessions that count as a lead: "lead" = counted at an earlier step, "completed" = finished the form. */
+export const LEAD_STATUSES = ["lead", "completed"];
+
 export const NONE = "(none)";
 
 type Facet = "landing" | "cta";
@@ -27,8 +30,9 @@ export async function leadsWhere(q: URLSearchParams, omit?: Facet): Promise<Pris
   const and: Prisma.LfSessionWhereInput[] = [];
 
   const status = q.get("status") || "cp";
-  if (status === "cp") and.push({ status: { in: ["completed", "partial"] } });
-  else if (["completed", "partial", "opened"].includes(status)) and.push({ status });
+  if (status === "cp") and.push({ status: { in: [...LEAD_STATUSES, "partial"] } });
+  else if (status === "leads") and.push({ status: { in: LEAD_STATUSES } });
+  else if (["completed", "lead", "partial", "opened"].includes(status)) and.push({ status });
 
   const range = dateRange(q);
   if (range.gte || range.lt) and.push({ createdAt: range });

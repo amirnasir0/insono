@@ -15,7 +15,7 @@ interface FormRow {
   clicks: number;
   uniqueOpeners: number;
   partial: number;
-  completed: number;
+  leads: number;
   conversionRate: number;
 }
 
@@ -139,7 +139,7 @@ export default function AdminFormsPage() {
                 <th className="text-right px-4 py-3">Opens</th>
                 <th className="text-right px-4 py-3">Unique openers</th>
                 <th className="text-right px-4 py-3">Partial</th>
-                <th className="text-right px-4 py-3">Completed</th>
+                <th className="text-right px-4 py-3">Leads</th>
                 <th className="text-right px-4 py-3">Conversion</th>
                 <th className="px-4 py-3" />
               </tr>
@@ -160,7 +160,7 @@ export default function AdminFormsPage() {
                   <td className="px-4 py-3 text-right">{f.uniqueOpeners.toLocaleString("en-IN")}</td>
                   <td className="px-4 py-3 text-right">{f.partial.toLocaleString("en-IN")}</td>
                   <td className="px-4 py-3 text-right font-semibold text-gray-800">
-                    <Link href={`/admin/leads?form=${f.id}&status=completed&range=${range}`} className="hover:text-[#023784]">{f.completed.toLocaleString("en-IN")}</Link>
+                    <Link href={`/admin/leads?form=${f.id}&status=leads&range=${range}`} className="hover:text-[#023784]">{f.leads.toLocaleString("en-IN")}</Link>
                   </td>
                   <td className="px-4 py-3 text-right">{pct(f.conversionRate)}</td>
                   <td className="px-4 py-3">
@@ -178,7 +178,7 @@ export default function AdminFormsPage() {
           </table>
         </div>
       )}
-      <p className="text-xs text-gray-400 mt-3">Conversion = completed leads ÷ form opens in the selected period.</p>
+      <p className="text-xs text-gray-400 mt-3">Leads are counted from the step chosen in each form. Conversion = leads ÷ form opens in the selected period.</p>
     </div>
   );
 }
