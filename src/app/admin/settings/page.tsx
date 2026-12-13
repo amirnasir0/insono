@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Loader2 } from "lucide-react";
+import MetaCapiCard from "@/components/admin/MetaCapiCard";
 
 type Group = "technology" | "shape" | "suitableFor";
 interface Setting { id: string; value: string; }
@@ -86,9 +87,12 @@ export default function AdminSettingsPage() {
         <div className="p-6 lg:p-8">
             <div className="mb-8">
                 <h1 className="text-2xl font-bold text-gray-800">Settings</h1>
-                <p className="text-sm text-gray-500 mt-1">Manage dropdown options for product attributes</p>
+                <p className="text-sm text-gray-500 mt-1">Meta tracking and dropdown options for product attributes</p>
             </div>
 
+            <MetaCapiCard />
+
+            <h2 className="font-semibold text-gray-800 mb-4">Product options</h2>
             {loading ? (
                 <div className="flex justify-center py-16"><Loader2 size={32} className="animate-spin text-[#023784]" /></div>
             ) : (

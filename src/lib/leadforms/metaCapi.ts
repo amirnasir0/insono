@@ -1,5 +1,6 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { prisma } from "@/lib/prisma";
 import type { FormConfig } from "./config";
 
 // Meta Conversions API: the server sends the same "Lead" the browser pixel sends, with the
@@ -7,11 +8,40 @@ import type { FormConfig } from "./config";
 // missed (iOS, ad blockers, pixel not loaded yet). Only contact identifiers (hashed) and
 // the lead value are sent — never the form answers (health details stay with us).
 //
-// Env: META_CAPI_TOKEN (Events Manager → Settings → Conversions API → Generate access token),
-// optional META_PIXEL_ID (defaults to Insono's pixel), META_TEST_EVENT_CODE (Test Events tab).
+// The access token is entered in Admin → Settings and kept in lf_settings ("meta"); the
+// META_CAPI_TOKEN env var is the fallback. It must never reach the browser or the logs.
+// Optional env: META_PIXEL_ID (defaults to Insono's pixel), META_TEST_EVENT_CODE.
 
 const DEFAULT_PIXEL_ID = "1138609780946187";
 const GRAPH_VERSION = process.env.META_GRAPH_VERSION || "v23.0";
+
+export const metaPixelId = () => process.env.META_PIXEL_ID || DEFAULT_PIXEL_ID;
+
+export interface MetaToken {
+  token: string;
+  source: "admin" | "env";
+}
+
+/** The token saved in the admin wins over the env var. */
+export async function getMetaToken(): Promise<MetaToken | null> {
+  const row = await prisma.lfSetting.findUnique({ where: { key: "meta" } });
+  const saved = (row?.value as { capiToken?: unknown } | null)?.capiToken;
+  if (typeof saved === "string" && saved) return { token: saved, source: "admin" };
+  const env = process.env.META_CAPI_TOKEN?.trim();
+  return env ? { token: env, source: "env" } : null;
+}
+
+export async function saveMetaToken(capiToken: string) {
+  await prisma.lfSetting.upsert({
+    where: { key: "meta" },
+    update: { value: { capiToken } },
+    create: { key: "meta", value: { capiToken } },
+  });
+}
+
+export async function removeMetaToken() {
+  await prisma.lfSetting.deleteMany({ where: { key: "meta" } });
+}
 
 const sha = (v: string) => createHash("sha256").update(v).digest("hex");
 
@@ -54,12 +84,58 @@ export interface CapiLead {
   completedAt: Date | null;
 }
 
+/** Posts events to Meta. Returns "sent" or "error: …" (with the token removed: Meta echoes bad tokens back). */
+async function postEvents(token: string, events: object[], testCode?: string): Promise<string> {
+  const clean = (m: string) => `error: ${m.split(token).join("[token]").split(encodeURIComponent(token)).join("[token]")}`.slice(0, 300);
+  try {
+    const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${metaPixelId()}/events?access_token=${encodeURIComponent(token)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: events, ...(testCode ? { test_event_code: testCode } : {}) }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return "sent";
+    const text = await res.text();
+    let message = text;
+    try {
+      const e = JSON.parse(text).error;
+      message = e?.error_user_msg || e?.message || text;
+    } catch {}
+    return clean(`${res.status} ${message}`);
+  } catch (e) {
+    return clean(e instanceof Error ? e.message : String(e));
+  }
+}
+
+/** A made-up lead for the Test Events tab. Always needs a test code, so it can't pass as a normal lead. */
+export async function sendMetaTestEvent(token: string, testCode: string): Promise<string> {
+  return postEvents(
+    token,
+    [
+      {
+        event_name: "Lead",
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: `test-${randomUUID()}`,
+        action_source: "website",
+        event_source_url: "https://www.insonohearing.com/",
+        user_data: { em: [sha("test@example.com")], country: [sha("in")], client_user_agent: "Mozilla/5.0 (test)" },
+        custom_data: { value: 0, currency: "INR", content_name: "Admin test" },
+      },
+    ],
+    testCode
+  );
+}
+
 /** Returns "sent", "skipped: …" or "error: …". */
 export async function sendMetaLead(lead: CapiLead, form: { name: string; config: FormConfig }): Promise<string> {
-  const token = process.env.META_CAPI_TOKEN;
-  if (!token) return "skipped: META_CAPI_TOKEN is not set";
   if (form.config.tracking.metaLead === false) return "skipped: Meta disabled for this form";
-  const pixelId = process.env.META_PIXEL_ID || DEFAULT_PIXEL_ID;
+  // Never throws: the lead email is sent after this.
+  const saved = await getMetaToken().catch((e) => {
+    console.error("meta token", e);
+    return undefined;
+  });
+  if (saved === undefined) return "error: could not read the Meta token";
+  if (!saved) return "skipped: no Meta access token (Admin → Settings)";
   const t = lead.tracking || {};
 
   const user: Record<string, unknown> = { country: [sha("in")] };
@@ -78,8 +154,9 @@ export async function sendMetaLead(lead: CapiLead, form: { name: string; config:
   if (t.ck__fbc) user.fbc = t.ck__fbc;
   else if (fbclid) user.fbc = `fb.1.${(lead.completedAt || new Date()).getTime()}.${fbclid}`;
 
-  const body = {
-    data: [
+  return postEvents(
+    saved.token,
+    [
       {
         event_name: "Lead",
         event_time: Math.floor((lead.completedAt || new Date()).getTime() / 1000),
@@ -90,20 +167,6 @@ export async function sendMetaLead(lead: CapiLead, form: { name: string; config:
         custom_data: { value: leadValue(form.config, lead.answers), currency: form.config.tracking.currency || "INR", content_name: form.name },
       },
     ],
-    ...(process.env.META_TEST_EVENT_CODE ? { test_event_code: process.env.META_TEST_EVENT_CODE } : {}),
-  };
-
-  try {
-    const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (res.ok) return "sent";
-    const err = await res.text();
-    return `error: ${res.status} ${err}`.slice(0, 300);
-  } catch (e) {
-    return `error: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300);
-  }
+    process.env.META_TEST_EVENT_CODE
+  );
 }
