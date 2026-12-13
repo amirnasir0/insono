@@ -1,6 +1,8 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { LEAD_STATUSES } from "./dimensions";
+import { sessionIdsFor } from "./traffic";
 
 /** "YYYY-MM-DD" (Indian calendar day) → the UTC instant of IST midnight. */
 export function istMidnight(day: string): Date | null {
@@ -18,15 +20,10 @@ export function dateRange(q: URLSearchParams): { gte?: Date; lt?: Date } {
   return range;
 }
 
-/** Sessions that count as a lead: "lead" = counted at an earlier step, "completed" = finished the form. */
-export const LEAD_STATUSES = ["lead", "completed"];
-
-export const NONE = "(none)";
-
-type Facet = "landing" | "cta";
+export { LEAD_STATUSES };
 
 /** Build the Prisma filter for the leads list/export from query parameters. */
-export async function leadsWhere(q: URLSearchParams, omit?: Facet): Promise<Prisma.LfSessionWhereInput> {
+export async function leadsWhere(q: URLSearchParams): Promise<Prisma.LfSessionWhereInput> {
   const and: Prisma.LfSessionWhereInput[] = [];
 
   const status = q.get("status") || "cp";
@@ -37,14 +34,9 @@ export async function leadsWhere(q: URLSearchParams, omit?: Facet): Promise<Pris
   const range = dateRange(q);
   if (range.gte || range.lt) and.push({ createdAt: range });
 
-  const form = q.get("form");
-  if (form) and.push({ formId: form });
-
-  const landing = q.get("landing");
-  if (landing && omit !== "landing") and.push({ landingPath: landing === NONE ? null : landing });
-
-  const cta = q.get("cta");
-  if (cta && omit !== "cta") and.push({ cta: cta === NONE ? null : cta });
+  // Source, campaign, keyword, landing page, form… (the same filters as the report)
+  const ids = await sessionIdsFor(q, range);
+  if (ids) and.push({ id: { in: ids } });
 
   const gclid = q.get("gclid");
   if (gclid === "yes") and.push({ hasClickId: true });
@@ -68,22 +60,4 @@ export async function leadsWhere(q: URLSearchParams, omit?: Facet): Promise<Pris
   }
 
   return and.length ? { AND: and } : {};
-}
-
-/** Values with counts for the landing-page and CTA dropdowns (respecting the other filters). */
-export async function leadFacets(q: URLSearchParams) {
-  const [landingWhere, ctaWhere] = await Promise.all([leadsWhere(q, "landing"), leadsWhere(q, "cta")]);
-  const [landing, cta] = await Promise.all([
-    prisma.lfSession.groupBy({ by: ["landingPath"], where: landingWhere, _count: { _all: true } }),
-    prisma.lfSession.groupBy({ by: ["cta"], where: ctaWhere, _count: { _all: true } }),
-  ]);
-  const shape = (rows: { value: string | null; count: number }[]) =>
-    rows
-      .map((r) => ({ value: r.value ?? NONE, count: r.count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 200);
-  return {
-    landing: shape(landing.map((r) => ({ value: r.landingPath, count: r._count._all }))),
-    cta: shape(cta.map((r) => ({ value: r.cta, count: r._count._all }))),
-  };
 }

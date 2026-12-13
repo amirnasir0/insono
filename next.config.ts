@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Both reports are now part of Admin → Leads
+      { source: "/admin/leads/engagement", destination: "/admin/leads", permanent: false },
+      { source: "/admin/leads/sources", destination: "/admin/leads", permanent: false },
       {
         // Match ONLY when something comes after /our-clinic/
         source: "/digital-hearing-aid/:path+",

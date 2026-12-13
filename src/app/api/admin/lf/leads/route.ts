@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/leadforms/server";
-import { leadFacets, leadsWhere } from "@/lib/leadforms/leads";
+import { leadsWhere } from "@/lib/leadforms/leads";
+import { dimsOf } from "@/lib/leadforms/traffic";
 
 const PAGE_SIZE = 50;
 
@@ -11,7 +12,7 @@ export async function GET(req: Request) {
     const q = new URL(req.url).searchParams;
     const page = Math.max(1, Number(q.get("page")) || 1);
     const where = await leadsWhere(q);
-    const [total, rows, facets, forms] = await Promise.all([
+    const [total, rows] = await Promise.all([
       prisma.lfSession.count({ where }),
       prisma.lfSession.findMany({
         where,
@@ -20,18 +21,14 @@ export async function GET(req: Request) {
         take: PAGE_SIZE,
         select: {
           id: true, formId: true, status: true, cta: true, name: true, phone: true, email: true,
-          city: true, region: true, landingPath: true, hasClickId: true, maxStep: true, totalSteps: true,
-          emailStatus: true, createdAt: true, completedAt: true, tracking: true,
+          city: true, region: true, hasClickId: true, maxStep: true, totalSteps: true,
+          createdAt: true, completedAt: true,
         },
       }),
-      leadFacets(q),
-      prisma.lfForm.findMany({ select: { id: true, name: true }, orderBy: { createdAt: "asc" } }),
     ]);
-    const leads = rows.map(({ tracking, ...r }) => {
-      const t = (tracking || {}) as Record<string, string>;
-      return { ...r, channel: t.channel || null, utmCampaign: t.utm_campaign || null };
-    });
-    return NextResponse.json({ total, page, pageSize: PAGE_SIZE, leads, facets, forms });
+    const dims = await dimsOf(rows.map((r) => r.id));
+    const leads = rows.map((r) => ({ ...r, dims: dims.get(r.id) }));
+    return NextResponse.json({ total, page, pageSize: PAGE_SIZE, leads });
   } catch (err) {
     console.error("GET /api/admin/lf/leads", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

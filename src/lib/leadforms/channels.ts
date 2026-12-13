@@ -1,20 +1,18 @@
 // Where a visit came from, worked out from the page URL and the referrer.
-// Used by /api/lf-visit (to store it) and the Traffic & Engagement report (labels).
+// Used by /api/lf-visit (to store it) and by the report in Admin → Leads.
 
-export const CHANNELS = {
-  google_ads: "Google Ads",
-  meta_ads: "Facebook / Instagram ads",
-  microsoft_ads: "Microsoft (Bing) Ads",
-  other_paid: "Other paid ads",
-  organic_search: "Organic search",
-  facebook: "Facebook / Instagram (not tagged as ad)",
-  chatgpt: "ChatGPT",
-  other_ai: "Other AI assistants",
-  other_social: "Other social",
-  referral: "Other websites",
-  direct: "Direct / unknown",
-} as const;
-export type Channel = keyof typeof CHANNELS;
+export type Channel =
+  | "google_ads"
+  | "meta_ads"
+  | "microsoft_ads"
+  | "other_paid"
+  | "organic_search"
+  | "facebook"
+  | "chatgpt"
+  | "other_ai"
+  | "other_social"
+  | "referral"
+  | "direct";
 
 const PAID_MEDIUM = /cpc|ppc|cpm|cpv|paid|display|remarketing|retargeting|shopping|^ads?$/;
 const META_SOURCE = /^(fb|ig|an|msg|facebook|instagram|messenger|audience_network|meta|facebook\.com|instagram\.com)$/;

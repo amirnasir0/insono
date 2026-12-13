@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { LEADFORM_LANDING_PAGES } from "@/lib/leadforms/pages";
 
-// Records one visit per landing page with the new lead form (LEADFORM_LANDING_PAGES) for Admin → Traffic & Engagement: where it came from,
+// Records one visit per landing page with the new lead form (LEADFORM_LANDING_PAGES) for Admin → Leads: where it came from,
 // active time, scroll depth and taps on form / call / WhatsApp buttons. No names, numbers or IPs.
 
 const URL_ = "/api/lf-visit";

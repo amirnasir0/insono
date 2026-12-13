@@ -86,9 +86,7 @@ export const LANDING_PAGES: LandingPageInfo[] = [
 
 /** Admin tools added for the lead forms. */
 export const ADMIN_TOOLS = [
-  { href: "/admin/leads", name: "Leads", text: "Every lead with answers, CTA, UTMs, click IDs and email status; CSV export." },
-  { href: "/admin/leads/engagement", name: "Traffic & Engagement", text: "Charts: visits, time on page, scrolling, button taps and form results by channel, page, campaign or keyword." },
-  { href: "/admin/leads/sources", name: "Leads by Source", text: "Visitors, form opens, leads and qualified leads by platform, placement, campaign, ad set, ad or page." },
+  { href: "/admin/leads", name: "Leads", text: "Visits, key events, conversion rate and every lead, by source, campaign, keyword and landing page. CSV export." },
   { href: "/admin/forms", name: "Lead Forms", text: "Edit questions, lead values, trust elements, email recipients and tracking per form." },
   { href: "/admin/lead-settings", name: "Lead Email Settings", text: "Sender and fallback recipients for lead emails." },
   { href: "/lp.html", name: "All landing pages + tracking guide", text: "Every landing page, how conversions are sent and the UTM templates for ads." },

@@ -20,24 +20,18 @@ import {
     MapPin,
     BookOpen,
     UserCheck,
-    ClipboardList,
     Inbox,
     Mail,
-    BarChart3,
-    Activity,
     LayoutTemplate,
 } from "lucide-react";
 
-const navLinks = [
+const navLinks: { href: string; label: string; icon: typeof Inbox; exact?: boolean; also?: string }[] = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
     { href: "/admin/products", label: "Products", icon: Package },
     { href: "/admin/clinics", label: "Clinics", icon: MapPin },
     { href: "/admin/audiologists", label: "Audiologists", icon: UserCheck },
     { href: "/admin/latest", label: "Stories", icon: BookOpen },
-    { href: "/admin/leads", label: "Leads", icon: Inbox, exact: true },
-    { href: "/admin/leads/engagement", label: "Traffic & Engagement", icon: Activity },
-    { href: "/admin/leads/sources", label: "Leads by Source", icon: BarChart3 },
-    { href: "/admin/forms", label: "Lead Forms", icon: ClipboardList },
+    { href: "/admin/leads", label: "Leads", icon: Inbox, also: "/admin/forms" },
     { href: "/admin/landing-pages", label: "Landing Pages", icon: LayoutTemplate },
     { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
     { href: "/admin/offers", label: "Offers", icon: Tag },
@@ -89,8 +83,8 @@ export function AdminSidebar() {
                 {/* Nav — scrollable area */}
                 <div className="flex-1 overflow-y-auto min-h-0">
                     <nav className="p-4 space-y-1">
-                        {navLinks.map(({ href, label, icon: Icon, exact }) => {
-                            const active = isActive(href, exact);
+                        {navLinks.map(({ href, label, icon: Icon, exact, also }) => {
+                            const active = isActive(href, exact) || (!!also && pathname.startsWith(also));
                             return (
                                 <Link
                                     key={href}

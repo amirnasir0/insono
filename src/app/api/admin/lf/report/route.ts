@@ -1,19 +1,15 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/leadforms/server";
-import { leadsBySource } from "@/lib/leadforms/report";
+import { dateRange } from "@/lib/leadforms/leads";
+import { trafficReport } from "@/lib/leadforms/traffic";
 
 export async function GET(req: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const q = new URL(req.url).searchParams;
-    const [report, forms] = await Promise.all([
-      leadsBySource(q),
-      prisma.lfForm.findMany({ select: { id: true, name: true }, orderBy: { createdAt: "asc" } }),
-    ]);
-    return NextResponse.json({ ...report, forms });
+    return NextResponse.json(await trafficReport(q, dateRange(q)));
   } catch (err) {
     console.error("GET /api/admin/lf/report", err);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: "Could not load the report." }, { status: 500 });
   }
 }
