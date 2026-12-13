@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { LEADFORM_LANDING_PAGES } from "@/lib/leadforms/pages";
 
-// Records one visit per landing page for Admin → Traffic & Engagement: where it came from,
+// Records one visit per landing page with the new lead form (LEADFORM_LANDING_PAGES) for Admin → Traffic & Engagement: where it came from,
 // active time, scroll depth and taps on form / call / WhatsApp buttons. No names, numbers or IPs.
 
 const URL_ = "/api/lf-visit";
@@ -20,8 +21,6 @@ interface Visit {
   form: number;
   call: number;
   wa: number;
-  zs: boolean;
-  zd: boolean;
 }
 
 const read = <T,>(store: () => Storage, key: string): T | null => {
@@ -60,13 +59,14 @@ export default function LandingTracker() {
 
   useEffect(() => {
     if (navigator.webdriver || !window.crypto?.randomUUID) return;
-    const src = sourceOf();
+    const src = sourceOf(); // also kept on other landing pages, for a visitor who moves on to a tracked one
+    if (!LEADFORM_LANDING_PAGES[pathname]) return;
     const key = pathname + location.search;
     const old = read<Visit>(session, "lf_visit_now");
     const v: Visit =
       old && old.key === key && Date.now() - old.at < VISIT_MINUTES * 60_000
         ? old
-        : { id: crypto.randomUUID(), key, at: Date.now(), sec: 0, scroll: 0, form: 0, call: 0, wa: 0, zs: false, zd: false };
+        : { id: crypto.randomUUID(), key, at: Date.now(), sec: 0, scroll: 0, form: 0, call: 0, wa: 0 };
     const win = window as unknown as { __lfVisit?: string };
     win.__lfVisit = v.id;
 
@@ -114,18 +114,10 @@ export default function LandingTracker() {
         return;
       }
     };
-    const isZoho = (t: EventTarget | null) => t instanceof Element && /zoho/i.test(t.closest("form")?.getAttribute("action") || "");
-    const onInput = (e: Event) => {
-      touch();
-      if (!v.zs && isZoho(e.target)) { v.zs = true; send(); }
-    };
-    const onSubmit = (e: Event) => { if (isZoho(e.target)) { v.zs = v.zd = true; send(); } };
     const onHide = () => { if (document.visibilityState === "hidden") send(); };
 
     const opts = { capture: true, passive: true } as const;
     window.addEventListener("click", onClick, opts);
-    window.addEventListener("input", onInput, opts);
-    window.addEventListener("submit", onSubmit, opts);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", touch, opts);
     window.addEventListener("keydown", touch, opts);
@@ -138,8 +130,6 @@ export default function LandingTracker() {
       clearInterval(clock);
       cancelAnimationFrame(frame);
       window.removeEventListener("click", onClick, opts);
-      window.removeEventListener("input", onInput, opts);
-      window.removeEventListener("submit", onSubmit, opts);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", touch, opts);
       window.removeEventListener("keydown", touch, opts);

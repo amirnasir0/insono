@@ -119,7 +119,7 @@ function EngagementInner() {
         <div>
           <h1 className="text-2xl font-bold text-gray-800">Traffic &amp; Engagement</h1>
           <p className="text-gray-500 text-sm mt-1 max-w-2xl">
-            Who comes to your landing pages, whether they stay, and whether they become leads. Dates are in Indian time. Visits by logged-in admins are not counted.
+            Who comes to the landing pages with the tappable lead form, whether they stay, and whether they become leads. Dates are in Indian time. Visits by logged-in admins are not counted.
           </p>
         </div>
         <Link href="/admin/leads" className="text-sm text-[#023784] underline">All leads</Link>
@@ -239,16 +239,13 @@ function EngagementInner() {
                             <td className={td}>{num(f.completed)}</td>
                             <td className={td}>{num(f.leadUnfinished)}</td>
                             <td className={td}>{num(f.partial)}</td>
-                            <td className={td}>{f.id === "zoho" ? "–" : num(f.partialWithPhone)}</td>
-                            <td className={td}>{f.id === "zoho" ? "–" : num(f.openedOnly)}</td>
+                            <td className={td}>{num(f.partialWithPhone)}</td>
+                            <td className={td}>{num(f.openedOnly)}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                  {data.forms.some((f) => f.id === "zoho") && (
-                    <p className="text-xs text-gray-500 mt-3">Old Zoho forms are counted from the first typed letter, so their submit rate looks higher than a form counted from opening. The sent count is the Send button being accepted on the page; the leads themselves are in Zoho.</p>
-                  )}
                 </>
               )}
             </Card>

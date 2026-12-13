@@ -206,7 +206,7 @@ model LfEvent {
 }
 
 /// Key/value settings for the lead form system (email from/recipients, etc.)
-/// One visit to a /landing/* page: where it came from and what the visitor did.
+/// One visit to a landing page with the new lead form: where it came from and what the visitor did.
 /// Lead-form sessions point back here through tracking.visit_id.
 model LfVisit {
   id           String   @id // UUID v4 generated in the browser
@@ -225,8 +225,6 @@ model LfVisit {
   formClicks   Int      @default(0)
   callClicks   Int      @default(0)
   waClicks     Int      @default(0)
-  zohoStarted  Boolean  @default(false) // older pages: typed in / sent the Zoho form
-  zohoSent     Boolean  @default(false)
   createdAt    DateTime @default(now())
 
   @@index([createdAt])

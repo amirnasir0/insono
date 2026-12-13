@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { UUID_RE } from "@/lib/leadforms/server";
+import { LEADFORM_LANDING_PAGES } from "@/lib/leadforms/pages";
 import { visitSource } from "@/lib/leadforms/channels";
 
 // Landing-page visits from LandingTracker.tsx. The browser sends running totals, so a late
@@ -32,25 +33,23 @@ export async function POST(req: Request) {
   const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
   const id = str(b?.id, 36).toLowerCase();
   const path = str(b?.path, 300).replace(/\/+$/, "");
-  if (!UUID_RE.test(id) || !path.startsWith("/landing/")) return NextResponse.json({ error: "Bad visit" }, { status: 400 });
+  if (!UUID_RE.test(id) || !Object.hasOwn(LEADFORM_LANDING_PAGES, path)) return NextResponse.json({ error: "Bad visit" }, { status: 400 });
 
   const s = visitSource(str(b.q, 2000), str(b.r, 500));
   try {
     await prisma.$executeRaw`
       INSERT INTO lf_visits (id, "visitorId", path, channel, source, medium, campaign, term, content, placement, device,
-        seconds, scroll, "formClicks", "callClicks", "waClicks", "zohoStarted", "zohoSent")
+        seconds, scroll, "formClicks", "callClicks", "waClicks")
       VALUES (${id}, ${str(b.visitor, 64) || null}, ${path}, ${s.channel}, ${s.source}, ${s.medium}, ${s.campaign}, ${s.term},
         ${s.content}, ${s.placement}, ${deviceOf(ua)}, ${count(b.sec, 3600)}, ${count(b.scroll, 100)}, ${count(b.form, 50)},
-        ${count(b.call, 50)}, ${count(b.wa, 50)}, ${b.zs === true}, ${b.zd === true})
+        ${count(b.call, 50)}, ${count(b.wa, 50)})
       ON CONFLICT (id) DO UPDATE SET
         "visitorId" = COALESCE(lf_visits."visitorId", EXCLUDED."visitorId"),
         seconds = GREATEST(lf_visits.seconds, EXCLUDED.seconds),
         scroll = GREATEST(lf_visits.scroll, EXCLUDED.scroll),
         "formClicks" = GREATEST(lf_visits."formClicks", EXCLUDED."formClicks"),
         "callClicks" = GREATEST(lf_visits."callClicks", EXCLUDED."callClicks"),
-        "waClicks" = GREATEST(lf_visits."waClicks", EXCLUDED."waClicks"),
-        "zohoStarted" = lf_visits."zohoStarted" OR EXCLUDED."zohoStarted",
-        "zohoSent" = lf_visits."zohoSent" OR EXCLUDED."zohoSent"`;
+        "waClicks" = GREATEST(lf_visits."waClicks", EXCLUDED."waClicks")`;
   } catch (err) {
     console.error("lf-visit", err);
   }

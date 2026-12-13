@@ -4,13 +4,12 @@ import { prisma } from "@/lib/prisma";
 import { CHANNELS, type Channel } from "./channels";
 import { LEAD_STATUSES, dateRange } from "./leads";
 
-// Admin → Traffic & Engagement: what visitors of the /landing/* pages did, from lf_visits
+// Admin → Traffic & Engagement: what visitors of the landing pages with the new lead form did, from lf_visits
 // (LandingTracker) joined to the lead forms they opened (tracking.visit_id).
 
 const MAX_ROWS = 50000;
 const MAX_GROUPS = 200;
 export const NONE = "(none)";
-export const ZOHO = "zoho"; // the old Zoho forms, as one "form"
 const HOUR = 3600 * 1000;
 
 /** Filters and "break down by" choices: the same fields. */
@@ -33,8 +32,6 @@ interface Visit {
   formClicks: number;
   callClicks: number;
   waClicks: number;
-  zohoStarted: boolean;
-  zohoSent: boolean;
   createdAt: Date;
 }
 interface Session {
@@ -79,7 +76,7 @@ export interface FormStats {
 const valueOf = (v: Visit, d: Dimension): string => (d === "page" ? v.path : v[d]) || NONE;
 
 const isEngaged = (v: Visit) => v.seconds >= 10 || v.scroll >= 50 || clickedCta(v);
-const clickedCta = (v: Visit) => v.formClicks + v.callClicks + v.waClicks > 0 || v.zohoStarted;
+const clickedCta = (v: Visit) => v.formClicks + v.callClicks + v.waClicks > 0;
 
 function statsOf(visits: Visit[], sessions: Map<string, Session[]>): Stats {
   const n = (test: (v: Visit) => boolean) => visits.reduce((c, v) => c + (test(v) ? 1 : 0), 0);
@@ -100,9 +97,9 @@ function statsOf(visits: Visit[], sessions: Map<string, Session[]>): Stats {
     called: n((v) => v.callClicks > 0),
     whatsapp: n((v) => v.waClicks > 0),
     formCta: n((v) => v.formClicks > 0),
-    opened: n((v) => v.zohoStarted || some(v, () => true)),
-    filled: n((v) => v.zohoStarted || some(v, (s) => s.status !== "opened")),
-    submitted: n((v) => v.zohoSent || some(v, (s) => LEAD_STATUSES.includes(s.status))),
+    opened: n((v) => some(v, () => true)),
+    filled: n((v) => some(v, (s) => s.status !== "opened")),
+    submitted: n((v) => some(v, (s) => LEAD_STATUSES.includes(s.status))),
   };
 }
 
@@ -148,7 +145,7 @@ export async function engagementReport(q: URLSearchParams) {
   const visits = all.filter(
     (v) =>
       DIMENSIONS.every((d) => !q.get(d) || valueOf(v, d) === q.get(d)) &&
-      (!form || (form === ZOHO ? v.zohoStarted : sessions.has(v.id))),
+      (!form || sessions.has(v.id)),
   );
 
   const groupBy = <K extends string>(key: (v: Visit) => K) => {
@@ -185,7 +182,7 @@ export async function engagementReport(q: URLSearchParams) {
   const formRow = (id: string) => {
     let f = byForm.get(id);
     if (!f) {
-      const name = id === ZOHO ? "Old Zoho forms" : forms.find((x) => x.id === id)?.name || id;
+      const name = forms.find((x) => x.id === id)?.name || id;
       byForm.set(id, (f = { id, name, opens: 0, openedOnly: 0, partial: 0, partialWithPhone: 0, leadUnfinished: 0, completed: 0 }));
     }
     return f;
@@ -206,12 +203,6 @@ export async function engagementReport(q: URLSearchParams) {
       if (LEAD_STATUSES.includes(s.status)) b.submitted++;
       buttons.set(s.cta || NONE, b);
     }
-    if (v.zohoStarted && (!form || form === ZOHO)) {
-      const f = formRow(ZOHO);
-      f.opens++;
-      if (v.zohoSent) f.completed++;
-      else f.partial++;
-    }
   }
 
   const channels = rows("channel").map((r) => ({ ...r, key: r.key as Channel }));
@@ -225,7 +216,7 @@ export async function engagementReport(q: URLSearchParams) {
     group,
     groups: (group === "channel" ? channels : rows(group)).slice(0, MAX_GROUPS),
     facets,
-    formList: [...forms, { id: ZOHO, name: "Old Zoho forms" }],
+    formList: forms,
     channelNames: CHANNELS,
     truncated: all.length >= MAX_ROWS || sessionRows.length >= MAX_ROWS,
   };
