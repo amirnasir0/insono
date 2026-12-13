@@ -174,6 +174,8 @@
       screen: (win.screen ? win.screen.width + "x" + win.screen.height : ""),
       device: deviceType()
     });
+    // Links the lead to its visit in the Traffic & Engagement report (LandingTracker.tsx).
+    if (win.__lfVisit) t.visit_id = win.__lfVisit;
     for (k in t) if (!t[k]) delete t[k];
     return t;
   }

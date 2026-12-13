@@ -206,6 +206,33 @@ model LfEvent {
 }
 
 /// Key/value settings for the lead form system (email from/recipients, etc.)
+/// One visit to a /landing/* page: where it came from and what the visitor did.
+/// Lead-form sessions point back here through tracking.visit_id.
+model LfVisit {
+  id           String   @id // UUID v4 generated in the browser
+  visitorId    String?
+  path         String
+  channel      String // see src/lib/leadforms/channels.ts
+  source       String?
+  medium       String?
+  campaign     String?
+  term         String? // paid keyword (or ad set / ad group)
+  content      String?
+  placement    String?
+  device       String
+  seconds      Int      @default(0) // active time on the page
+  scroll       Int      @default(0) // deepest scroll, 0-100
+  formClicks   Int      @default(0)
+  callClicks   Int      @default(0)
+  waClicks     Int      @default(0)
+  zohoStarted  Boolean  @default(false) // older pages: typed in / sent the Zoho form
+  zohoSent     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("lf_visits")
+}
+
 model LfSetting {
   key       String   @id
   value     Json

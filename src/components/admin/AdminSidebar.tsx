@@ -24,6 +24,7 @@ import {
     Inbox,
     Mail,
     BarChart3,
+    Activity,
     LayoutTemplate,
 } from "lucide-react";
 
@@ -34,6 +35,7 @@ const navLinks = [
     { href: "/admin/audiologists", label: "Audiologists", icon: UserCheck },
     { href: "/admin/latest", label: "Stories", icon: BookOpen },
     { href: "/admin/leads", label: "Leads", icon: Inbox, exact: true },
+    { href: "/admin/leads/engagement", label: "Traffic & Engagement", icon: Activity },
     { href: "/admin/leads/sources", label: "Leads by Source", icon: BarChart3 },
     { href: "/admin/forms", label: "Lead Forms", icon: ClipboardList },
     { href: "/admin/landing-pages", label: "Landing Pages", icon: LayoutTemplate },

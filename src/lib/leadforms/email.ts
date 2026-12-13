@@ -64,7 +64,7 @@ const CLICK_ID_KEYS = [
   "gclid", "gbraid", "wbraid", "gad_source", "fbclid", "msclkid", "ttclid", "li_fat_id",
   "twclid", "sccid", "dclid", "yclid", "epik", "rdt_cid",
 ];
-const VISITOR_TRACKING_KEYS = ["device", "screen", "language", "timezone", "page_title"];
+const VISITOR_TRACKING_KEYS = ["device", "screen", "language", "timezone", "page_title", "visit_id"];
 
 type Row = [label: string, value: string];
 export interface EmailSection { title: string; rows: Row[] }
