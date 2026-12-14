@@ -37,7 +37,7 @@ interface Product {
   id: string;
   slug: string;
   title: string;
-  featuredImage?: { node?: { sourceUrl: string } };
+  images: string[];
 }
 
 // ✅ Cached fetch
@@ -94,30 +94,32 @@ async function getRelatedPosts(
   return deduped.slice(0, 6);
 }
 
-const GET_BEST_SELLER_PRODUCTS = gql`
-  query BestSellerProducts($categoryName: String!) {
-    products(first: 6, where: { categoryName: $categoryName }) {
-      nodes {
-        id
-        slug
-        title
-        featuredImage {
-          node {
-            sourceUrl
-          }
-        }
-      }
-    }
-  }
-`;
+// Which of a product's images to show in the sidebar (index into product.images).
+// Some products lead with a lifestyle/banner shot; these point at a clean
+// single-product photo instead. Products not listed use their first image.
+const SIDEBAR_IMAGE_INDEX: Record<string, number> = {
+  "signia-motion-cg-mpsp-1ix": 1,
+  "signia-motion-cg-mpsp-5ix": 4,
+  "resound-nexia-9-iic": 0,
+  "resound-nexia-9-cic": 1,
+  "resound-omnia-4-itc-2-hearing-aids-1-custom-charger": 3,
+  "resound-nexia-4-itc-1-hearing-aid-1-custom-charger": 0,
+};
 
+function sidebarImage(p: Product): string | undefined {
+  return p.images[SIDEBAR_IMAGE_INDEX[p.slug] ?? 0] ?? p.images[0];
+}
+
+// Best sellers come from the product database (same source as /product/[slug]),
+// so every card links to a product page that exists.
 async function getBestSellerProducts(): Promise<Product[]> {
-  const highlightedCategory = "highlighted";
   try {
-    const { products } = await graphQLClient.request<{
-      products: { nodes: Product[] };
-    }>(GET_BEST_SELLER_PRODUCTS, { categoryName: highlightedCategory });
-    return products.nodes;
+    return await prisma.product.findMany({
+      where: { isFeatured: true },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+      select: { id: true, slug: true, title: true, images: true },
+    });
   } catch (err) {
     console.error("Error fetching best seller products:", err);
     return [];
@@ -267,9 +269,9 @@ async function SidebarContent() {
             className="bg-white border rounded-lg overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 block"
           >
             <div className="relative h-32 bg-white flex items-center justify-center">
-              {product.featuredImage?.node?.sourceUrl ? (
+              {sidebarImage(product) ? (
                 <Image
-                  src={product.featuredImage.node.sourceUrl}
+                  src={sidebarImage(product)!}
                   alt={product.title}
                   fill
                   className="object-contain p-2"
