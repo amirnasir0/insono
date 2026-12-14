@@ -70,7 +70,7 @@ export default function BlogSection() {
 </div>
 
 
-      <div className="flex gap-6 overflow-x-auto scrollbar-hide">
+      <div className="relative flex gap-6 overflow-x-auto scrollbar-hide">
         {blogs.map((blog) => (
           <BlogCard
             key={blog.id}
